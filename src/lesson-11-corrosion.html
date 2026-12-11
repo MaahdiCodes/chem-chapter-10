@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১১: ধাতুর ক্ষয় ও রক্ষা</title>
+<!--#common-->
+<style>
+  .therm{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700}
+  .therm input{width:200px;accent-color:var(--c)}
+  .opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+  .rec{display:grid;grid-template-columns:1fr;gap:10px}
+  .rec .meter{height:22px}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>সময়যন্ত্র ⏳: ধাতুর বুড়ো হওয়া</h2>
+  <p>স্লাইডার সরিয়ে বছর পার করো। চারটি জিনিসের কী হয় দেখো, তারপর প্রতিটির ছবিতে চাপ দাও।</p>
+  <svg id="age" viewBox="0 0 360 190" aria-label="সময়ের সাথে ধাতু"></svg>
+  <div class="therm">আজ <input type="range" id="years" min="0" max="10" step="1" value="0" aria-label="বছর"> <span id="yv">0 বছর</span></div>
+  <div class="box" id="ageOut">ধাতু বাতাসের অক্সিজেন আর পানির সাথে ধীরে ধীরে বিক্রিয়া করে নষ্ট হয়। একে বলে <b>ধাতুর ক্ষয়</b>।</div>
+</section>
+
+<section>
+  <h2>মরিচা পড়তে কী কী লাগে? 🧪 (বইয়ের পরীক্ষা)</h2>
+  <p>চারটি টেস্টটিউবে লোহার তারকাঁটা। <b>আগে অনুমান করো</b>: কোনটায় মরিচা পড়বে? টিউবে চাপ দিয়ে 🟤 (মরিচা পড়বে) বা ⚪ (পড়বে না) বাছো।</p>
+  <svg id="tubes" viewBox="0 0 360 260" aria-label="চারটি টেস্টটিউব"></svg>
+  <div class="therm">দিন: <input type="range" id="days" min="0" max="7" step="1" value="0" aria-label="দিন" disabled> <span id="dv">0</span></div>
+  <div class="row"><button class="fill" id="lock">🔒 অনুমান পাকা, এক সপ্তাহ রেখে দাও</button></div>
+  <div class="box" id="tubeOut">কাচের নল: ১) বায়ু + অনার্দ্র CaCl2 (পানি শুষে নেয়) ২) ফুটানো পানিতে পুরো ভরা ৩) ফুটানো পানি + উপরে তেলের স্তর ৪) ঠান্ডা পানি + অক্সিজেন</div>
+</section>
+
+<section>
+  <h2>মরিচার ভেতরের গল্প 🔬</h2>
+  <p>মরিচা পড়া আসলে একটি <b>জারণ-বিজারণ</b> বিক্রিয়া! লোহা ইলেকট্রন দেয়, অক্সিজেন নেয়। ধাপে ধাপে দেখো:</p>
+  <svg id="rust" viewBox="0 0 360 170" aria-label="মরিচার বিক্রিয়া"></svg>
+  <div id="rustSteps"></div>
+</section>
+
+<section>
+  <h2>লোহা বাঁচাও ল্যাব 🛡️</h2>
+  <p>অক্সিজেন আর পানি লোহা পর্যন্ত পৌঁছাতে না পারলেই হলো! একটি উপায় বাছো, চাইলে আঁচড় দাও, তারপর বৃষ্টিতে 5 বছর রাখো।</p>
+  <div class="opts" id="prot"></div>
+  <div class="row"><button id="scratch">🔪 আঁচড়: নেই</button><button class="fill" id="rain">🌧️ ৫ বছর বৃষ্টিতে রাখো</button></div>
+  <svg id="plate" viewBox="0 0 360 170" aria-label="লোহার পাত"></svg>
+  <div class="box" id="protOut">উপায় বাছো।</div>
+  <div class="row" id="protGot"></div>
+  <div class="box warn">📕 <b>বইয়ের কথা ঠিক করে নিই (পৃ. ২৫২):</b> বইয়ে বলা হয়েছে বেশি সক্রিয় ধাতুর উপর <b>কম সক্রিয়</b> ধাতুর প্রলেপ দেওয়া হয়। ইলেকট্রোপ্লেটিং-এর বেলায় এটা ঠিক (যেমন লোহার উপর কপার)। কিন্তু গ্যালভানাইজিং-এ জিংক লোহার চেয়ে <b>বেশি সক্রিয়</b>। তাই আঁচড় লাগলেও জিংক নিজে ক্ষয় হয়ে লোহাকে বাঁচায় (<b>আত্মত্যাগী সুরক্ষা</b>)।</div>
+</section>
+
+<section>
+  <h2>চাবিতে কপারের প্রলেপ ⚡🔑</h2>
+  <p><b>ইলেকট্রোপ্লেটিং</b>: বিদ্যুৎ দিয়ে এক ধাতুর উপর আরেক ধাতুর প্রলেপ। পাত্রে CuSO4 দ্রবণ, একটি কপার পাত আর একটি লোহার চাবি। চাবিতে কপারের প্রলেপ দাও!</p>
+  <div id="plating"></div>
+  <div class="box tip">🧠 নিয়ম: <b>যে ধাতুর প্রলেপ দেবে ⟶ ধনাত্মক (+) প্রান্ত</b>। <b>যার উপর প্রলেপ দেবে ⟶ ঋণাত্মক (−) প্রান্ত</b>।</div>
+  <div class="flip"><div class="front">🔩 গ্যালভানাইজিং কি এভাবে হয়?</div><div class="back">না! বই বলে: যেকোনো ধাতুর উপর <b>জিংকের প্রলেপ</b> দেওয়াকে গ্যালভানাইজিং বলে, এতে <b>তড়িৎ বিশ্লেষণ লাগে না</b>। যেকোনোভাবে (যেমন গলিত জিংকে ডুবিয়ে) প্রলেপ দেওয়া যায়। টিনের চালের ঢেউটিন আসলে গ্যালভানাইজড লোহা!</div></div>
+</section>
+
+<section>
+  <h2>ধাতু পুনঃপ্রক্রিয়াজাতকরণ ♻️</h2>
+  <p>পৃথিবীতে প্রতিটি ধাতুর পরিমাণ <b>নির্দিষ্ট</b>। খনি একদিন ফুরিয়ে যাবে! তাই পুরোনো জিনিস ফেলে না দিয়ে কারখানায় পাঠিয়ে আবার ধাতু বানানো হয়। ভাঙারি জিনিসগুলো ঠিক কারখানায় পাঠাও:</p>
+  <div id="sortRec"></div>
+  <div class="rec">
+    <div><b>🌎 আমেরিকায় ব্যবহৃত কপারের</b> প্রায় 21% আসে পুনঃপ্রক্রিয়াজাত থেকে<div class="meter"><i style="width:21%;background:#c2410c"></i></div></div>
+    <div><b>🌍 ইউরোপে ব্যবহৃত অ্যালুমিনিয়ামের</b> 60% আসে পুনঃপ্রক্রিয়াজাত থেকে<div class="meter"><i style="width:60%;background:#64748b"></i></div></div>
+  </div>
+  <div class="flip"><div class="front">🌍 লাভ কী কী?</div><div class="back">খনিজ সম্পদ বাঁচে, নিষ্কাশনের বিদ্যুৎ ও জ্বালানি বাঁচে, ময়লার স্তূপ কমে, পরিবেশ দূষণ কমে।</div></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> লোহায় মরিচা পড়তে কোন দুটি জিনিস লাগে? পরীক্ষার কোন টিউব তা প্রমাণ করে?<br><b>২.</b> মরিচা পড়াকে জারণ-বিজারণ বলা হয় কেন?<br><b>৩.</b> লোহার চাবিতে কপারের প্রলেপ দেওয়ার ব্যবস্থা বর্ণনা করো।<br><b>৪.</b> গ্যালভানাইজড লোহায় আঁচড় লাগলেও মরিচা পড়ে না কেন?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> অক্সিজেন আর পানি, দুটোই। শুধু টিউব ৪-এ (পানি + অক্সিজেন) মরিচা পড়ে। টিউব ১-এ পানি নেই, টিউব ২ ও ৩-এ অক্সিজেন নেই।<br>
+    <b>২.</b> লোহা ইলেকট্রন ত্যাগ করে Fe^2+ হয় (জারণ): <span class="eq" style="display:inline-block">2Fe -> 2Fe^2+ + 4e-</span>, আর O2 ও H^+ সেই ইলেকট্রন নেয় (বিজারণ): <span class="eq" style="display:inline-block">O2 + 4H^+ + 4e- -> 2H2O</span><br>
+    <b>৩.</b> CuSO4 দ্রবণে কপার পাতকে ব্যাটারির + প্রান্তে (অ্যানোড) আর চাবিকে − প্রান্তে (ক্যাথোড) যুক্ত করে বিদ্যুৎ চালাই। অ্যানোডে <span class="eq" style="display:inline-block">Cu -> Cu^2+ + 2e-</span>, চাবিতে <span class="eq" style="display:inline-block">Cu^2+ + 2e- -> Cu</span><br>
+    <b>৪.</b> জিংক লোহার চেয়ে বেশি সক্রিয়। আঁচড় লাগলে জিংক নিজে ইলেকট্রন দিয়ে ক্ষয় হয়, লোহা অক্ষত থাকে।
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l11', title: 'পাঠ ১১: ক্ষয় ও রক্ষা', color: '#9a3412', next: 'lesson-12-sulfur.html' });
+const $ = L.$;
+
+/* ---- time machine ---- */
+(() => {
+  const svg = $('age'), seen = new Set();
+  const info = {
+    fe: '🔩 <b>লোহা</b>: বাদামি <b>মরিচা</b> পড়ে, ঝুরঝুরে হয়ে খসে পড়ে, ভেতরের লোহাও ক্ষয় হতে থাকে। মরিচা = পানিযুক্ত ফেরিক অক্সাইড Fe2O3·3H2O।',
+    cu: '🍯 <b>তামা</b>: গায়ে <b>সবুজ আস্তরণ</b> পড়ে (পুরোনো তামার মূর্তি বা পাইপে দেখা যায়)।',
+    al: '🥫 <b>অ্যালুমিনিয়াম</b>: খুব সক্রিয়, কিন্তু গায়ে পাতলা, শক্ত অক্সাইডের স্তর পড়ে। এই স্তরই ভেতরের ধাতুকে বাঁচায়, তাই হাঁড়ি-পাতিল টেকে।',
+    au: '💍 <b>সোনা</b>: কিছুই হয় না! সোনা নিষ্ক্রিয়, তাই হাজার বছর পরেও চকচকে।'
+  };
+  function draw() {
+    const y = +$('years').value / 10;
+    $('yv').textContent = $('years').value + ' বছর';
+    let s = '';
+    const items = [['fe', 50, '#9ca3af', '#92400e', 'লোহা'], ['cu', 135, '#f97316', '#10b981', 'তামা'], ['al', 220, '#e5e7eb', '#cbd5e1', 'অ্যালুমিনিয়াম'], ['au', 305, '#facc15', '#facc15', 'সোনা']];
+    items.forEach(([k, x, c1, c2, n]) => {
+      const t = k === 'al' ? Math.min(y * 3, 1) : k === 'au' ? 0 : y;
+      s += `<g class="tap" data-k="${k}"><rect x="${x - 38}" y="20" width="76" height="120" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>`;
+      s += `<rect x="${x - 22}" y="40" width="44" height="80" rx="8" fill="${c1}" stroke="#0003"/>`;
+      if (k === 'fe' || k === 'cu') for (let i = 0; i < 16; i++) { const on = i / 16 < t; if (on) s += `<circle cx="${x - 16 + (i * 13 % 32)}" cy="${48 + (i * 17 % 66)}" r="${4 + t * 6}" fill="${c2}" opacity=".85"/>`; }
+      if (k === 'fe' && t > .7) s += `<text x="${x}" y="134" text-anchor="middle" font-size="10" fill="#92400e">খসে পড়ছে</text>`;
+      if (k === 'al') s += `<rect x="${x - 22}" y="40" width="44" height="80" rx="8" fill="none" stroke="#94a3b8" stroke-width="${1 + t * 4}" opacity="${t}"/>`;
+      if (k === 'au') s += `<text x="${x}" y="88" text-anchor="middle" font-size="18">✨</text>`;
+      s += `<text x="${x}" y="160" text-anchor="middle" font-size="13" font-weight="700">${n}</text></g>`;
+    });
+    svg.innerHTML = s;
+  }
+  $('years').oninput = () => { L.pop(); draw(); };
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g) return; L.pop(); seen.add(g.dataset.k); L.say($('ageOut'), info[g.dataset.k], 'info'); if (seen.size === 4 && +$('years').value >= 5) L.win('age'); });
+  draw();
+})();
+
+/* ---- four tubes ---- */
+(() => {
+  const svg = $('tubes');
+  const guess = [null, null, null, null], rusts = [false, false, false, true];
+  const why = [
+    '১) <b>পানি নেই</b>। অনার্দ্র CaCl2 বাতাসের জলীয় বাষ্প শুষে নেয়। শুধু বায়ু থাকলে মরিচা পড়ে না।',
+    '২) <b>অক্সিজেন নেই</b>। পানি ফুটালে দ্রবীভূত অক্সিজেন বেরিয়ে যায়, আর টিউব পুরো ভরা, বাতাস নেই।',
+    '৩) <b>অক্সিজেন নেই</b>। ফুটানো পানি, আর উপরে তেলের স্তর বাতাস ঢুকতে দেয় না।',
+    '৪) <b>পানি + অক্সিজেন দুটোই আছে</b> ⟶ মরিচা পড়ল! 🟤'
+  ];
+  let locked = false, days = 0;
+  function draw() {
+    let s = '';
+    for (let i = 0; i < 4; i++) {
+      const x = 50 + i * 87;
+      s += `<g class="tap" data-t="${i}"><rect x="${x - 20}" y="14" width="40" height="22" rx="4" fill="#78350f"/><path d="M${x - 18} 36 V210 Q${x - 18} 228 ${x} 228 Q${x + 18} 228 ${x + 18} 210 V36" fill="#f8fafc" stroke="#64748b" stroke-width="3"/>`;
+      if (i === 0) for (let k = 0; k < 8; k++) s += `<circle cx="${x - 10 + (k * 7 % 20)}" cy="${218 - (k % 3) * 5}" r="3.5" fill="#e5e7eb" stroke="#64748b"/>`;
+      if (i === 1) s += `<rect x="${x - 16}" y="38" width="32" height="188" rx="4" fill="#93c5fd" opacity=".6"/>`;
+      if (i === 2) s += `<rect x="${x - 16}" y="110" width="32" height="116" rx="4" fill="#93c5fd" opacity=".6"/><rect x="${x - 16}" y="102" width="32" height="10" fill="#ca8a04" opacity=".8"/>`;
+      if (i === 3) s += `<rect x="${x - 16}" y="100" width="32" height="126" rx="4" fill="#bfdbfe" opacity=".7"/>`;
+      const r = rusts[i] ? days / 7 : 0;
+      s += `<path d="M${x - 6} 205 L${x + 4} 120 M${x - 6} 120 h20" stroke="${L.mix('#374151', '#b45309', r)}" stroke-width="${5 + r * 2}" stroke-linecap="round"/>`;
+      if (r > .3) for (let k = 0; k < 6; k++) s += `<circle cx="${x - 4 + (k * 5 % 9)}" cy="${130 + k * 12}" r="${2 + r * 2}" fill="#9a3412"/>`;
+      s += `<text x="${x}" y="70" text-anchor="middle" font-size="18" font-weight="800" fill="#475569">${'১২৩৪'[i]}</text>`;
+      s += `<text x="${x}" y="252" text-anchor="middle" font-size="18">${guess[i] == null ? '❔' : guess[i] ? '🟤' : '⚪'}</text></g>`;
+    }
+    svg.innerHTML = s;
+    $('dv').textContent = days;
+  }
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('[data-t]'); if (!g) return;
+    const i = +g.dataset.t;
+    if (locked) { L.pop(); L.say($('tubeOut'), why[i], rusts[i] ? 'good' : 'info'); return; }
+    guess[i] = guess[i] == null ? true : guess[i] ? false : true; L.pop(); draw();
+  });
+  $('lock').onclick = () => {
+    if (guess.some(g => g == null)) { L.bad(); L.say($('tubeOut'), 'চারটি টিউবেই অনুমান দাও (চাপ দিয়ে 🟤 বা ⚪)।', 'warn'); return; }
+    locked = true; $('days').disabled = false; $('lock').disabled = true; L.pop();
+    L.say($('tubeOut'), 'এবার "দিন" স্লাইডার সরিয়ে এক সপ্তাহ পার করো!', 'info');
+  };
+  $('days').oninput = () => {
+    days = +$('days').value; draw();
+    if (days === 7 && !svg.dataset.won) {
+      svg.dataset.won = 1;
+      const right = guess.filter((g, i) => g === rusts[i]).length;
+      L.win('tubes');
+      L.say($('tubeOut'), `শুধু <b>৪ নম্বরে</b> মরিচা পড়ল! তোমার অনুমান ঠিক হয়েছে ${'০১২৩৪'[right]}/৪টি।<br>👉 মরিচা পড়তে <b>পানি এবং অক্সিজেন দুটোই</b> লাগে। প্রতিটি টিউবে চাপ দিয়ে কারণ দেখো।`, 'good');
+    }
+  };
+  draw();
+})();
+
+/* ---- rust story ---- */
+(() => {
+  const svg = $('rust');
+  let st = 0;
+  function draw() {
+    let s = `<rect x="0" y="120" width="360" height="50" fill="#6b7280"/><text x="20" y="150" font-size="13" font-weight="700" fill="#fff">লোহা (Fe)</text><path d="M140 120 Q200 60 300 120 Z" fill="#bfdbfe" opacity=".8"/><text x="220" y="110" text-anchor="middle" font-size="11" fill="#1e3a8a">পানির ফোঁটা</text>`;
+    if (st >= 1) s += `<text x="70" y="50" font-size="12" font-weight="700">H2O -> H^+ + OH^-</text><circle cx="190" cy="100" r="9" fill="#f472b6"/><text x="190" y="104" text-anchor="middle" font-size="9" fill="#fff">H^+</text><circle cx="250" cy="100" r="9" fill="#60a5fa"/><text x="250" y="104" text-anchor="middle" font-size="8" fill="#fff">OH^-</text>`;
+    if (st >= 2) s += `<circle cx="170" cy="${st >= 3 ? 90 : 112}" r="11" fill="#9ca3af" stroke="#fff"/><text x="170" y="${st >= 3 ? 94 : 116}" text-anchor="middle" font-size="8" font-weight="700">Fe^2+</text><text x="120" y="112" font-size="12" font-weight="700" fill="#2563eb">e- e- ➡️</text>`;
+    if (st >= 3) s += `<circle cx="280" cy="80" r="10" fill="#ef4444"/><text x="280" y="84" text-anchor="middle" font-size="9" fill="#fff">O2</text><text x="280" y="62" text-anchor="middle" font-size="10" font-weight="700">ইলেকট্রন নিল</text>`;
+    if (st >= 4) s += `<circle cx="170" cy="70" r="11" fill="#f59e0b" stroke="#fff"/><text x="170" y="74" text-anchor="middle" font-size="8" font-weight="700">Fe^3+</text>`;
+    if (st >= 5) for (let i = 0; i < 9; i++) s += `<circle cx="${150 + i * 14}" cy="${116 - (i % 2) * 6}" r="7" fill="#9a3412"/>`;
+    if (st >= 5) s += `<text x="210" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">মরিচা Fe2O3·3H2O 🟤</text>`;
+    svg.innerHTML = s;
+  }
+  L.steps($('rustSteps'), [
+    { label: '১. পানি একটু ভাঙে', run: () => { st = 1; draw(); }, text: 'বাতাসের পানির কিছুটা বিয়োজিত হয়ে H^+ ও OH^- হয়।<div class="eq">H2O -> H^+ + OH^-</div>' },
+    { label: '২. লোহা ইলেকট্রন দেয় (জারণ)', run: () => { st = 2; draw(); }, text: 'H^+-এর সংস্পর্শে লোহা ইলেকট্রন ত্যাগ করে Fe^2+ হয়। ইলেকট্রন হারানো = <b>জারণ</b>।<div class="eq">2Fe -> 2Fe^2+ + 4e-</div>' },
+    { label: '৩. অক্সিজেন ইলেকট্রন নেয় (বিজারণ)', run: () => { st = 3; draw(); }, text: 'লোহার দেওয়া ইলেকট্রন O2 আর H^+ গ্রহণ করে পানি বানায়। ইলেকট্রন পাওয়া = <b>বিজারণ</b>।<div class="eq">O2 + 4H^+ + 4e- -> 2H2O</div>' },
+    { label: '৪. Fe^2+ থেকে Fe^3+', run: () => { st = 4; draw(); }, text: '<div class="eq">4Fe^2+ + 4H^+ + O2 -> 4Fe^3+ + 2H2O</div>' },
+    { label: '৫. মরিচা তৈরি!', run: () => { st = 5; draw(); }, text: 'Fe^3+ আর OH^- মিলে ফেরিক হাইড্রক্সাইড, যা পানিযুক্ত ফেরিক অক্সাইড বা <b>মরিচা</b> হয়।<div class="eq">Fe^3+ + 3OH^- -> Fe(OH)3</div><div class="eq">2Fe(OH)3 -> Fe2O3·3H2O</div>' }
+  ], 'rust', () => { st = 0; draw(); });
+  draw();
+})();
+
+/* ---- protection lab ---- */
+(() => {
+  const P = {
+    none: ['❌ কিছুই না', null], paint: ['🎨 রং করা', '#2563eb'], cu: ['🟠 কপারের প্রলেপ', '#f97316'], zn: ['⚪ জিংকের প্রলেপ (গ্যালভানাইজিং)', '#cbd5e1']
+  };
+  const svg = $('plate'), tried = new Set();
+  let cur = null, scratch = false, t = 0, anim = null;
+  Object.entries(P).forEach(([k, [n]]) => {
+    const b = L.h('button', 'chip', n);
+    b.onclick = () => { cur = k; t = 0; [...$('prot').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); draw(); L.say($('protOut'), `${n} বাছা হলো। এবার বৃষ্টিতে রাখো।`, 'info'); };
+    $('prot').append(b);
+  });
+  $('scratch').onclick = () => { scratch = !scratch; t = 0; $('scratch').textContent = '🔪 আঁচড়: ' + (scratch ? 'আছে' : 'নেই'); $('scratch').classList.toggle('on', scratch); L.pop(); draw(); };
+  function rustAmount() {
+    if (cur === 'none') return { all: t, scr: 0, zn: 0 };
+    if (cur === 'zn') return { all: 0, scr: 0, zn: scratch ? t : t * .15 };
+    if (!scratch) return { all: 0, scr: 0, zn: 0 };
+    return { all: 0, scr: cur === 'cu' ? t * 1.3 : t, zn: 0 };
+  }
+  function draw() {
+    const c = cur ? P[cur][1] : null, r = rustAmount();
+    let s = '';
+    for (let i = 0; i < 30; i++) s += `<line x1="${(i * 37) % 360}" y1="${(i * 23 + t * 200) % 60}" x2="${(i * 37) % 360 - 3}" y2="${(i * 23 + t * 200) % 60 + 10}" stroke="#60a5fa" stroke-width="2"/>`;
+    s += `<rect x="40" y="70" width="280" height="70" rx="6" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/>`;
+    if (c) s += `<rect x="40" y="70" width="280" height="70" rx="6" fill="${L.mix(c, '#e5e7eb', r.zn * .6)}" opacity="${1 - r.zn * .3}"/>`;
+    if (scratch) s += `<path d="M90 100 L270 112" stroke="#6b7280" stroke-width="6" stroke-linecap="round"/>`;
+    if (r.all > 0) for (let i = 0; i < 40; i++) if (i / 40 < r.all) s += `<circle cx="${50 + (i * 47 % 260)}" cy="${76 + (i * 13 % 58)}" r="${4 + r.all * 6}" fill="#9a3412" opacity=".85"/>`;
+    if (r.scr > 0) for (let i = 0; i < 14; i++) s += `<circle cx="${90 + i * 13}" cy="${100 + i * .9}" r="${2 + Math.min(1, r.scr) * 6}" fill="#9a3412" opacity=".9"/>`;
+    s += `<text x="180" y="162" text-anchor="middle" font-size="12" font-weight="700">লোহার পাত ${cur ? '· ' + P[cur][0] : ''}</text>`;
+    svg.innerHTML = s;
+  }
+  function verdict() {
+    const k = cur + (scratch ? '+s' : '');
+    const msg = {
+      none: ['😱 পুরো পাতে মরিচা! খোলা লোহা পানি আর অক্সিজেন পেয়েছে।', 'bad'],
+      'none+s': ['😱 পুরো পাতে মরিচা!', 'bad'],
+      paint: ['🎉 মরিচা নেই! রং লোহাকে পানি আর বাতাস থেকে আড়াল করে রেখেছে। (বাড়ির গ্রিল-দরজা এজন্যই রং করা হয়)', 'good'],
+      'paint+s': ['😟 আঁচড়ের জায়গায় মরিচা! সেখানে লোহা খোলা হয়ে গেছে।', 'warn'],
+      cu: ['🎉 মরিচা নেই! কপার কম সক্রিয়, নিজে সহজে ক্ষয় হয় না, আর লোহাকে ঢেকে রাখে।', 'good'],
+      'cu+s': ['😱 আঁচড়ে মরিচা, আর বেশ দ্রুত! লোহা কপারের চেয়ে <b>বেশি সক্রিয়</b>, তাই আঁচড়ের জায়গায় লোহাই ইলেকট্রন দিয়ে ক্ষয় হয়।', 'bad'],
+      zn: ['🎉 মরিচা নেই! জিংকের প্রলেপ লোহাকে ঢেকে রেখেছে।', 'good'],
+      'zn+s': ['🤯 আঁচড় থাকলেও লোহায় মরিচা নেই! জিংক লোহার চেয়ে <b>বেশি সক্রিয়</b>, তাই জিংক নিজে ইলেকট্রন দিয়ে ক্ষয় হচ্ছে (প্রলেপ ফিকে হলো), লোহা বাঁচল। এটাই <b>আত্মত্যাগী সুরক্ষা</b>।', 'good']
+    }[k];
+    L.say($('protOut'), msg[0], msg[1]); msg[1] === 'good' ? L.good() : L.bad();
+    tried.add(k);
+    $('protGot').innerHTML = ['paint+s', 'cu+s', 'zn+s'].map(x => `<span class="pill ${tried.has(x) ? 'done' : ''}">${tried.has(x) ? '✅' : '⬜'} ${P[x.split('+')[0]][0].split(' (')[0]} + আঁচড়</span>`).join('');
+    if (['paint+s', 'cu+s', 'zn+s'].every(x => tried.has(x)) && !svg.dataset.won) { svg.dataset.won = 1; L.win('protect'); }
+  }
+  $('rain').onclick = () => {
+    if (!cur) { L.bad(); L.say($('protOut'), 'আগে একটি উপায় বাছো।', 'warn'); return; }
+    if (anim) return;
+    t = 0; L.pop();
+    const t0 = performance.now();
+    anim = requestAnimationFrame(function f(now) { t = Math.min(1, (now - t0) / 2500); draw(); if (t < 1) anim = requestAnimationFrame(f); else { anim = null; verdict(); } });
+  };
+  $('protGot').innerHTML = ['রং', 'কপার', 'জিংক'].map(n => `<span class="pill">⬜ ${n} + আঁচড়</span>`).join('');
+  draw();
+})();
+
+L.cell($('plating'), {
+  A: { name: 'কপার পাত', color: '#c2410c', w: 22, ion: 'Cu^2+', ionColor: '#2563eb', metal: '#c2410c' },
+  B: { name: 'লোহার চাবি', color: '#94a3b8', w: 10, key: true, ion: 'Fe^2+', ionColor: '#64748b', metal: '#94a3b8' },
+  sol: '#60a5fa', solName: 'CuSO4 দ্রবণ', want: '+', key: 'plate',
+  ok: '🎉 চাবিতে লালচে কপারের প্রলেপ পড়ল! 🔑<div class="eq">অ্যানোড (কপার পাত): Cu -> Cu^2+ + 2e- [জারণ]</div><div class="eq">ক্যাথোড (চাবি): Cu^2+ + 2e- -> Cu [বিজারণ]</div>',
+  wrong: '😬 উল্টো হলো! চাবি নিজেই ক্ষয় হচ্ছে, আর কপার পাতে লোহা জমছে। যে ধাতুর <b>প্রলেপ দেবে</b> (কপার) সেটা + প্রান্তে লাগাও। ↺ চেপে আবার চেষ্টা করো।'
+});
+
+L.sort($('sortRec'), {
+  key: 'rec',
+  buckets: [['al', '🏭 অ্যালুমিনিয়াম কারখানা', '#64748b'], ['fe', '🏭 লোহা কারখানা', '#57534e'], ['cu', '🏭 কপার কারখানা', '#c2410c']],
+  items: [['🥤 কোমল পানীয়ের ক্যান', 'al', 'ক্যান অ্যালুমিনিয়ামের।'], ['🍳 পুরোনো হাঁড়ি-পাতিল (অ্যালুমিনিয়াম)', 'al', 'বইয়ের উদাহরণ।'], ['🔩 মরিচা ধরা রড', 'fe', 'পরিত্যক্ত লোহা।'], ['🚲 ভাঙা সাইকেলের ফ্রেম (স্টিল)', 'fe', 'স্টিলের প্রধান ধাতু লোহা।'], ['🔌 পুরোনো বৈদ্যুতিক তার', 'cu', 'তার কপারের।'], ['⚙️ পুরোনো মোটরের কয়েল', 'cu', 'কয়েলে কপারের তার।']]
+});
+
+L.quiz($('quiz'), [
+  ['মরিচার রাসায়নিক নাম কী?', ['পানিযুক্ত ফেরিক অক্সাইড Fe2O3·3H2O', 'আয়রন সালফাইড', 'বিশুদ্ধ লোহা'], 'লোহা + অক্সিজেন + পানি।'],
+  ['লোহায় মরিচা পড়তে কী লাগে?', ['অক্সিজেন ও পানি দুটোই', 'শুধু পানি', 'শুধু বাতাস', 'তাপ'], 'টিউব ৪ দেখো।'],
+  ['পরীক্ষায় পানি ফুটানো হয় কেন?', ['দ্রবীভূত অক্সিজেন সরাতে', 'পানি গরম রাখতে', 'জীবাণু মারতে'], 'বইয়ের চিত্র ১০.১০-এর নিচে লেখা।'],
+  ['2Fe -> 2Fe^2+ + 4e- কোন বিক্রিয়া?', ['জারণ', 'বিজারণ', 'প্রশমন'], 'ইলেকট্রন হারানো = জারণ।'],
+  ['ইলেকট্রোপ্লেটিং-এ যে ধাতুর প্রলেপ দেওয়া হবে, সেটি যুক্ত হয়...', ['ব্যাটারির + প্রান্তে', 'ব্যাটারির − প্রান্তে', 'কোথাও না'], 'সেটা অ্যানোড, ক্ষয় হয়ে আয়ন দেয়।'],
+  ['গ্যালভানাইজিং মানে কী?', ['ধাতুর উপর জিংকের প্রলেপ', 'ধাতুর উপর কপারের প্রলেপ', 'রং করা'], 'তড়িৎ বিশ্লেষণ লাগে না।'],
+  ['গ্যালভানাইজড লোহায় আঁচড় লাগলে কে ক্ষয় হয়?', ['জিংক', 'লোহা', 'কেউ না'], 'জিংক বেশি সক্রিয়, নিজে ক্ষয় হয়ে লোহাকে বাঁচায়।'],
+  ['ইউরোপে ব্যবহৃত অ্যালুমিনিয়ামের কত % পুনঃপ্রক্রিয়াজাত?', ['60%', '21%', '100%'], 'আমেরিকায় কপারের 21%।']
+], 'quiz');
+</script>
+</body>
+</html>

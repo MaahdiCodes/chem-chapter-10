@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রসায়ন অধ্যায় ১০: খনিজ সম্পদ</title>
+<!--#common-->
+<style>
+  body{padding-bottom:30px}
+  .hero{text-align:center;padding:18px 12px 6px}
+  .hero h1{font-size:1.45rem;margin:.2em 0;background:linear-gradient(90deg,#e11d48,#d97706,#16a34a,#0891b2,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:.3em 0;color:#475569}
+  .total{display:inline-block;margin:8px 0;padding:6px 16px;border-radius:99px;background:#fef3c7;font-weight:800;font-size:1.1rem}
+  .grp{margin:18px 10px 6px;font-size:1.1rem;font-weight:800;color:#334155}
+  .grp small{font-weight:400;color:#64748b}
+  .path{display:grid;gap:10px;padding:0 10px}
+  .tile{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:#fff;text-decoration:none;color:#111;border:3px solid var(--tc);box-shadow:0 4px 0 var(--tc);transition:transform .15s}
+  .tile:hover,.tile:focus{transform:translateY(-3px) rotate(-.5deg)}
+  .tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--tc)}
+  .num{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;background:var(--tc);color:#fff;position:relative}
+  .num i{position:absolute;bottom:-4px;right:-6px;font-style:normal;font-size:.75rem;background:#fff;color:#111;border-radius:99px;padding:0 5px;border:2px solid var(--tc);font-weight:800}
+  .tile b{display:block;font-size:1.02rem}
+  .tile small{color:#64748b;font-size:.82rem;line-height:1.3;display:block}
+  .st{font-weight:800;font-size:.95rem;white-space:nowrap;text-align:right}
+  .tile.done{background:linear-gradient(90deg,#f0fdf4,#fff)}
+  .go{display:block;margin:10px auto;max-width:320px;text-align:center;padding:14px;border-radius:16px;background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;font-weight:800;font-size:1.1rem;text-decoration:none;box-shadow:0 5px 0 #6d28d9}
+  .foot{text-align:center;margin-top:18px;font-size:.85rem;color:#64748b}
+  .foot button{font-size:.8rem}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div style="font-size:2.6rem">⚗️⛏️✨</div>
+  <h1>খনিজ সম্পদ: ধাতু ও অধাতু</h1>
+  <p>রসায়ন ৯ম-১০ম শ্রেণি · অধ্যায় ১০ · খেলতে খেলতে শিখি!</p>
+  <div class="total" id="total">⭐ 0</div>
+  <a class="go" id="go" href="lesson-01-atom-ion.html">▶ শুরু করো</a>
+</div>
+
+<div class="grp">🧱 ভিত্তি <small>(আগে এগুলো, তাহলে অধ্যায় সহজ হবে)</small></div>
+<div class="path" id="g1"></div>
+<div class="grp">⛏️ অধ্যায় ১০ <small>(বই পৃ. ২৩৩–২৫৭)</small></div>
+<div class="path" id="g2"></div>
+<div class="grp">📝 অনুশীলন <small>(বই পৃ. ২৫৮–২৬০)</small></div>
+<div class="path" id="g3"></div>
+
+<div class="foot">
+  <p>প্রতিটি পাঠে ছবিতে চাপ দাও, টেনে আনো, খেলো, আর ⭐ জেতো!</p>
+  <button id="reset">↺ সব অগ্রগতি মুছে নতুন করে শুরু</button>
+</div>
+
+<script>
+const LESSONS = [
+  [1, 'l1', 'lesson-01-atom-ion.html', '⚛️', 'পরমাণু ও আয়ন', 'ইলেকট্রন দিলে-নিলে কী হয়?', '#2563eb'],
+  [1, 'l2', 'lesson-02-redox.html', '🔁', 'জারণ ও বিজারণ', 'জা-হা, বি-পে!', '#e11d48'],
+  [1, 'l3', 'lesson-03-formula.html', '🔤', 'প্রতীক, আয়ন ও সংকেত', 'Al2O3 কেন এমন?', '#0891b2'],
+  [1, 'l4', 'lesson-04-equation.html', '⚖️', 'বিক্রিয়া ও সমীকরণ', 'পরমাণু গুনে সমতা করো', '#16a34a'],
+  [2, 'l5', 'lesson-05-minerals.html', '⛰️', 'খনিজ, শিলা ও আকরিক', 'ঘরেই খনি! শিলার জাদুর যন্ত্র', '#d97706'],
+  [2, 'l6', 'lesson-06-concentration.html', '🧲', 'চূর্ণন ও ঘনীকরণ', 'ক্রাশার, ফেনা, চুম্বক', '#7c3aed'],
+  [2, 'l7', 'lesson-07-roasting.html', '🔥', 'ভস্মীকরণ ও তাপজারণ', 'চুলা চালাও!', '#ea580c'],
+  [2, 'l8', 'lesson-08-reduction.html', '🥊', 'সক্রিয়তা ও বিজারণ', 'দড়ি টানাটানি, Al-এর বিদ্যুৎ', '#db2777'],
+  [2, 'l9', 'lesson-09-refining-iron.html', '🏭', 'বিশুদ্ধিকরণ ও লোহা', 'বিগালক, বাত্যাচুল্লি', '#0d9488'],
+  [2, 'l10', 'lesson-10-alloys.html', '💍', 'সংকর ধাতু', 'অ্যালয়ের রান্নাঘর, ক্যারেট', '#a16207'],
+  [2, 'l11', 'lesson-11-corrosion.html', '🛡️', 'ক্ষয় ও রক্ষা', 'মরিচা, প্রলেপ, পুনঃপ্রক্রিয়া', '#9a3412'],
+  [2, 'l12', 'lesson-12-sulfur.html', '💛', 'সালফার ও সালফিউরিক এসিড', 'ফ্রাশ পাইপ, স্পর্শ পদ্ধতি', '#ca8a04'],
+  [3, 'l13', 'lesson-13-practice.html', '🎓', 'পরীক্ষার প্রস্তুতি', 'বইয়ের প্রশ্ন, ফ্ল্যাশকার্ড', '#4f46e5']
+];
+const BN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+const sub = s => s.replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map(c => '₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
+let total = 0, firstOpen = null;
+LESSONS.forEach(([g, id, href, emo, name, desc, col], i) => {
+  let got = [];
+  try { got = JSON.parse(localStorage.getItem('chem10:' + id) || '[]'); } catch (e) {}
+  const done = got.includes('done'), stars = got.filter(x => x !== 'done').length;
+  total += stars;
+  if (!done && !firstOpen) firstOpen = [href, i + 1, name];
+  const a = document.createElement('a');
+  a.href = href; a.className = 'tile' + (done ? ' done' : ''); a.style.setProperty('--tc', col);
+  a.innerHTML = `<span class="num">${emo}<i>${BN(i + 1)}</i></span><span><b>পাঠ ${BN(i + 1)}: ${name}</b><small>${sub(desc)}</small></span><span class="st">${done ? '✅' : ''}<br>⭐ ${BN(stars)}</span>`;
+  document.getElementById('g' + g).append(a);
+});
+document.getElementById('total').textContent = '⭐ মোট ' + BN(total);
+const go = document.getElementById('go');
+if (firstOpen) { go.href = firstOpen[0]; go.textContent = (firstOpen[1] === 1 ? '▶ শুরু করো: ' : '▶ চালিয়ে যাও: ') + 'পাঠ ' + BN(firstOpen[1]); }
+else { go.href = 'lesson-13-practice.html'; go.textContent = '🏆 সব শেষ! আবার রিভিশন দাও'; }
+const reset = document.getElementById('reset');
+let armed = false;
+reset.onclick = () => {
+  if (!armed) {
+    armed = true;
+    reset.textContent = '⚠️ সব ⭐ আর ✅ মুছে যাবে। নিশ্চিত হলে আবার চাপো';
+    setTimeout(() => { armed = false; reset.textContent = '↺ সব অগ্রগতি মুছে নতুন করে শুরু'; }, 4000);
+    return;
+  }
+  try { Object.keys(localStorage).filter(k => k.startsWith('chem10:') && k !== 'chem10:mute').forEach(k => localStorage.removeItem(k)); } catch (e) {}
+  location.reload();
+};
+</script>
+</body>
+</html>

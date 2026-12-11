@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৯: ধাতু বিশুদ্ধিকরণ ও লোহা নিষ্কাশন</title>
+<!--#common-->
+<style>
+  #bf .zone{cursor:pointer;transition:opacity .3s}
+  #bf .zone:hover{opacity:.85}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>এখনো ভেজাল! 🧐</h2>
+  <p>বিজারণ করে যে ধাতু পাওয়া যায়, তা <b>পুরোপুরি বিশুদ্ধ নয়</b>। কিছু অপদ্রব্য থেকেই যায়। তাই শেষ ধাপ: <b>ধাতু বিশুদ্ধিকরণ</b>। বইয়ে দুটি উপায়:</p>
+  <div class="cards">
+    <div class="flip"><div class="front">🧂 বিগালক যোগ</div><div class="back">গলিত ধাতুতে মিশে থাকা <b>খনিজমল</b> সরাতে একটা পদার্থ (বিগালক) দেওয়া হয়। দুটো মিলে হয় <b>ধাতুমল</b>, যা ধাতুর উপর ভেসে থাকে।</div></div>
+    <div class="flip"><div class="front">⚡ তড়িৎ বিশোধন</div><div class="back">বিদ্যুৎ দিয়ে অবিশুদ্ধ ধাতুর পরমাণুকে আয়ন বানিয়ে বিশুদ্ধ পাতে জমা করা। কপার 98% থেকে <b>99.9%</b> বিশুদ্ধ হয়!</div></div>
+  </div>
+  <div class="box tip">📖 নতুন শব্দ: <b>বিগালক</b> (ফ্লাক্স) = যে পদার্থ যোগ করা হয় · <b>ধাতুমল</b> (স্ল্যাগ) = বিগালক + খনিজমল মিলে যা তৈরি হয়</div>
+</section>
+
+<section>
+  <h2>বিগালকের জাদু 🧙</h2>
+  <p>নিয়ম: <b>বিপরীত জুটি বাঁধে!</b> খনিজমল <b>এসিডিক</b> হলে দাও <b>ক্ষারকীয়</b> বিগালক (CaO)। খনিজমল <b>ক্ষারকীয়</b> হলে দাও <b>এসিডিক</b> বিগালক (SiO2)।</p>
+  <svg id="flux" viewBox="0 0 360 240" aria-label="বিগালক পাত্র"></svg>
+  <div class="row" id="fluxBtns"><button id="addCaO">➕ CaO দাও (ক্ষারকীয়)</button><button id="addSiO2">➕ SiO2 দাও (এসিডিক)</button></div>
+  <div class="box" id="fluxOut"></div>
+</section>
+
+<section>
+  <h2>⚡ কপারকে ঝকঝকে বিশুদ্ধ করো</h2>
+  <p>পাত্রে <b>CuSO4</b>-এর নীল দ্রবণ। বামে <b>মোটা অবিশুদ্ধ</b> কপার দণ্ড, ডানে <b>পাতলা বিশুদ্ধ</b> কপার দণ্ড। কোনটা ব্যাটারির কোন প্রান্তে লাগালে অবিশুদ্ধ কপার বিশুদ্ধ দণ্ডে চলে যাবে?</p>
+  <div id="cuCell"></div>
+  <div class="flip"><div class="front">💡 ইঙ্গিত চাও?</div><div class="back">যে দণ্ড থেকে Cu পরমাণু ইলেকট্রন <b>হারিয়ে</b> (জারণ) Cu^2+ হয়ে দ্রবণে যাবে, সেটা <b>অ্যানোড (+)</b>। আমরা চাই অবিশুদ্ধ দণ্ড ক্ষয় হোক!</div></div>
+</section>
+
+<section>
+  <h2>কোন দণ্ডে কী? 🔌</h2>
+  <div id="sortCu"></div>
+</section>
+
+<section>
+  <h2>লোহা বানানোর তিন ধাপ 🏗️</h2>
+  <p>লোহার প্রধান আকরিক <b>হেমাটাইট</b> (Fe2O3)। বই অনুযায়ী তিনটি ধাপ। ক্রমে সাজাও:</p>
+  <div id="ordFe"></div>
+  <div class="box info">📌 বইয়ের এখানে <b>"গাঢ়ীকরণ"</b> মানে পাঠ ৬-এর <b>ঘনীকরণ</b>, একই জিনিস। আর <b>বাত্যাচুল্লি</b> = ব্লাস্ট ফার্নেস (বাতাস ফুঁ দেওয়া চুল্লি)।</div>
+</section>
+
+<section>
+  <h2>বাত্যাচুল্লি চালাও! 🔥🏭</h2>
+  <p class="tip" id="bfTip">১) উপরের মুখে চাপ দিয়ে কাঁচামাল ঢালো</p>
+  <svg id="bf" viewBox="0 0 360 430" aria-label="বাত্যাচুল্লি"></svg>
+  <div class="row"><button id="bfAir" disabled>💨 গরম বায়ু চালাও</button></div>
+  <div class="box" id="bfOut">তিনটি কাঁচামাল: <b>লোহার আকরিক</b> (Fe2O3), <b>কোক</b> (প্রায় বিশুদ্ধ কার্বন), <b>চুনাপাথর</b> (CaCO3)।</div>
+  <div class="row" id="bfGot"></div>
+</section>
+
+<section>
+  <h2>বইয়ের ভুল ধরো! 🕵️</h2>
+  <p>বইয়ের পৃ. ২৪৬-এ বাত্যাচুল্লির সমীকরণগুলো নিচে <b>বইয়ে যেমন ছাপা</b> তেমন দেওয়া আছে। পরমাণু গুনে দেখো কোনগুলো ঠিক, কোনগুলোতে ছাপার ভুল। ভুল হলে ▲▼ চেপে ঠিক করো।</p>
+  <div id="bal"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> বিগালক কী? খনিজমল এসিডিক হলে কোন বিগালক দেবে?<br><b>২.</b> তড়িৎ বিশোধনে অবিশুদ্ধ কপার কোন ইলেকট্রোড? দুই ইলেকট্রোডের সমীকরণ লেখো।<br><b>৩.</b> বাত্যাচুল্লিতে চুনাপাথর কেন দেওয়া হয়?<br><b>৪.</b> বাত্যাচুল্লিতে হেমাটাইট থেকে লোহা পাওয়ার সমীকরণ লেখো।</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> খনিজমল সরাতে যে পদার্থ যোগ করা হয়, তাকে বিগালক বলে। এসিডিক খনিজমলে (যেমন SiO2) ক্ষারকীয় বিগালক CaO দেওয়া হয়।<br>
+    <b>২.</b> অ্যানোড (+)। অ্যানোডে: <span class="eq" style="display:inline-block">Cu -> Cu^2+ + 2e-</span> (জারণ); ক্যাথোডে: <span class="eq" style="display:inline-block">Cu^2+ + 2e- -> Cu</span> (বিজারণ)।<br>
+    <b>৩.</b> চুনাপাথর ভেঙে CaO হয়, যা ক্ষারকীয় বিগালক। এটি এসিডিক খনিজমল বালির (SiO2) সাথে মিলে ধাতুমল CaSiO3 বানায়, যা গলিত লোহার উপর ভাসে ও আলাদা করা যায়।<div class="eq">CaCO3 -> CaO + CO2</div><div class="eq">CaO + SiO2 -> CaSiO3</div>
+    <b>৪.</b><div class="eq">Fe2O3 + 3C -> 2Fe + 3CO</div>অথবা ধাপে ধাপে CO দিয়ে: <div class="eq">3Fe2O3 + CO -> 2Fe3O4 + CO2</div><div class="eq">Fe3O4 + 4CO -> 3Fe + 4CO2</div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l9', title: 'পাঠ ৯: বিশুদ্ধিকরণ ও লোহা', color: '#0d9488', next: 'lesson-10-alloys.html' });
+const $ = L.$;
+const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
+
+/* ---- flux game ---- */
+(() => {
+  const ROUNDS = [
+    { g: 'SiO2', gn: 'বালি (SiO2)', type: 'এসিডিক', need: 'CaO', slag: 'CaO + SiO2 -> CaSiO3', gc: '#facc15' },
+    { g: 'CaO', gn: 'চুন জাতীয় খনিজমল (CaO)', type: 'ক্ষারকীয়', need: 'SiO2', slag: 'SiO2 + CaO -> CaSiO3', gc: '#e2e8f0' }
+  ];
+  const svg = $('flux');
+  let r = 0, state = 'mix', frame = 0, rise = 0, skimmed = 0;
+  const dots = Array.from({ length: 22 }, (_, i) => [Math.random(), Math.random(), i]);
+  function intro() { const R = ROUNDS[r]; state = 'mix'; rise = 0; skimmed = 0; L.say($('fluxOut'), `রাউন্ড ${"১২"[r]}: গলিত ধাতুতে মিশে আছে <b>${R.gn}</b>, যা <b>${R.type}</b>। কোন বিগালক দেবে?`, 'info'); }
+  function step() {
+    frame++;
+    const R = ROUNDS[r];
+    if (state === 'react') rise = Math.min(1, rise + .01);
+    let s = `<path d="M70 40 L290 40 L270 220 Q180 236 90 220 Z" fill="#78716c" stroke="#44403c" stroke-width="5"/><path d="M82 70 L278 70 L264 212 Q180 226 96 212 Z" fill="#f97316"/>`;
+    s += `<text x="180" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#7c2d12">গলিত ধাতু</text>`;
+    if (state === 'mix' || state === 'react') dots.forEach(([a, b]) => {
+      const y0 = 90 + b * 100, y = y0 - (y0 - 82) * rise;
+      s += `<circle cx="${100 + a * 160}" cy="${y + Math.sin(frame * .05 + a * 9) * 2}" r="5" fill="${rise > .5 ? '#64748b' : R.gc}" stroke="#0004"/>`;
+    });
+    if (state === 'float' || state === 'react' && rise >= 1) {
+      if (skimmed < 1) s += `<g class="tap" id="slag"><rect x="${84 + skimmed * 260}" y="62" width="192" height="22" rx="6" fill="#64748b"/><text x="${180 + skimmed * 260}" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">ধাতুমল CaSiO3 👆 সরাও</text></g>`;
+    }
+    if (state === 'clean') s += `<text x="180" y="120" text-anchor="middle" font-size="30">✨</text><text x="180" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">বিশুদ্ধ ধাতু!</text>`;
+    s += `<text x="180" y="28" text-anchor="middle" font-size="12" font-weight="700">রাউন্ড ${"১২"[r]} / ২</text>`;
+    if (state === 'skim') { skimmed = Math.min(1, skimmed + .03); s += `<rect x="${84 + skimmed * 260}" y="62" width="192" height="22" rx="6" fill="#64748b"/>`; if (skimmed >= 1) { state = 'clean'; done(); } }
+    svg.innerHTML = s;
+    if (state === 'react' && rise >= 1) state = 'float';
+  }
+  function done() {
+    L.good();
+    if (r === 0) { L.say($('fluxOut'), '🎉 ধাতুমল সরে গেল, ধাতু পরিষ্কার! পরের রাউন্ডে যাচ্ছি...', 'good'); setTimeout(() => { r = 1; intro(); }, 2200); }
+    else { L.win('flux'); L.say($('fluxOut'), '🏆 দুটো রাউন্ডই পারলে! মনে রাখো: <b>এসিডিক খনিজমল ⟶ ক্ষারকীয় বিগালক (CaO)</b>, <b>ক্ষারকীয় খনিজমল ⟶ এসিডিক বিগালক (SiO2)</b>।', 'good'); }
+  }
+  const add = f => {
+    if (state !== 'mix') return;
+    const R = ROUNDS[r];
+    if (f !== R.need) { L.bad(); L.shake(svg); L.say($('fluxOut'), `❌ ${R.g} আর ${f} দুটোই ${R.type}! একই ধরনের দুজন জুটি বাঁধে না। বিপরীতটা দাও।`, 'bad'); return; }
+    state = 'react'; L.pop();
+    L.say($('fluxOut'), `✅ ${R.type} খনিজমল আর ${f === 'CaO' ? 'ক্ষারকীয়' : 'এসিডিক'} বিগালক মিলে <b>ধাতুমল</b> তৈরি হচ্ছে! এটা হালকা, গলিত ধাতুতে মেশে না, তাই উপরে ভেসে উঠছে।<div class="eq">${R.slag}</div>👆 ভেসে ওঠা ধাতুমলে চাপ দিয়ে সরাও।`, 'good');
+  };
+  $('addCaO').onclick = () => add('CaO');
+  $('addSiO2').onclick = () => add('SiO2');
+  svg.addEventListener('click', e => { if (e.target.closest('#slag') && state === 'float') { state = 'skim'; L.pop(); } });
+  intro();
+  loopIf(svg, step);
+})();
+
+L.cell($('cuCell'), {
+  A: { name: 'অবিশুদ্ধ Cu (মোটা)', color: '#9a3412', w: 34, dirty: true, ion: 'Cu^2+', ionColor: '#2563eb', metal: '#c2410c' },
+  B: { name: 'বিশুদ্ধ Cu (পাতলা)', color: '#ea580c', w: 12, ion: 'Cu^2+', ionColor: '#2563eb', metal: '#ea580c' },
+  sol: '#60a5fa', solName: 'CuSO4 দ্রবণ', want: '+', key: 'cu',
+  ok: '🎉 ঠিক! অবিশুদ্ধ দণ্ড (অ্যানোড +) ক্ষয় হয়ে Cu^2+ দ্রবণে গেল, আর পাতলা বিশুদ্ধ দণ্ডে (ক্যাথোড −) জমা হলো। অপদ্রব্য নিচে কাদা হয়ে পড়ল।<div class="eq">অ্যানোড: Cu -> Cu^2+ + 2e-</div><div class="eq">ক্যাথোড: Cu^2+ + 2e- -> Cu</div>ফল: <b>98% ⟶ 99.9%</b> বিশুদ্ধ কপার!',
+  wrong: '😬 উল্টো হয়ে গেল! বিশুদ্ধ দণ্ডটাই ক্ষয় হয়ে অবিশুদ্ধ দণ্ডে জমা হলো। অবিশুদ্ধ দণ্ডকে <b>+ (অ্যানোড)</b> বানাও। ↺ চেপে আবার চেষ্টা করো।'
+});
+
+L.sort($('sortCu'), {
+  key: 'sort',
+  buckets: [['a', '➕ অ্যানোড', '#dc2626'], ['c', '➖ ক্যাথোড', '#1f2937']],
+  items: [
+    ['মোটা অবিশুদ্ধ কপার', 'a', 'অবিশুদ্ধটাকেই ক্ষয় করাতে চাই।'], ['পাতলা বিশুদ্ধ কপার', 'c', 'এখানে বিশুদ্ধ কপার জমে।'],
+    ['Cu -> Cu^2+ + 2e-', 'a', 'ইলেকট্রন হারানো = জারণ, অ্যানোডে হয়।', 'জা-হা মনে করো'], ['Cu^2+ + 2e- -> Cu', 'c', 'ইলেকট্রন পাওয়া = বিজারণ, ক্যাথোডে হয়।'],
+    ['ধীরে ধীরে চিকন হয়', 'a', 'পরমাণু আয়ন হয়ে দ্রবণে চলে যায়।'], ['ধীরে ধীরে মোটা হয়', 'c', 'দ্রবণ থেকে Cu জমা হয়।'],
+    ['ব্যাটারির + প্রান্তে', 'a', 'অ্যানোড = ধনাত্মক।'], ['নিচে অপদ্রব্যের কাদা জমে', 'a', 'অবিশুদ্ধ দণ্ড থেকে অপদ্রব্য খসে পড়ে।']
+  ]
+});
+
+L.order($('ordFe'), { key: 'ordFe', items: ['🧹 গাঢ়ীকরণ (ঘনীকরণ)', '🔥 ভস্মীকরণ / তাপজারণ', '🏭 বাত্যাচুল্লিতে বিগলন'] });
+
+/* ---- blast furnace ---- */
+(() => {
+  const svg = $('bf');
+  const Z = {
+    top: { y: [110, 190], c: '#fdba74', n: 'উপরের অংশ (কম গরম)', t: 'নিচ থেকে উঠে আসা CO গ্যাস আকরিককে ধাপে ধাপে বিজারিত করে:<div class="eq">3Fe2O3 + CO -> 2Fe3O4 + CO2</div><div class="eq">Fe3O4 + 4CO -> 3Fe + 4CO2</div>' },
+    mid: { y: [190, 280], c: '#fb923c', n: 'মাঝের অংশ (বেশ গরম)', t: 'চুনাপাথর ভেঙে চুন হয়, চুন বালির সাথে মিলে ধাতুমল বানায়:<div class="eq">CaCO3 -> CaO + CO2</div><div class="eq">CaO + SiO2 -> CaSiO3 (ধাতুমল)</div>CO2 আবার কোকের সাথে বিক্রিয়া করে CO বানায়:<div class="eq">CO2 + C -> 2CO</div>' },
+    bot: { y: [280, 345], c: '#ef4444', n: 'নিচের অংশ (সবচেয়ে গরম)', t: 'গরম বায়ুর অক্সিজেনে কোক জ্বলে প্রচণ্ড তাপ তৈরি হয়:<div class="eq">C + O2 -> CO2</div>কার্বন সরাসরি আকরিক থেকে অক্সিজেন কেড়ে নেয়:<div class="eq">Fe2O3 + 3C -> 2Fe + 3CO</div>' }
+  };
+  let load = 0, air = false, frame = 0, iron = 0, slag = 0, pourI = 0, pourS = 0;
+  const got = new Set(), charge = [];
+  const NEED = ['top', 'mid', 'bot', 'iron', 'slag'];
+  const drawGot = () => { $('bfGot').innerHTML = [['top', 'উপর'], ['mid', 'মাঝ'], ['bot', 'নিচ'], ['iron', 'লোহা'], ['slag', 'ধাতুমল']].map(([k, n]) => `<span class="pill ${got.has(k) ? 'done' : ''}">${got.has(k) ? '✅' : '⬜'} ${n}</span>`).join(''); };
+  const mark = k => { if (got.has(k)) return; got.add(k); drawGot(); if (NEED.every(x => got.has(x)) && !svg.dataset.won) { svg.dataset.won = 1; setTimeout(() => { L.win('bf'); L.say($('bfOut'), '🏆 তুমি বাত্যাচুল্লির ইঞ্জিনিয়ার! লোহা নিচে, ধাতুমল তার উপরে। ধাতুমল হালকা, তাই ভাসে।', 'good'); }, 600); } };
+  function step() {
+    frame++;
+    if (air && charge.length < 60 && frame % 5 === 0) charge.push({ x: 150 + Math.random() * 60, y: 100, k: Math.floor(Math.random() * 3) });
+    if (air) charge.forEach(c => { c.y += .5; if (c.y > 300) { c.y = 105; } });
+    if (air) { iron = Math.min(1, iron + .002); slag = Math.min(1, slag + .0016); }
+    if (pourI > 0) { pourI--; iron = Math.max(.2, iron - .004); }
+    if (pourS > 0) { pourS--; slag = Math.max(.2, slag - .004); }
+    let s = `<path d="M120 60 L240 60 L250 110 L285 300 L270 360 L90 360 L75 300 L110 110 Z" fill="#57534e" stroke="#292524" stroke-width="4"/>`;
+    s += `<path d="M128 70 L232 70 L240 112 L272 300 L258 350 L102 350 L88 300 L120 112 Z" fill="${air ? '#7c2d12' : '#44403c'}"/>`;
+    Object.entries(Z).forEach(([k, z]) => {
+      const [a, b] = z.y;
+      const lx = a < 280 ? 120 - (a - 110) * .18 : 88, rx = 360 - lx;
+      const lx2 = b < 300 ? 120 - (b - 110) * .18 : 92, rx2 = 360 - lx2;
+      s += `<path class="zone tap" data-z="${k}" d="M${lx + 6} ${a} L${rx - 6} ${a} L${rx2 - 6} ${b} L${lx2 + 6} ${b} Z" fill="${air ? z.c : '#78716c'}" opacity="${air ? .55 + .1 * Math.sin(frame * .08 + a) : .35}" stroke="#fff3" />`;
+    });
+    if (load) charge.forEach(c => { s += `<circle cx="${c.x + Math.sin(c.y * .1) * 6}" cy="${c.y}" r="4" fill="${['#991b1b', '#111827', '#e7e5e4'][c.k]}" pointer-events="none"/>`; });
+    if (!air && load) for (let i = 0; i < 36; i++) s += `<circle cx="${135 + (i * 29 % 90)}" cy="${78 + (i * 11 % 30)}" r="4" fill="${['#991b1b', '#111827', '#e7e5e4'][i % 3]}" pointer-events="none"/>`;
+    s += `<rect x="102" y="${350 - iron * 22 - slag * 14}" width="156" height="${slag * 14}" fill="#64748b" pointer-events="none"/><rect x="102" y="${350 - iron * 22}" width="156" height="${iron * 22}" fill="#fb923c" pointer-events="none"/>`;
+    s += `<g class="tap" id="hopper"><path d="M135 18 L225 18 L195 58 L165 58 Z" fill="#a8a29e" stroke="#44403c" stroke-width="3"/><text x="180" y="40" text-anchor="middle" font-size="12" font-weight="700">${load ? '✓' : '👆 ঢালো'}</text></g>`;
+    if (air) [0, 1].forEach(sd => { const x = sd ? 300 : 10, dir = sd ? -1 : 1; s += `<path d="M${x} 320 h${dir * 60}" stroke="#ef4444" stroke-width="10"/><text x="${x + dir * ((frame * 1.5) % 60)}" y="312" font-size="13">💨</text>`; });
+    s += `<text x="45" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">গরম বায়ু</text><text x="315" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">গরম বায়ু</text>`;
+    s += `<g class="tap" id="tapI"><path d="M100 345 L60 380 L40 380" stroke="#44403c" stroke-width="8" fill="none"/><rect x="5" y="380" width="70" height="28" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><text x="40" y="398" text-anchor="middle" font-size="11" font-weight="700">👆 গলিত লোহা</text></g>`;
+    s += `<g class="tap" id="tapS"><path d="M260 325 L300 360 L320 360" stroke="#44403c" stroke-width="8" fill="none"/><rect x="285" y="380" width="72" height="28" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><text x="321" y="398" text-anchor="middle" font-size="11" font-weight="700">👆 ধাতুমল</text></g>`;
+    s += `<text x="180" y="425" text-anchor="middle" font-size="11" fill="#555">${air ? '👆 চুল্লির উপর, মাঝ, নিচের অংশে চাপ দাও' : ''}</text>`;
+    svg.innerHTML = s;
+  }
+  svg.addEventListener('click', e => {
+    const t = e.target;
+    if (t.closest('#hopper')) {
+      if (load) return;
+      load = 1; L.pop(); $('bfAir').disabled = false; $('bfTip').textContent = '২) এবার নিচে "গরম বায়ু চালাও" বোতাম চাপো';
+      L.say($('bfOut'), 'আকরিক 🔴, কোক ⚫ আর চুনাপাথর ⚪ উপরের মুখ দিয়ে ঢালা হলো।', 'info'); return;
+    }
+    const z = t.closest('[data-z]');
+    if (z) { if (!air) { L.say($('bfOut'), 'চুল্লি এখনো ঠান্ডা। আগে গরম বায়ু চালাও।', 'warn'); return; } const k = z.dataset.z; L.pop(); L.say($('bfOut'), `<b>${Z[k].n}</b><br>${Z[k].t}`, 'info'); mark(k); return; }
+    if (t.closest('#tapI')) { if (iron < .3) { L.say($('bfOut'), 'এখনো লোহা তৈরি হয়নি। একটু অপেক্ষা করো।', 'warn'); return; } pourI = 90; L.good(); L.say($('bfOut'), '🔥 <b>গলিত লোহা</b> বের হয়ে এলো! এটা সবচেয়ে ভারী, তাই একদম নিচে জমে। একে বলে পিগ আয়রন (ঢালাই লোহা)।', 'good'); mark('iron'); return; }
+    if (t.closest('#tapS')) { if (slag < .3) { L.say($('bfOut'), 'এখনো ধাতুমল জমেনি। একটু অপেক্ষা করো।', 'warn'); return; } pourS = 90; L.good(); L.say($('bfOut'), '⚪ <b>গলিত ধাতুমল</b> (CaSiO3) বের হলো। এটা লোহার চেয়ে হালকা, তাই লোহার উপরে ভাসে, আর উপরের নালা দিয়ে বের করা হয়। রাস্তা বা সিমেন্টে কাজে লাগে।', 'good'); mark('slag'); }
+  });
+  $('bfAir').onclick = () => { if (air) return; air = true; $('bfAir').classList.add('on'); $('bfAir').disabled = true; L.pop(); $('bfTip').textContent = '৩) চুল্লির তিন অংশে চাপ দাও, তারপর নিচের দুই নালা খোলো'; L.say($('bfOut'), '💨 গরম বায়ু ঢুকছে, কোক জ্বলছে! চুল্লির উপর, মাঝ আর নিচে চাপ দিয়ে দেখো কোথায় কী বিক্রিয়া হচ্ছে।', 'info'); };
+  drawGot();
+  loopIf(svg, step);
+})();
+
+L.balancer($('bal'), [
+  { L: ['Fe2O3', 'C'], R: ['Fe', 'CO'], start: [1, 3, 1, 3], title: 'বইয়ের ১ম সমীকরণ', intro: 'বইয়ে ছাপা: Fe2O3 + 3C -> Fe + 3CO। গুনে দেখো Fe কি মিলছে?', hint: 'বামে Fe2O3-তে Fe 2টি, ডানে 1টি। ডানের Fe-কে 2 করো।', done: '✅ ঠিক রূপ: Fe2O3 + 3C -> 2Fe + 3CO। বইয়ে Fe-এর সামনে 2 বাদ পড়েছে।' },
+  { L: ['Fe2O3', 'CO'], R: ['Fe3O4', 'CO2'], start: [3, 1, 2, 1], title: 'বইয়ের ২য় সমীকরণ', intro: 'বইয়ে ছাপা: 3Fe2O3 + CO -> 2Fe3O4 + CO2। গুনে দেখো, এটা কি ঠিক?', hint: 'Fe: বামে 3×2 = 6, ডানে 2×3 = 6। O: বামে 9+1 = 10, ডানে 8+2 = 10। সব মিলছে!', done: '✅ এটা বইয়ে ঠিকই আছে!' },
+  { L: ['Fe3O4', 'CO'], R: ['Fe', 'CO2'], start: [1, 1, 1, 1], title: 'বইয়ের ৩য় সমীকরণ', intro: 'বইয়ে ছাপা: Fe3O4 + CO -> Fe + CO2। কোনো সংখ্যাই নেই! গুনে দেখো।', hint: 'Fe 3টি, তাই ডানে 3Fe। Fe3O4-এ O 4টি, প্রতিটা CO একটা করে O নিয়ে CO2 হয়, তাই 4CO আর 4CO2।', done: '✅ ঠিক রূপ: Fe3O4 + 4CO -> 3Fe + 4CO2' },
+  { L: ['CaCO3'], R: ['CaO', 'CO2'], title: 'বইয়ের ৪র্থ', hint: 'সব আগে থেকেই সমান।', done: '✅ ঠিক আছে।' },
+  { L: ['CaO', 'SiO2'], R: ['CaSiO3'], title: 'বইয়ের ৫ম', hint: 'Ca 1, Si 1, O 1+2 = 3। সব সমান!', done: '✅ ঠিক আছে। CaSiO3 = ধাতুমল।' }
+], 'bal');
+
+L.quiz($('quiz'), [
+  ['বিগালক ও খনিজমল মিলে কী তৈরি করে?', ['ধাতুমল', 'আকরিক', 'সংকর ধাতু'], 'যেমন CaO + SiO2 -> CaSiO3'],
+  ['খনিজমল এসিডিক (SiO2) হলে কোন বিগালক?', ['CaO', 'SiO2', 'H2SO4'], 'বিপরীত জুটি: এসিডিক + ক্ষারকীয়।'],
+  ['ধাতুমল গলিত ধাতুর উপরে ভাসে কেন?', ['হালকা ও ধাতুতে দ্রবীভূত হয় না', 'বেশি ভারী', 'গ্যাস বলে'], 'তাই উপর থেকে আলাদা করা যায়।'],
+  ['কপারের তড়িৎ বিশোধনে তড়িৎ বিশ্লেষ্য কোনটি?', ['CuSO4 দ্রবণ', 'NaCl দ্রবণ', 'বিশুদ্ধ পানি'], 'যে ধাতু বিশুদ্ধ করা হবে তারই লবণের দ্রবণ।'],
+  ['তড়িৎ বিশোধনে অবিশুদ্ধ কপার যুক্ত হয়...', ['ব্যাটারির + প্রান্তে (অ্যানোড)', 'ব্যাটারির − প্রান্তে (ক্যাথোড)', 'কোথাও না'], 'অ্যানোড ক্ষয় হয়ে Cu^2+ দেয়।'],
+  ['তড়িৎ বিশোধনে কপার কত % বিশুদ্ধ হয়?', ['99.9%', '50%', '75%'], '98% থেকে 99.9%।'],
+  ['বাত্যাচুল্লিতে কোক কী কাজ করে?', ['জ্বালানি ও বিজারক', 'বিগালক', 'ধাতুমল'], 'জ্বলে তাপ দেয়, আবার অক্সিজেনও কেড়ে নেয়।'],
+  ['বাত্যাচুল্লিতে চুনাপাথর কেন দেওয়া হয়?', ['বিগালক CaO পেতে, যা বালি সরায়', 'লোহা বানাতে', 'আগুন নেভাতে'], 'CaCO3 -> CaO + CO2; CaO + SiO2 -> CaSiO3'],
+  ['Fe3O4 + ?CO -> 3Fe + 4CO2; ? কত?', ['4', '1', '3'], 'O মেলাতে 4CO লাগে।']
+], 'quiz');
+</script>
+</body>
+</html>

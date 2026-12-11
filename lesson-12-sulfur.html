@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১২: সালফার ও সালফিউরিক এসিড</title>
+<meta name="claude:search" content="Playful Bangla interactive lessons for class 9-10 chemistry, chapter 10: minerals, metals and non-metals. Students tap and drag pictures, run furnaces and electrolysis cells, balance equations and win stars. Colorful game-like science lessons with quizzes and flashcards.">
+<style>
+:root{--c:#7c3aad}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans Bengali","Nirmala UI","Hind Siliguri",Vrinda,system-ui,sans-serif;color:#1f1b2d;line-height:1.7;font-size:17px;min-height:100vh;
+  background:radial-gradient(circle at 8% 0%,#ffe4f1 0,transparent 38%),radial-gradient(circle at 95% 18%,#dbeafe 0,transparent 42%),radial-gradient(circle at 50% 100%,#dcfce7 0,transparent 48%),#fdfbff;background-attachment:fixed}
+main{max-width:680px;margin:0 auto;padding:10px 12px 96px}
+.top{display:flex;align-items:center;gap:8px}
+.top h1{font-size:1.12rem;margin:0;flex:1;line-height:1.3}
+.home{font-size:1.5rem;text-decoration:none}
+.stars{background:#fff;border-radius:99px;padding:2px 12px;font-weight:700;box-shadow:0 2px 6px #0001;white-space:nowrap}
+.stars.bump{animation:bump .6s}
+@keyframes bump{40%{transform:scale(1.5) rotate(-10deg)}}
+.mute{border:0;background:#fff;border-radius:50%;width:40px;height:40px;min-height:0;padding:0;font-size:1.1rem;box-shadow:0 2px 6px #0001}
+.bar{height:10px;background:#fff;border-radius:9px;overflow:hidden;margin:8px 0 12px;box-shadow:inset 0 1px 3px #0002}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f43f5e,#f59e0b,#22c55e,#3b82f6,#a855f7);transition:width .4s}
+main>section{display:none;background:#fff;border-radius:22px;padding:18px;box-shadow:0 8px 24px #5b2a8620;border-top:7px solid var(--c)}
+main>section.on{display:block;animation:pop .35s}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
+h2{font-size:1.25rem;margin:0 0 8px;color:var(--c)}
+h3{font-size:1.05rem;margin:16px 0 6px;color:var(--c)}
+p{margin:8px 0}
+button{font:inherit;border:2px solid var(--c);background:#fff;color:var(--c);border-radius:14px;padding:6px 14px;cursor:pointer;min-height:44px;transition:transform .1s}
+button:active{transform:scale(.95)}
+button.fill{background:var(--c);color:#fff}
+button:disabled{opacity:.35;cursor:default}
+button.on{background:var(--c);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:center;padding:8px max(12px,calc(50% - 328px));background:#ffffffe8;backdrop-filter:blur(6px);box-shadow:0 -2px 10px #0001;z-index:5}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:10px 0}
+.box{border-radius:14px;padding:10px 14px;margin:10px 0;background:#f5f3ff}
+.good{background:#dcfce7;border-left:6px solid #16a34a}
+.bad{background:#fee2e2;border-left:6px solid #dc2626}
+.warn{background:#fef3c7;border-left:6px solid #d97706}
+.info{background:#e0f2fe;border-left:6px solid #0284c7}
+.tip{text-align:center;color:var(--c);font-size:.95rem;margin:6px 0}
+.big{font-size:1.35rem;font-weight:700;text-align:center;margin:6px 0}
+.huge{font-size:2rem;font-weight:800;text-align:center;margin:6px 0}
+.eq{font-size:1.12rem;text-align:center;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:6px 10px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.eq small{display:block;white-space:normal;font-size:.85rem;color:#6b7280}
+.red{color:#dc2626;font-weight:700}.blue{color:#2563eb;font-weight:700}.green{color:#16a34a;font-weight:700}
+svg{display:block;width:100%;margin:0 auto;font-family:inherit;user-select:none;-webkit-user-select:none}
+.tap{cursor:pointer}
+.glow{animation:glow 1.3s infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 7px #f59e0b) brightness(1.15)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.chip{display:inline-block;background:#fff;border:2px solid #c4b5fd;border-radius:12px;padding:5px 11px;margin:4px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;font-weight:600;color:#1f1b2d;min-height:0;line-height:1.5}
+.chip.sel{border-color:#f59e0b;box-shadow:0 0 0 4px #fde68a}
+.chip.dragging{z-index:20;cursor:grabbing;box-shadow:0 8px 20px #0003;transition:none}
+.chip.ok{border-color:#16a34a;background:#f0fdf4;cursor:default}
+.pool{text-align:center;padding:6px;min-height:48px;background:#faf5ff;border-radius:14px;border:2px dashed #ddd6fe}
+.buckets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.bucket{border:3px solid var(--bc);border-radius:16px;padding:6px;min-height:84px;background:#fff;cursor:pointer}
+.bl{font-weight:700;text-align:center;color:var(--bc);line-height:1.35}
+.bin{text-align:center}
+.seq{min-height:48px;text-align:center}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font-size:.85rem;margin-right:4px}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match .col{display:flex;flex-direction:column}
+.match .chip{display:block;text-align:center;cursor:pointer;touch-action:auto}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;border-color:#c4b5fd;color:#1f1b2d}
+.opt.right{background:#dcfce7;border-color:#16a34a}
+.opt.wrong{background:#fee2e2;border-color:#dc2626}
+.q{border-bottom:1px dashed #e5e7eb;padding-bottom:6px}
+.flip{cursor:pointer;border-radius:16px;padding:12px;margin:6px 0;background:linear-gradient(135deg,#f5f3ff,#fff);border:2px solid #ddd6fe;text-align:center;user-select:none}
+.flip .back{display:none}
+.flip.flipped{background:linear-gradient(135deg,#fef9c3,#fff);border-color:#fcd34d}
+.flip.flipped .front{display:none}
+.flip.flipped .back{display:block;animation:flipin .35s}
+@keyframes flipin{from{transform:rotateY(90deg)}}
+.flip .front::after{content:" 👆"}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.emo{font-size:2.2rem;display:block;line-height:1.2}
+.at{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-style:normal;font-weight:700;font-size:.72rem;margin:1px;box-shadow:inset -3px -3px 0 #0002;border:1px solid #0002;vertical-align:middle}
+.eqb{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;font-size:1.25rem;margin:8px 0}
+.term{display:inline-flex;align-items:center;gap:2px;background:#f8fafc;border-radius:12px;padding:2px 6px}
+.sp{display:inline-flex;flex-direction:column;align-items:center}
+.sp button{min-height:28px;padding:0 9px;font-size:.8rem;border-radius:9px;line-height:1}
+.co{font-size:1.35rem;color:#dc2626;min-width:24px;text-align:center;line-height:1.2}
+.co.one{color:#cbd5e1}
+.fm{font-weight:700}
+.tally{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:5px;align-items:center}
+.tally .side{background:#fdf2f8;border-radius:10px;padding:3px;min-height:36px;line-height:1}
+.tally .side.r{background:#eff6ff}
+.tally .mark{font-size:1.2rem}
+.confetti{position:fixed;top:-30px;z-index:50;pointer-events:none;font-size:22px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+input[type=range]{accent-color:var(--c);width:100%;min-height:36px}
+.meter{height:18px;border-radius:9px;background:#e5e7eb;overflow:hidden}
+.meter i{display:block;height:100%;transition:width .4s;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+td,th{border:1px solid #e5e7eb;padding:5px;text-align:center}
+th{background:#f5f3ff}
+.done-btn{display:block;margin:18px auto 0;font-size:1.1rem}
+.bars{display:flex;flex-direction:column;gap:2px}
+.barrow{display:grid;grid-template-columns:7.2em 1fr 3.6em;align-items:center;gap:8px;width:100%;border:0;background:none;color:inherit;padding:2px 4px;min-height:34px;text-align:left;border-radius:8px}
+.barrow.sel{background:#fef3c7}
+.track{height:20px}
+.track i{display:block;height:100%;width:0;background:var(--c);border-radius:0 4px 4px 0;transition:width .9s}
+.barrow b{text-align:right}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;margin:2px;font-size:.9rem;background:#f1f5f9}
+.pill.done{background:#dcfce7}
+.mn{font-size:1.15rem;text-align:center;font-weight:700;background:linear-gradient(90deg,#fde68a,#fbcfe8,#bfdbfe);border-radius:14px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* Shared engine for the chapter 10 lessons. build.mjs inlines this file into every lesson. */
+const L = (() => {
+  const $ = id => document.getElementById(id);
+  const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ---------- chemistry text: "Al2O3" -> Al₂O₃, "Fe^3+" -> Fe³⁺, "->" -> ⟶, "-D->" -> heat arrow ---------- */
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+  function f(s) {
+    return s
+      .replace(/\^(\d*[+-])/g, (_, x) => [...x].map(c => SUP[c]).join(''))
+      .replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map(c => SUB[c]).join(''))
+      .replace(/-D->/g, '—Δ⟶').replace(/->/g, '⟶')
+      .replace(/(^|[\s\d+(])e-(?=$|[\s),.;\]])/g, '$1e⁻');
+  }
+  function fmtText(t) {
+    const p = t.parentNode;
+    if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || (p.closest && p.closest('.raw'))) return;
+    const v = f(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  function fmtTree(n) {
+    if (n.nodeType === 3) return fmtText(n);
+    if (n.nodeType !== 1) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    const list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(fmtText);
+  }
+
+  /* ---------- formula parser: "Al(OH)3" -> {Al:1,O:3,H:3}; "Fe2O3·3H2O" supported ---------- */
+  function group(s) {
+    const st = [{}];
+    let i = 0;
+    const num = () => { let n = ''; while (/\d/.test(s[i] || '')) n += s[i++]; return +(n || 1); };
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === '(') { st.push({}); i++; }
+      else if (ch === ')') { i++; const m = num(), top = st.pop(); for (const k in top) st.at(-1)[k] = (st.at(-1)[k] || 0) + top[k] * m; }
+      else if (/[A-Z]/.test(ch)) { let sym = ch; i++; while (/[a-z]/.test(s[i] || '')) sym += s[i++]; const m = num(); st.at(-1)[sym] = (st.at(-1)[sym] || 0) + m; }
+      else i++;
+    }
+    return st[0];
+  }
+  function atoms(formula) {
+    const t = {};
+    formula.split(/[·.]/).forEach((part, k) => {
+      let m = 1;
+      const lead = part.match(/^(\d+)(.*)$/);
+      if (k > 0 && lead) { m = +lead[1]; part = lead[2]; }
+      const g = group(part);
+      for (const e in g) t[e] = (t[e] || 0) + g[e] * m;
+    });
+    return t;
+  }
+
+  /* ---------- atom colours ---------- */
+  const COL = { H: '#f1f5f9', O: '#ef4444', C: '#374151', N: '#3b82f6', S: '#facc15', Al: '#94a3b8', Fe: '#b45309', Cu: '#ea580c', Zn: '#64748b', Mg: '#4ade80', Na: '#a855f7', Cl: '#a3e635', Ca: '#f472b6', Pb: '#475569', Hg: '#22d3ee', Si: '#d6a14b', K: '#8b5cf6', Ag: '#cbd5e1', Au: '#facc15', Sn: '#a8a29e', Cr: '#14b8a6', Ni: '#86efac', Mn: '#f0abfc', Ti: '#e2e8f0', I: '#7c3aed', V: '#0ea5e9' };
+  const ink = s => ['H', 'S', 'Cl', 'Mg', 'Ag', 'Au', 'Ni', 'Ti', 'Mn', 'Si', 'Cu', 'Ca'].includes(s) ? '#1f2937' : '#fff';
+  const col = s => COL[s] || '#a78bfa';
+  const at = s => `<i class="at" style="background:${col(s)};color:${ink(s)}">${s}</i>`;
+  const ball = (s, x, y, r = 16, extra = '') => `<g ${extra}><circle cx="${x}" cy="${y}" r="${r}" fill="${col(s)}" stroke="#0004" stroke-width="1.5"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .25}" fill="#fff6"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-size="${r * (s.length > 1 ? .82 : 1)}" font-weight="700" fill="${ink(s)}">${s}</text></g>`;
+  function mix(a, b, t) {
+    const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t, 0, 1)).toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ---------- sound ---------- */
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } };
+  let ac, muted = false;
+  try { muted = localStorage.getItem('chem10:mute') === '1'; } catch (e) { /* storage blocked */ }
+  function tone(notes, type = 'sine', len = .12, vol = .12) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = ac.currentTime;
+      notes.forEach((fr, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.value = fr;
+        g.gain.setValueAtTime(vol, t0 + i * len);
+        g.gain.exponentialRampToValueAtTime(.001, t0 + (i + 1) * len);
+        o.connect(g).connect(ac.destination);
+        o.start(t0 + i * len); o.stop(t0 + (i + 1) * len + .02);
+      });
+    } catch (e) { /* no audio available */ }
+  }
+  const good = () => tone([523, 659, 784]);
+  const bad = () => tone([196, 147], 'square', .1, .05);
+  const pop = () => tone([880], 'triangle', .05, .08);
+  const fanfare = () => tone([523, 659, 784, 1047], 'triangle', .13);
+
+  /* ---------- stars, confetti, feedback ---------- */
+  let id, got = new Set(), pages = [], page = 0;
+  const count = () => [...got].filter(k => k !== 'done').length;
+  function drawStars() { const s = $('L-stars'); if (s) s.textContent = '⭐ ' + count(); }
+  function star(k) {
+    if (!k || got.has(k)) return false;
+    got.add(k);
+    save('chem10:' + id, JSON.stringify([...got]));
+    drawStars();
+    const s = $('L-stars');
+    if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+    return true;
+  }
+  function confetti(n = 36) {
+    const bits = ['🎉', '⭐', '✨', '🟣', '🟡', '🔵', '🟢', '🔴', '💎'];
+    for (let i = 0; i < n; i++) {
+      const s = h('span', 'confetti', bits[i % bits.length]);
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = 1.2 + Math.random() * 1.4 + 's';
+      s.style.animationDelay = Math.random() * .3 + 's';
+      document.body.append(s);
+      setTimeout(() => s.remove(), 3200);
+    }
+  }
+  function win(k) { fanfare(); confetti(); star(k); }
+  function say(el, html, kind = 'good') { el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false; }
+  function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
+
+  /* ---------- pages ---------- */
+  function show(i) {
+    page = clamp(i, 0, pages.length - 1);
+    pages.forEach((s, k) => s.classList.toggle('on', k === page));
+    $('L-prog').style.width = (page + 1) / pages.length * 100 + '%';
+    $('L-count').textContent = `${page + 1} / ${pages.length}`;
+    $('L-prev').disabled = page === 0;
+    $('L-next').disabled = page === pages.length - 1;
+    history.replaceState(null, '', '#' + page);
+    window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent('page', { detail: page }));
+  }
+  const visible = el => !!el.closest('section.on');
+  function init(o) {
+    id = o.id;
+    document.documentElement.style.setProperty('--c', o.color || '#7c3aad');
+    try { got = new Set(JSON.parse(localStorage.getItem('chem10:' + id) || '[]')); } catch (e) { got = new Set(); }
+    const main = document.querySelector('main');
+    main.prepend(h('div', 'bar', '<i id="L-prog"></i>'));
+    main.prepend(h('header', 'top', `<a class="home" href="index.html" aria-label="সব পাঠ">🏠</a><h1>${o.title}</h1><span class="stars" id="L-stars"></span><button class="mute" id="L-mute" aria-label="শব্দ চালু বা বন্ধ"></button>`));
+    document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
+    pages = [...main.querySelectorAll(':scope > section')];
+    const done = h('button', 'fill done-btn', o.next ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফেরো');
+    done.onclick = () => { star('done'); win(); setTimeout(() => { location.href = o.next || 'index.html'; }, 1400); };
+    pages.at(-1).append(done);
+    $('L-prev').onclick = () => { pop(); show(page - 1); };
+    $('L-next').onclick = () => { pop(); show(page + 1); };
+    const drawMute = () => { $('L-mute').textContent = muted ? '🔇' : '🔊'; };
+    $('L-mute').onclick = () => { muted = !muted; save('chem10:mute', muted ? '1' : '0'); drawMute(); pop(); };
+    drawMute(); drawStars();
+    fmtTree(main);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'characterData') fmtText(m.target);
+      else m.addedNodes.forEach(fmtTree);
+    })).observe(main, { childList: true, subtree: true, characterData: true });
+    document.addEventListener('click', e => {
+      const fl = e.target.closest('.flip');
+      if (fl) { fl.classList.toggle('flipped'); pop(); fl.dispatchEvent(new CustomEvent('flipped', { bubbles: true })); }
+      const r = e.target.closest('[data-reveal]');
+      if (r) { const t = $(r.dataset.reveal); t.hidden = !t.hidden; pop(); }
+    });
+    const start = parseInt(location.hash.slice(1), 10);
+    show(isNaN(start) ? 0 : start);
+  }
+
+  /* ---------- drag helpers ---------- */
+  function draggable(c, onDrop, onTap) {
+    let sx, sy, moved = false, active = false;
+    c.addEventListener('pointerdown', e => {
+      if (c.classList.contains('ok')) return;
+      active = true; moved = false; sx = e.clientX; sy = e.clientY;
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', e => {
+      if (!active) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      c.classList.add('dragging');
+      c.style.transform = `translate(${dx}px,${dy}px)`;
+    });
+    c.addEventListener('pointerup', e => {
+      if (!active) return;
+      active = false;
+      c.classList.remove('dragging');
+      c.style.transform = '';
+      if (moved) {
+        c.style.visibility = 'hidden';
+        const t = document.elementFromPoint(e.clientX, e.clientY);
+        c.style.visibility = '';
+        onDrop(t);
+      } else onTap();
+    });
+    c.addEventListener('pointercancel', () => { active = false; c.classList.remove('dragging'); c.style.transform = ''; });
+  }
+  const svgPt = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  function drag(node, svg, cb) {
+    let st = null;
+    node.style.touchAction = 'none';
+    node.style.cursor = 'grab';
+    node.addEventListener('pointerdown', e => { st = svgPt(svg, e); node.setPointerCapture(e.pointerId); cb.start && cb.start(st); e.preventDefault(); });
+    node.addEventListener('pointermove', e => { if (st) cb.move && cb.move(svgPt(svg, e), st); });
+    node.addEventListener('pointerup', e => {
+      if (!st) return;
+      const p = svgPt(svg, e), tap = Math.hypot(p.x - st.x, p.y - st.y) < 6;
+      st = null;
+      cb.end && cb.end(p, tap);
+    });
+    node.addEventListener('pointercancel', () => { st = null; cb.cancel && cb.cancel(); });
+  }
+
+  /* ---------- games ---------- */
+  function quiz(box, items, key) {
+    let solved = 0, first = 0;
+    const score = h('p', 'big');
+    items.forEach(([q, opts, why, hint], i) => {
+      const d = h('div', 'q', `<p><b>${i + 1}. ${q}</b></p>`);
+      const info = h('div', 'box'); info.hidden = true;
+      let tries = 0, done = false;
+      shuffle(opts.map((t, j) => [t, j])).forEach(([t, j]) => {
+        const b = h('button', 'opt', t);
+        b.onclick = () => {
+          if (done) return;
+          tries++;
+          if (j === 0) {
+            done = true; solved++; if (tries === 1) first++;
+            b.classList.add('right'); good();
+            say(info, '✅ ' + why, 'good');
+            score.textContent = `প্রথম চেষ্টায় ঠিক: ${first} / ${items.length}`;
+            if (solved === items.length) { win(key); score.textContent += first === items.length ? ' 🏆' : ''; }
+          } else {
+            b.classList.add('wrong'); bad(); shake(b);
+            say(info, '❌ এটা নয়। আবার ভাবো।' + (hint ? ' 💡 ' + hint : ''), 'bad');
+          }
+        };
+        d.append(b);
+      });
+      d.append(info);
+      box.append(d);
+    });
+    box.append(score);
+  }
+
+  function sort(box, { buckets, items, key, done }) {
+    const pool = h('div', 'pool'), wrap = h('div', 'buckets'), fb = h('div', 'box');
+    fb.hidden = true;
+    let sel = null, left = items.length, miss = 0;
+    const select = c => { pool.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c)); sel = c; };
+    function place(c, b) {
+      select(null);
+      if (!b) return;
+      if (c.dataset.b === b.dataset.b) {
+        b.querySelector('.bin').append(c);
+        c.classList.add('ok'); good();
+        say(fb, '✅ ' + (c.dataset.why || 'ঠিক!'), 'good');
+        if (--left === 0) {
+          win(key);
+          say(fb, miss ? `🎉 সব শেষ! ভুল হয়েছিল ${miss}টি। আরেকবার খেললে আরও পাকা হবে।` : '🎉 একটাও ভুল নেই! দারুণ!', 'good');
+          done && done(miss);
+        }
+      } else {
+        miss++; bad(); shake(c);
+        say(fb, '❌ এই ঘরে নয়। আবার ভাবো।' + (c.dataset.hint ? ' 💡 ' + c.dataset.hint : ''), 'bad');
+      }
+    }
+    buckets.forEach(([bid, label, color]) => {
+      const b = h('div', 'bucket', `<div class="bl">${label}</div><div class="bin"></div>`);
+      b.style.setProperty('--bc', color || 'var(--c)');
+      b.dataset.b = bid;
+      b.onclick = e => { if (sel && !e.target.closest('.ok')) place(sel, b); };
+      wrap.append(b);
+    });
+    shuffle(items).forEach(([t, bid, why, hint]) => {
+      const c = h('div', 'chip', t);
+      c.dataset.b = bid;
+      if (why) c.dataset.why = why;
+      if (hint) c.dataset.hint = hint;
+      pool.append(c);
+      draggable(c, t2 => place(c, t2 && t2.closest('.bucket')), () => select(sel === c ? null : c));
+    });
+    box.append(h('p', 'tip', '👆 টেনে সঠিক ঘরে ফেলো (অথবা আগে চিপে, তারপর ঘরে চাপ দাও)'), pool, wrap, fb);
+  }
+
+  function order(box, { items, key, done }) {
+    const seq = h('div', 'seq'), pool = h('div', 'pool'), fb = h('div', 'box');
+    fb.hidden = true;
+    let next = 0;
+    shuffle(items.map((t, i) => [t, i])).forEach(([t, i]) => {
+      const c = h('button', 'chip', t);
+      c.onclick = () => {
+        if (c.classList.contains('ok')) return;
+        if (i === next) {
+          next++;
+          c.classList.add('ok');
+          c.innerHTML = `<b class="num">${next}</b> ${t}`;
+          seq.append(c); pop();
+          if (next === items.length) { win(key); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
+          else fb.hidden = true;
+        } else { bad(); shake(c); say(fb, `❌ এটা ${next + 1} নম্বর নয়। আবার ভাবো।`, 'bad'); }
+      };
+      pool.append(c);
+    });
+    box.append(h('p', 'tip', '👆 প্রথমটা থেকে শুরু করে ক্রমানুসারে চাপ দাও'), seq, pool, fb);
+  }
+
+  function match(box, { pairs, key, done }) {
+    const colors = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#ddd6fe', '#fed7aa', '#a5f3fc', '#fecaca', '#d9f99d', '#e9d5ff'];
+    const c1 = h('div', 'col'), c2 = h('div', 'col'), fb = h('div', 'box');
+    fb.hidden = true;
+    let selL = null, n = 0;
+    const lefts = pairs.map(([a], i) => {
+      const b = h('button', 'chip', a);
+      b.dataset.i = i;
+      b.onclick = () => { if (b.classList.contains('ok')) return; selL = b; lefts.forEach(x => x.classList.toggle('sel', x === b)); pop(); };
+      return b;
+    });
+    const rights = pairs.map(([, r], i) => {
+      const b = h('button', 'chip', r);
+      b.dataset.i = i;
+      b.onclick = () => {
+        if (b.classList.contains('ok')) return;
+        if (!selL) { say(fb, '👈 আগে বাম পাশ থেকে একটি বেছে নাও', 'warn'); return; }
+        if (selL.dataset.i === b.dataset.i) {
+          const cc = colors[n % colors.length];
+          [selL, b].forEach(x => { x.classList.add('ok'); x.classList.remove('sel'); x.style.background = cc; });
+          n++; good(); selL = null; fb.hidden = true;
+          if (n === pairs.length) { win(key); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
+        } else { bad(); shake(b); say(fb, '❌ এই জোড়া মেলে না। আবার চেষ্টা করো।', 'bad'); }
+      };
+      return b;
+    });
+    shuffle(lefts).forEach(x => c1.append(x));
+    shuffle(rights).forEach(x => c2.append(x));
+    const g = h('div', 'match');
+    g.append(c1, c2);
+    box.append(h('p', 'tip', '👆 বাম পাশে একটিতে, তারপর ডান পাশে তার জোড়ায় চাপ দাও'), g, fb);
+  }
+
+  function steps(box, list, key, reset) {
+    let i = 0;
+    const btn = h('button', 'fill'), again = h('button', null, '↺ আবার দেখো'), out = h('div');
+    again.hidden = true;
+    const set = () => { btn.innerHTML = list[i].label; btn.hidden = false; };
+    btn.onclick = () => {
+      const s = list[i];
+      s.run && s.run();
+      if (s.text) out.append(h('div', 'box info', s.text));
+      i++; pop();
+      if (i < list.length) set(); else { btn.hidden = true; again.hidden = false; win(key); }
+    };
+    again.onclick = () => { i = 0; out.innerHTML = ''; again.hidden = true; reset && reset(); set(); };
+    const row = h('div', 'row');
+    row.append(btn, again);
+    box.append(row, out);
+    set();
+  }
+
+  function bars(box, data, { unit = '%', detail = {} } = {}) {
+    const max = Math.max(...data.map(d => d[1]));
+    const wrap = h('div', 'bars'), fb = h('div', 'box');
+    fb.hidden = true;
+    const rows = [...data].sort((a, b) => b[1] - a[1]).map(([lab, v]) => {
+      const r = h('button', 'barrow', `<span>${lab}</span><span class="track"><i></i></span><b>${v}${unit}</b>`);
+      r.dataset.w = v / max * 100;
+      r.onclick = () => { rows.forEach(x => x.classList.toggle('sel', x === r)); say(fb, `<b>${lab}: ${v}${unit}</b>` + (detail[lab] ? '<br>' + detail[lab] : ''), 'info'); pop(); };
+      wrap.append(r);
+      return r;
+    });
+    const grow = () => {
+      if (!visible(box)) return;
+      rows.forEach(r => { r.querySelector('i').style.width = '0'; });
+      requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach(r => { r.querySelector('i').style.width = r.dataset.w + '%'; })));
+    };
+    document.addEventListener('page', grow);
+    box.append(h('p', 'tip', '👆 যেকোনো দাগে চাপ দিলে বিস্তারিত দেখাবে'), wrap, fb);
+    grow();
+  }
+
+  /* ---------- equation balancer ---------- */
+  function balancer(box, puzzles, kp = 'bal') {
+    let pi = 0, co = [];
+    const solved = new Set();
+    const head = h('p', 'big'), eq = h('div', 'eqb'), tally = h('div', 'tally'), fb = h('div', 'box'), ctl = h('div', 'row');
+    const see = h('div', null, `<svg viewBox="0 0 320 100" aria-label="দাঁড়িপাল্লা"><polygon points="160,58 145,92 175,92" fill="#a78bfa"/><g class="beam" style="transform-origin:160px 56px;transition:transform .5s"><rect x="50" y="52" width="220" height="8" rx="4" fill="#7c3aed"/><path d="M50 56 l-30 26 h60 z" fill="#fbcfe8"/><path d="M270 56 l-30 26 h60 z" fill="#bfdbfe"/><text class="tl" x="50" y="78" text-anchor="middle" font-size="13" font-weight="700"></text><text class="tr" x="270" y="78" text-anchor="middle" font-size="13" font-weight="700"></text></g><text x="160" y="22" text-anchor="middle" font-size="13" class="st"></text></svg>`);
+    const hint = h('button', null, '💡 ইঙ্গিত'), reset = h('button', null, '↺ শুরু'), prev = h('button', null, '← আগেরটা'), next = h('button', 'fill', 'পরেরটা →');
+    ctl.append(prev, hint, reset, next);
+    box.append(head, see, eq, h('p', 'tip', '▲▼ চেপে সামনের বড় সংখ্যা বদলাও। নিচে দুই পাশের পরমাণু গোনা আছে।'), tally, fb, ctl);
+    const side = (list, off) => {
+      const t = {};
+      list.forEach((s, j) => { const a = atoms(s); for (const k in a) t[k] = (t[k] || 0) + a[k] * co[off + j]; });
+      return t;
+    };
+    const balls = (e, n) => at(e).repeat(Math.min(n, 18)) + (n > 18 ? '…' : '');
+    function load(i) {
+      pi = (i + puzzles.length) % puzzles.length;
+      const p = puzzles[pi];
+      co = p.start ? [...p.start] : [...p.L, ...p.R].map(() => 1);
+      fb.hidden = true; fb.dataset.auto = '';
+      if (p.intro) say(fb, p.intro, 'info');
+      draw();
+    }
+    function draw() {
+      const p = puzzles[pi], nL = p.L.length;
+      head.textContent = `সমীকরণ ${pi + 1} / ${puzzles.length}` + (p.title ? ' · ' + p.title : '');
+      eq.innerHTML = '';
+      [...p.L, ...p.R].forEach((s, j) => {
+        if (j === nL) eq.append(h('span', null, p.arrow || '->'));
+        else if (j > 0) eq.append(h('span', null, '+'));
+        const sp = h('span', 'sp'), up = h('button', null, '▲'), dn = h('button', null, '▼');
+        up.setAttribute('aria-label', 'বাড়াও'); dn.setAttribute('aria-label', 'কমাও');
+        up.onclick = () => { if (co[j] < 12) { co[j]++; pop(); draw(); } };
+        dn.onclick = () => { if (co[j] > 1) { co[j]--; pop(); draw(); } };
+        sp.append(up, h('b', 'co' + (co[j] === 1 ? ' one' : ''), co[j]), dn);
+        const t = h('span', 'term');
+        t.append(sp, h('span', 'fm', s));
+        eq.append(t);
+      });
+      const l = side(p.L, 0), r = side(p.R, nL);
+      const els = [...new Set([...Object.keys(l), ...Object.keys(r)])];
+      tally.innerHTML = '';
+      let ok = true, nl = 0, nr = 0;
+      els.forEach(e => {
+        const a = l[e] || 0, b = r[e] || 0;
+        nl += a; nr += b;
+        if (a !== b) ok = false;
+        tally.append(h('b', null, e), h('div', 'side', balls(e, a) + ` <small>${a}</small>`), h('span', 'mark', a === b ? '✅' : '❌'), h('div', 'side r', balls(e, b) + ` <small>${b}</small>`));
+      });
+      const svg = see.querySelector('svg');
+      svg.querySelector('.beam').style.transform = `rotate(${ok ? 0 : clamp((nr - nl) * 4, -14, 14) || (nl === nr ? 4 : 0)}deg)`;
+      svg.querySelector('.tl').textContent = `বামে ${nl}`;
+      svg.querySelector('.tr').textContent = `ডানে ${nr}`;
+      svg.querySelector('.st').textContent = ok ? '⚖️ সমান! পরমাণু হারায়নি, নতুনও আসেনি' : 'মোট পরমাণু (প্রতিটি মৌল আলাদা করে মিলতে হবে)';
+      const g = co.reduce(gcd);
+      if (ok && g > 1) { say(fb, `প্রায় হয়েছে! দুই পাশ মিলেছে, কিন্তু সব সংখ্যাকে ${g} দিয়ে ভাগ করা যায়। সবচেয়ে ছোট সংখ্যাগুলো দিয়ে লেখো।`, 'warn'); fb.dataset.auto = '1'; }
+      else if (ok) {
+        if (!solved.has(pi)) { solved.add(pi); win(kp + pi); }
+        say(fb, '🎉 মিলে গেছে! ' + (p.done || ''), 'good'); fb.dataset.auto = '1';
+        head.textContent += ' ✅';
+      } else if (fb.dataset.auto === '1') { fb.hidden = true; fb.dataset.auto = ''; }
+    }
+    hint.onclick = () => { say(fb, '💡 ' + puzzles[pi].hint, 'warn'); fb.dataset.auto = ''; pop(); };
+    reset.onclick = () => { pop(); load(pi); };
+    prev.onclick = () => { pop(); load(pi - 1); };
+    next.onclick = () => { pop(); load(pi + 1); };
+    load(0);
+    return { load };
+  }
+
+  /* ---------- electrolysis / plating cell (two electrodes in a solution) ---------- */
+  function cell(box, cfg) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 360 300');
+    const fb = h('div', 'box'), row = h('div', 'row');
+    fb.hidden = true;
+    const run = h('button', 'fill', '⚡ বিদ্যুৎ চালু করো'), again = h('button', null, '↺ আবার');
+    row.append(run, again);
+    box.append(h('p', 'tip', '👆 প্রতিটি দণ্ডে চাপ দিয়ে ঠিক করো কোনটা ব্যাটারির + আর কোনটা − প্রান্তে যাবে'), svg, row, fb);
+    const X = { A: 105, B: 255 };
+    let pol, coat, diss, ions, mud, t, running, last;
+    function reset() { pol = { A: null, B: null }; coat = { A: 0, B: 0 }; diss = { A: 0, B: 0 }; ions = []; mud = []; t = 0; running = false; fb.hidden = true; run.disabled = false; draw(); }
+    function electrode(k) {
+      const e = cfg[k], x = X[k], other = k === 'A' ? 'B' : 'A';
+      const w = e.w * (1 - .6 * diss[k]) + coat[k] * 8;
+      const fill = mix(e.color, cfg[other].metal || cfg[other].color, coat[k] * .9);
+      const label = pol[k] ? (pol[k] === '+' ? '➕ অ্যানোড' : '➖ ক্যাথোড') : '❓ কোন প্রান্তে?';
+      let shape;
+      if (e.key) shape = `<circle cx="${x}" cy="96" r="${16 + coat[k] * 3}" fill="none" stroke="${fill}" stroke-width="${9 * (1 - .6 * diss[k]) + coat[k] * 3}"/><rect x="${x - w / 2}" y="110" width="${w}" height="130" rx="3" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="200" width="${14 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="220" width="${10 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/>`;
+      else shape = `<rect x="${x - w / 2}" y="70" width="${w}" height="180" rx="4" fill="${fill}" stroke="#0003"/>` + (e.dirty ? [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x - w / 2 + 4 + (i % 2) * (w - 8)}" cy="${140 + i * 18}" r="${3 * (1 - diss[k])}" fill="#1f2937"/>`).join('') : '');
+      return `<g class="tap" data-e="${k}">${shape}<rect x="${x - 60}" y="252" width="120" height="44" fill="transparent"/><text x="${x}" y="268" text-anchor="middle" font-size="13" font-weight="700">${e.name}</text><text x="${x}" y="288" text-anchor="middle" font-size="13" fill="${pol[k] ? (pol[k] === '+' ? '#dc2626' : '#1f2937') : '#d97706'}">${label}</text></g>`;
+    }
+    function draw() {
+      let s = `<rect x="150" y="8" width="60" height="28" rx="5" fill="#fbbf24" stroke="#92400e"/><text x="163" y="28" font-size="18" font-weight="800" fill="#dc2626">+</text><text x="190" y="28" font-size="18" font-weight="800">−</text>`;
+      ['A', 'B'].forEach(k => {
+        if (!pol[k]) return;
+        const tx = pol[k] === '+' ? 160 : 200;
+        s += `<polyline points="${X[k]},${cfg[k].key ? 80 : 70} ${X[k]},45 ${tx},45 ${tx},36" fill="none" stroke="${pol[k] === '+' ? '#dc2626' : '#1f2937'}" stroke-width="3"/>`;
+      });
+      s += `<rect x="40" y="120" width="280" height="128" rx="8" fill="${cfg.sol}" opacity=".55"/><path d="M38 100 V250 H322 V100" fill="none" stroke="#64748b" stroke-width="3"/><text x="180" y="240" text-anchor="middle" font-size="12" fill="#1e3a8a">${cfg.solName}</text>`;
+      s += electrode('A') + electrode('B');
+      mud.forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="3" fill="#1f2937"/>`; });
+      ions.forEach(i => { s += `<g><circle cx="${i.x}" cy="${i.y}" r="10" fill="${i.c}" stroke="#fff" stroke-width="1.5"/><text x="${i.x}" y="${i.y + 3.5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${i.l}</text></g>`; });
+      svg.innerHTML = s;
+      fmtTree(svg);
+    }
+    svg.addEventListener('click', e => {
+      const g = e.target.closest('[data-e]');
+      if (!g || running || t > 0) return;
+      const k = g.dataset.e, o = k === 'A' ? 'B' : 'A';
+      pol[k] = pol[k] === '+' ? '-' : '+';
+      pol[o] = pol[k] === '+' ? '-' : '+';
+      pop(); draw();
+    });
+    function frame(now) {
+      if (!running) return;
+      const dt = Math.min(50, now - (last || now)); last = now;
+      t += dt / 7000;
+      const an = pol.A === '+' ? 'A' : 'B', ca = an === 'A' ? 'B' : 'A';
+      diss[an] = Math.min(1, t);
+      if (Math.random() < .12) ions.push({ x: X[an] + (ca === 'B' ? 12 : -12), y: 140 + Math.random() * 90, c: cfg[an].ionColor || '#2563eb', l: cfg[an].ion });
+      if (cfg[an].dirty && Math.random() < .05) mud.push({ x: X[an] - 10 + Math.random() * 20, y: 244 - Math.random() * 3 });
+      ions.forEach(i => { i.x += (X[ca] - i.x > 0 ? 1 : -1) * dt * .09; });
+      ions = ions.filter(i => { if (Math.abs(i.x - X[ca]) < cfg[ca].w / 2 + 8) { coat[ca] = Math.min(1, coat[ca] + .015); return false; } return true; });
+      draw();
+      if (t >= 1) {
+        running = false; ions = []; draw();
+        const ok = pol.A === cfg.want;
+        if (ok) { win(cfg.key); say(fb, cfg.ok, 'good'); } else { bad(); say(fb, cfg.wrong, 'bad'); }
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    run.onclick = () => {
+      if (!pol.A) { bad(); say(fb, '⚠️ আগে দুটো দণ্ডকে ব্যাটারির সাথে লাগাও (দণ্ডে চাপ দাও)।', 'warn'); return; }
+      if (running || t > 0) return;
+      running = true; last = 0; run.disabled = true; fb.hidden = true; pop();
+      requestAnimationFrame(frame);
+    };
+    again.onclick = () => { pop(); reset(); };
+    reset();
+  }
+
+  return { init, show, f, fmtTree, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h };
+})();
+</script>
+<style>
+  .sl{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:8px;margin:6px 0;font-weight:700}
+  .sl input{accent-color:var(--c)}
+  .opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>হলুদ অধাতু: সালফার 💛</h2>
+  <p>খনি থেকে শুধু ধাতু না, কিছু <b>অধাতুও</b> পাওয়া যায়। এদের বলে <b>খনিজ অধাতু</b>। সবচেয়ে বিখ্যাত: <b>সালফার</b> (S)।</p>
+  <div class="cards">
+    <div class="flip"><div class="front">🎨 দেখতে কেমন?</div><div class="back">উজ্জ্বল <b>হলুদ</b> কঠিন পদার্থ।</div></div>
+    <div class="flip"><div class="front">🕳️ কোথায় থাকে?</div><div class="back">সালফারের খনি থাকে <b>মাটির অনেক নিচে</b>।</div></div>
+    <div class="flip"><div class="front">🌡️ কত তাপে গলে?</div><div class="back"><b>115°C</b>-এ। পানির স্ফুটনাঙ্কের (100°C) চেয়ে একটু বেশি। মনে রাখো, পরে কাজে লাগবে!</div></div>
+  </div>
+  <div class="box info">🤔 সমস্যা: খনি অনেক গভীরে, সেখানে মানুষ নামানো কঠিন। কোনোভাবে সালফার <b>গলিয়ে পাম্প করে</b> তুলে আনা যায় কি? কিন্তু গলাতে লাগবে 115°C-এর বেশি গরম পানি, অথচ পানি তো 100°C-এ ফুটে বাষ্প হয়ে যায়! 😕</div>
+</section>
+
+<section>
+  <h2>প্রেশার কুকারের রহস্য 🍲</h2>
+  <p>চাপ বাড়ালে পানির <b>স্ফুটনাঙ্ক বাড়ে</b>! দুটো স্লাইডার নিয়ে খেলো। লক্ষ্য: পানিকে <b>তরল</b> রেখেই <b>150°C-এর বেশি</b> গরম করো।</p>
+  <svg id="pot" viewBox="0 0 360 220" aria-label="চাপ ও স্ফুটনাঙ্ক"></svg>
+  <div class="sl"><span>⏱️ চাপ</span><input type="range" id="pr" min="0" max="7" step="1" value="0" aria-label="চাপ"><span id="prV"></span></div>
+  <div class="sl"><span>🔥 তাপ</span><input type="range" id="ht" min="20" max="380" step="5" value="20" aria-label="তাপ"><span id="htV"></span></div>
+  <div class="box" id="potOut"></div>
+  <div class="box tip">📖 100°C থেকে 374°C-এর মধ্যে, বেশি চাপে তরল থাকা গরম পানিকে বলে <b>সুপার হিটেড ওয়াটার</b> (অতিতপ্ত পানি)।</div>
+  <p class="tip">স্ফুটনাঙ্কের মানগুলো বাস্তব মানের কাছাকাছি।</p>
+</section>
+
+<section>
+  <h2>ফ্রাশ পদ্ধতি: সালফার তোলো ⛏️💛</h2>
+  <p>খনিতে ঢোকানো হয় <b>তিনটি এককেন্দ্রিক পাইপ</b> (একটার ভেতরে আরেকটা), যাকে বলে <b>ফ্রাশ পাইপ</b>। ঠিক ক্রমে বোতাম চাপো:</p>
+  <svg id="frasch" viewBox="0 0 360 300" aria-label="ফ্রাশ পাইপ"></svg>
+  <div class="opts" id="frBtns"></div>
+  <div class="box" id="frOut">পাইপে চাপ দিলে কোনটা কী জানা যাবে।</div>
+  <h3>সালফারের ব্যবহার</h3>
+  <div class="cards">
+    <div class="flip"><div class="front">🧪 এসিড</div><div class="back"><b>সালফিউরিক এসিড</b> প্রস্তুতিতে।</div></div>
+    <div class="flip"><div class="front">🚗 রাবার</div><div class="back">রাবারকে টেকসই করতে সালফার মেশানো হয়: <b>ভলকানাইজিং</b>।</div></div>
+    <div class="flip"><div class="front">💊 ওষুধ</div><div class="back"><b>সালফানাইড</b> দিয়ে ওষুধ তৈরি হয়, যা ব্যাকটেরিয়া ধ্বংস করে।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>সালফার ডাই-অক্সাইড: বিষাক্ত গ্যাস ☠️</h2>
+  <p>কয়লা বা পেট্রোলিয়ামে সালফার থাকলে, পোড়ালে তৈরি হয় তীব্র ঝাঁঝালো SO2। ধাপে ধাপে দেখো কী হয়:</p>
+  <svg id="acid" viewBox="0 0 360 190" aria-label="এসিড বৃষ্টি"></svg>
+  <div id="acidSteps"></div>
+  <div class="flip"><div class="front">💭 বইয়ের দলগত কাজ: কপার নিষ্কাশনে উপজাত SO2 বের হয়। কী করা উচিত?</div><div class="back">আকাশে ছাড়লে এসিড বৃষ্টি হবে। তার বদলে SO2 ধরে <b>স্পর্শ পদ্ধতিতে সালফিউরিক এসিড</b> বানানো যায় (পরের পাতা)। এতে দূষণ কমে, আবার দামি পণ্যও পাওয়া যায়!</div></div>
+</section>
+
+<section>
+  <h2>স্পর্শ পদ্ধতি: এসিড কারখানা চালাও 🏭</h2>
+  <p>সালফিউরিক এসিড সবচেয়ে বেশি ব্যবহৃত হয়, তাই একে বলে <b>"রাসায়নিক দ্রব্যের রাজা"</b> 👑। কারখানায় কঠিন সালফার থেকে বানানো হয় <b>স্পর্শ পদ্ধতিতে</b>।</p>
+  <svg id="plant" viewBox="0 0 360 210" aria-label="স্পর্শ পদ্ধতির কারখানা"></svg>
+  <div id="plantCtl"></div>
+  <div class="box" id="plantOut"></div>
+</section>
+
+<section>
+  <h2>এসিডের তিন ধর্ম: ল্যাব 🧪</h2>
+  <p>বইয়ের একক কাজের পরীক্ষাগুলো করো। প্রতিটি পরীক্ষা বেছে <b>▶ করো</b> চাপো।</p>
+  <div class="cards">
+    <div class="flip"><div class="front">লঘু H2SO4</div><div class="back">অনেক পানির মধ্যে অল্প এসিড। শুধু <b>এসিড ধর্ম</b> আছে।</div></div>
+    <div class="flip"><div class="front">গাঢ় H2SO4</div><div class="back">পানি খুব কম। এসিড ধর্ম ছাড়াও <b>জারণ</b> ও <b>নিরুদন</b> ধর্ম আছে।</div></div>
+  </div>
+  <div class="opts" id="expBtns"></div>
+  <svg id="lab" viewBox="0 0 360 220" aria-label="পরীক্ষা নল"></svg>
+  <div class="row"><button class="fill" id="doExp">▶ করো</button></div>
+  <div class="box" id="labOut">একটি পরীক্ষা বাছো।</div>
+  <div class="row" id="labGot"></div>
+</section>
+
+<section>
+  <h2>কোন পরীক্ষায় কোন ধর্ম? 🕵️</h2>
+  <div id="sortProp"></div>
+</section>
+
+<section>
+  <h2>সাবধান! পানিতে এসিড ⚠️</h2>
+  <p>গাঢ় এসিড আর পানি মেশালে <b>প্রচুর তাপ</b> তৈরি হয়। কোনটা কোনটাতে ঢালবে? দুটোই চেষ্টা করে দেখো (এখানে নিরাপদ!):</p>
+  <svg id="safe" viewBox="0 0 360 200" aria-label="এসিড ও পানি মেশানো"></svg>
+  <div class="row"><button id="w2a">💧 ➜ 🧪 এসিডে পানি ঢালো</button><button id="a2w">🧪 ➜ 💧 পানিতে এসিড ঢালো (ধীরে)</button></div>
+  <div class="box" id="safeOut">কোনটা ঠিক?</div>
+</section>
+
+<section>
+  <h2>সালফিউরিক এসিড কোথায় যায়? 📊</h2>
+  <p>বইয়ের চিত্র ১০.১৪ অনুযায়ী ব্যবহারের ভাগ। যেকোনো সারিতে চাপ দাও:</p>
+  <div id="uses"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> ফ্রাশ পদ্ধতিতে তিনটি পাইপ দিয়ে কী কী যায়?<br><b>২.</b> স্পর্শ পদ্ধতির ধাপগুলো সমীকরণসহ লেখো।<br><b>৩.</b> SO3 সরাসরি পানিতে শোষণ করা হয় না কেন?<br><b>৪.</b> গাঢ় H2SO4-কে নিরুদক বলা হয় কেন? সমীকরণ দাও।<br><b>৫.</b> লঘু ও গাঢ় H2SO4-এর জারণ ধর্মে পার্থক্য কী?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> বাইরের পাইপ: সুপার হিটেড ওয়াটার (সালফার গলায়)। সবচেয়ে ভেতরের পাইপ: 20–22 বায়ুমণ্ডল চাপের বাতাস। মাঝের পাইপ: গলিত সালফার উপরে উঠে আসে।<br>
+    <b>২.</b><div class="eq">S + O2 -> SO2</div><div class="eq">2SO2 + O2 -> 2SO3 <small>(450–550°C, V2O5 প্রভাবক)</small></div><div class="eq">H2SO4 + SO3 -> H2S2O7 (অলিয়াম)</div><div class="eq">H2S2O7 + H2O -> 2H2SO4</div>
+    <b>৩.</b> সরাসরি পানিতে দিলে বাষ্পীয় H2SO4 ঘন কুয়াশার মতো তৈরি হয়, কাজের অসুবিধা হয় এবং তাকে তরলে পরিণত করা কঠিন।<br>
+    <b>৪.</b> কারণ গাঢ় H2SO4 যৌগ থেকে পানি শোষণ করে। <div class="eq">C12H22O11 + H2SO4 -> 12C + H2SO4·11H2O</div>
+    <b>৫.</b> লঘু H2SO4-এর জারণ ধর্ম নেই। গাঢ় H2SO4 কপারকে জারিত করে: <div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l12', title: 'পাঠ ১২: সালফার ও H₂SO₄', color: '#ca8a04', next: 'lesson-13-practice.html' });
+const $ = L.$;
+const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
+
+/* ---- pressure cooker ---- */
+(() => {
+  const BP = [[1, 100], [2, 120], [5, 152], [10, 180], [20, 212], [50, 264], [100, 311], [218, 374]];
+  const svg = $('pot');
+  let frame = 0, won = false;
+  function step() {
+    frame++;
+    const [p, bp] = BP[+$('pr').value], heat = +$('ht').value;
+    const water = Math.min(heat, bp), boil = heat >= bp;
+    $('prV').textContent = p + ' atm'; $('htV').textContent = heat + '°C';
+    let s = `<rect x="110" y="60" width="140" height="120" rx="14" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><rect x="100" y="48" width="160" height="16" rx="6" fill="#64748b"/><rect x="172" y="28" width="16" height="22" rx="3" fill="#334155"/>`;
+    s += `<rect x="116" y="${boil ? 96 : 84}" width="128" height="${boil ? 80 : 92}" rx="8" fill="${L.mix('#93c5fd', '#f87171', Math.min(1, (water - 20) / 360))}"/>`;
+    if (boil) for (let i = 0; i < 10; i++) { const y = 170 - ((frame * 2 + i * 17) % 75); s += `<circle cx="${125 + (i * 13 % 110)}" cy="${y}" r="${3 + (i % 3)}" fill="#fff" opacity=".8"/>`; }
+    if (boil) for (let i = 0; i < 3; i++) s += `<path d="M${165 + i * 12} ${26 - ((frame + i * 10) % 20)} q4 -6 0 -12" stroke="#94a3b8" stroke-width="3" fill="none"/>`;
+    for (let i = 0; i < 5; i++) s += `<path d="M${135 + i * 22} 200 q6 ${-8 - heat / 30} 12 0 z" fill="#f97316" opacity="${Math.min(1, heat / 150)}"/>`;
+    s += `<g font-size="12" font-weight="700"><text x="20" y="80">চাপ: ${p} atm</text><text x="20" y="104">স্ফুটনাঙ্ক: ${bp}°C</text><text x="20" y="128" fill="#dc2626">পানি: ${water}°C</text><text x="270" y="110" fill="${boil ? '#dc2626' : '#2563eb'}">${boil ? 'ফুটছে! ♨️' : 'তরল 💧'}</text></g>`;
+    svg.innerHTML = s;
+  }
+  const upd = () => {
+    const [p, bp] = BP[+$('pr').value], heat = +$('ht').value, water = Math.min(heat, bp);
+    if (p === 1 && heat > 100) L.say($('potOut'), '😮 যত তাপই দাও, 1 atm চাপে পানি <b>100°C-এর বেশি</b> গরম হয় না, শুধু ফুটে বাষ্প হয়ে উড়ে যায়! এবার চাপ বাড়িয়ে দেখো।', 'warn');
+    else if (water > 150 && heat < bp) { L.say($('potOut'), `🎉 ${p} atm চাপে পানি ${water}°C-এও <b>তরল</b>! এটাই সুপার হিটেড ওয়াটার। এই পানি সহজেই সালফার (115°C) গলাতে পারে।`, 'good'); if (!won) { won = true; L.win('pot'); } }
+    else if (water > 150) L.say($('potOut'), `পানি ${water}°C-এ ফুটছে। তাপ একটু কমাও, যাতে তরল থাকে, কিন্তু 150°C-এর বেশি।`, 'info');
+    else L.say($('potOut'), `চাপ ${p} atm-এ পানি ফুটবে ${bp}°C-এ।`, 'info');
+  };
+  $('pr').oninput = () => { L.pop(); upd(); };
+  $('ht').oninput = upd;
+  upd();
+  loopIf(svg, step);
+})();
+
+/* ---- Frasch ---- */
+(() => {
+  const svg = $('frasch');
+  const acts = [['water', '💧 বাইরের পাইপে সুপার হিটেড ওয়াটার'], ['air', '💨 ভেতরের পাইপে চাপের বাতাস'], ['collect', '📦 উপরে সালফার জমাও']];
+  let st = 0, frame = 0, melt = 0, rise = 0, tank = 0;
+  const info = { o: '<b>বাইরের পাইপ</b>: সালফারের গলনাঙ্কের চেয়ে বেশি গরম <b>সুপার হিটেড ওয়াটার</b> নিচে নামে, সালফার গলায়।', m: '<b>মাঝের পাইপ</b>: গলিত সালফার এই পথে <b>উপরে উঠে আসে</b>।', i: '<b>সবচেয়ে ভেতরের পাইপ</b>: <b>20–22 বায়ুমণ্ডল</b> চাপের বাতাস নিচে নামে, গলিত সালফারকে ঠেলে উপরে তোলে।' };
+  const tapped = new Set();
+  function draw() {
+    frame++;
+    if (st >= 1) melt = Math.min(1, melt + .01);
+    if (st >= 2) rise = Math.min(1, rise + .008);
+    if (st >= 3) tank = Math.min(1, tank + .01);
+    let s = `<rect x="0" y="60" width="360" height="240" fill="#92400e"/><rect x="0" y="60" width="360" height="12" fill="#65a30d"/><rect x="0" y="120" width="360" height="60" fill="#78350f"/><rect x="0" y="180" width="360" height="40" fill="#a16207" opacity=".6"/>`;
+    s += `<path d="M40 230 Q180 205 320 230 L320 290 L40 290 Z" fill="${L.mix('#a3a3a3', '#facc15', .4 + melt * .6)}"/>`;
+    for (let i = 0; i < 14; i++) s += `<circle cx="${60 + i * 19}" cy="${250 + (i % 3) * 12}" r="7" fill="${melt > .5 ? '#fde047' : '#78716c'}" opacity="${1 - melt * .6}"/>`;
+    if (melt > .2) s += `<text x="280" y="285" font-size="11" font-weight="700" fill="#713f12">গলিত সালফার</text>`;
+    s += `<g class="tap" data-p="o"><rect x="150" y="30" width="60" height="230" fill="${st >= 1 ? '#3b82f6' : '#e2e8f0'}" stroke="#334155" stroke-width="2"/></g>`;
+    s += `<g class="tap" data-p="m"><rect x="162" y="18" width="36" height="244" fill="${rise > 0 ? '#fde047' : '#f1f5f9'}" stroke="#334155" stroke-width="2"/></g>`;
+    if (rise > 0 && rise < 1) s += `<rect x="163" y="${262 - rise * 244}" width="34" height="6" fill="#ca8a04"/>`;
+    s += `<g class="tap" data-p="i"><rect x="173" y="6" width="14" height="258" fill="${st >= 2 ? '#fff' : '#cbd5e1'}" stroke="#334155" stroke-width="2"/></g>`;
+    if (st >= 1) s += `<text x="${100 + (frame % 40)}" y="46" font-size="11" fill="#1d4ed8" font-weight="700">💧➡</text>`;
+    if (st >= 2) s += `<text x="140" y="12" font-size="11" fill="#475569" font-weight="700">💨 ⬇</text>`;
+    s += `<path d="M198 24 H290 V40" stroke="#334155" stroke-width="6" fill="none"/><rect x="268" y="40" width="70" height="40" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/><rect x="270" y="${78 - tank * 36}" width="66" height="${tank * 36}" fill="#facc15"/><text x="303" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">পাত্র</text>`;
+    svg.innerHTML = s;
+  }
+  acts.forEach(([k, label], i) => {
+    const b = L.h('button', null, label);
+    b.onclick = () => {
+      if (i < st) return;
+      if (i !== st) {
+        L.bad(); L.shake(b);
+        L.say($('frOut'), i === 1 ? '🤔 সালফার এখনো <b>কঠিন</b>! কঠিন পাথর বাতাস দিয়ে ঠেলে তোলা যায় না। আগে গরম পানি দিয়ে গলাও।' : '🤔 এখনো সালফার ওঠেনি! আগের ধাপগুলো করো।', 'warn'); return;
+      }
+      st++; b.classList.add('on'); L.good();
+      if (k === 'water') L.say($('frOut'), '💧 সুপার হিটেড ওয়াটার নিচে নামল। তাপমাত্রা 115°C-এর বেশি, তাই <b>সালফার গলে গেল</b>!', 'info');
+      if (k === 'air') L.say($('frOut'), '💨 20–22 বায়ুমণ্ডল চাপের বাতাস ঢুকল। গরম পানির চাপ আর বাতাসের চাপে <b>গলিত সালফার মাঝের পাইপ দিয়ে উঠে আসছে</b>!', 'info');
+      if (k === 'collect') { L.say($('frOut'), '🎉 গলিত সালফার বাইরের পাত্রে জমা হলো, ঠান্ডা হয়ে হলুদ কঠিন সালফার! কোনো মানুষকে খনিতে নামতে হলো না।', 'good'); L.win('frasch'); }
+    };
+    $('frBtns').append(b);
+  });
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (!g) return; L.pop(); tapped.add(g.dataset.p); L.say($('frOut'), info[g.dataset.p], 'info'); if (tapped.size === 3) L.star('pipes'); });
+  loopIf(svg, draw);
+})();
+
+/* ---- SO2 & acid rain ---- */
+(() => {
+  const svg = $('acid');
+  let st = 0;
+  function draw() {
+    let s = `<rect width="360" height="190" fill="${st >= 2 ? '#cbd5e1' : '#e0f2fe'}"/><rect y="160" width="360" height="30" fill="#86efac"/>`;
+    s += `<text x="30" y="155" font-size="30">⚫</text><text x="70" y="155" font-size="26">${st >= 1 ? '🔥' : ''}</text>`;
+    if (st >= 1) for (let i = 0; i < 4; i++) s += `<circle cx="${80 + i * 22}" cy="${120 - i * 18}" r="${10 + i * 3}" fill="#facc15" opacity="${.7 - i * .12}"/>`;
+    if (st >= 1) s += `<text x="150" y="70" font-size="13" font-weight="700" fill="#854d0e">SO2 ☠️</text>`;
+    if (st >= 2) { s += `<ellipse cx="260" cy="40" rx="80" ry="22" fill="#64748b"/>`; for (let i = 0; i < 12; i++) s += `<line x1="${200 + i * 10}" y1="${70 + (i % 3) * 20}" x2="${197 + i * 10}" y2="${80 + (i % 3) * 20}" stroke="#dc2626" stroke-width="2"/>`; s += `<text x="260" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">H2SO3</text>`; }
+    if (st >= 3) s += `<text x="230" y="160" font-size="28">🥀</text><text x="280" y="160" font-size="28">🐟</text><text x="310" y="160" font-size="20">🏚️</text>`;
+    svg.innerHTML = s;
+  }
+  L.steps($('acidSteps'), [
+    { label: '🔥 সালফারযুক্ত কয়লা পোড়াও', run: () => { st = 1; draw(); }, text: 'সালফার বাতাসের অক্সিজেনের সাথে বিক্রিয়া করে <b>SO2</b> বানায়। এটি অত্যন্ত বিষাক্ত; নাক-মুখ দিয়ে ঢুকলে শরীরের ক্ষতি করে, চোখে জ্বালাপোড়া করে।<div class="eq">S + O2 -> SO2</div>' },
+    { label: '🌧️ বৃষ্টি নামাও', run: () => { st = 2; draw(); }, text: 'SO2 বৃষ্টির পানির সাথে বিক্রিয়া করে <b>সালফিউরাস এসিড</b> বানায়।<div class="eq">SO2 + H2O -> H2SO3</div>' },
+    { label: '🌍 ফলাফল দেখো', run: () => { st = 3; draw(); }, text: 'এই এসিডযুক্ত বৃষ্টিই <b>এসিড বৃষ্টি</b>। গাছপালা, মাছ, দালানকোঠার ক্ষতি করে।' }
+  ], 'acid', () => { st = 0; draw(); });
+  draw();
+})();
+
+/* ---- contact process plant ---- */
+(() => {
+  const svg = $('plant'), ctl = $('plantCtl');
+  let st = 0, frame = 0, fog = 0;
+  function draw() {
+    frame++;
+    const on = i => st > i;
+    let s = '';
+    s += `<rect x="10" y="90" width="70" height="90" rx="10" fill="${on(0) ? '#fde68a' : '#e5e7eb'}" stroke="#92400e" stroke-width="3"/><text x="45" y="${on(0) ? 140 : 140}" text-anchor="middle" font-size="22">${on(0) ? '🔥' : ''}</text><text x="45" y="198" text-anchor="middle" font-size="11" font-weight="700">১. চুল্লি</text>`;
+    s += `<rect x="100" y="60" width="70" height="120" rx="10" fill="${on(1) ? '#4f46e5' : '#c7d2fe'}" stroke="#312e81" stroke-width="3"/>`;
+    for (let i = 0; i < 4; i++) s += `<rect x="104" y="${78 + i * 24}" width="62" height="8" fill="#22c55e" opacity="${on(1) ? 1 : .4}"/>`;
+    s += `<text x="135" y="198" text-anchor="middle" font-size="11" font-weight="700">২. প্রভাবক চুল্লি</text>`;
+    s += `<rect x="190" y="60" width="70" height="120" rx="10" fill="${on(2) ? '#f0abfc' : '#fae8ff'}" stroke="#86198f" stroke-width="3"/><text x="225" y="198" text-anchor="middle" font-size="11" font-weight="700">৩. শোষণ</text>`;
+    s += `<rect x="280" y="100" width="70" height="80" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/>`;
+    if (on(3)) s += `<rect x="283" y="${178 - 60}" width="64" height="60" rx="6" fill="#fde047" opacity=".7"/><text x="315" y="150" text-anchor="middle" font-size="11" font-weight="700">H2SO4</text>`;
+    s += `<text x="315" y="198" text-anchor="middle" font-size="11" font-weight="700">৪. মিশ্রণ</text>`;
+    [[80, 120, 100, 'SO2 + O2', 0], [170, 120, 190, 'SO3', 1], [260, 140, 280, 'H2S2O7', 2]].forEach(([x1, y, x2, l, i]) => { s += `<path d="M${x1} ${y} H${x2}" stroke="#64748b" stroke-width="6"/>`; if (on(i)) s += `<circle cx="${x1 + ((frame * .6) % (x2 - x1))}" cy="${y}" r="4" fill="#dc2626"/><text x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle" font-size="9" font-weight="700">${l}</text>`; });
+    if (fog > 0) { for (let i = 0; i < 9; i++) s += `<circle cx="${200 + (i * 31 % 140)}" cy="${40 + (i * 17 % 50)}" r="${18 + (i % 3) * 6}" fill="#e5e7eb" opacity="${fog * .85}"/>`; s += `<text x="270" y="30" text-anchor="middle" font-size="12" font-weight="700">ঘন কুয়াশা! 😵</text>`; fog = Math.max(0, fog - .004); }
+    svg.innerHTML = s;
+  }
+  function stage() {
+    ctl.innerHTML = '';
+    if (st === 0) {
+      const b = L.h('button', 'fill', '🔥 চুল্লিতে সালফার + শুষ্ক বায়ু দাও');
+      b.onclick = () => { st = 1; L.good(); L.say($('plantOut'), '✅ ধাপ ১: সালফার পুড়ে সালফার ডাই-অক্সাইড হলো। (বাতাস <b>শুষ্ক</b>, মানে জলীয় বাষ্প নেই)<div class="eq">S + O2 -> SO2</div>', 'good'); stage(); };
+      ctl.append(L.h('div', 'row')); ctl.firstChild.append(b);
+    } else if (st === 1) {
+      ctl.innerHTML = `<div class="sl"><span>🌡️ তাপ</span><input type="range" id="cT" min="200" max="800" step="25" value="300" aria-label="তাপমাত্রা"><span id="cTv">300°C</span></div><div class="row"><button id="cat">🧫 প্রভাবক V2O5: নেই</button><button class="fill" id="conv">▶ চালাও</button></div>`;
+      L.fmtTree(ctl);
+      let cat = false;
+      $('cT').oninput = () => { $('cTv').textContent = $('cT').value + '°C'; };
+      $('cat').onclick = () => { cat = !cat; $('cat').textContent = '🧫 প্রভাবক V₂O₅: ' + (cat ? 'আছে' : 'নেই'); $('cat').classList.toggle('on', cat); L.pop(); };
+      $('conv').onclick = () => {
+        const T = +$('cT').value;
+        if (!cat) { L.bad(); L.say($('plantOut'), '🐢 প্রভাবক ছাড়া বিক্রিয়া খুবই ধীর, প্রায় কিছুই SO3 হলো না। <b>ভ্যানাডিয়াম পেন্টা-অক্সাইড</b> দাও।', 'warn'); return; }
+        if (T < 450) { L.bad(); L.say($('plantOut'), '🥶 তাপ কম, বিক্রিয়া খুব ধীর। তাপ বাড়াও।', 'warn'); return; }
+        if (T > 550) { L.bad(); L.say($('plantOut'), '🥵 তাপ বেশি হয়ে গেল, SO3 কম পাওয়া যাচ্ছে আর জ্বালানিও নষ্ট। তাপ কমাও।', 'warn'); return; }
+        st = 2; L.good(); L.say($('plantOut'), `✅ ধাপ ২: ${T}°C আর V2O5 প্রভাবকে SO2 আর O2 মিলে সালফার ট্রাই-অক্সাইড হলো।<div class="eq">2SO2 + O2 -> 2SO3</div>`, 'good'); stage();
+      };
+    } else if (st === 2) {
+      const r = L.h('div', 'row'), a = L.h('button', null, '💧 SO3 সরাসরি পানিতে দাও'), b = L.h('button', null, '🧪 SO3 গাঢ় H2SO4-এ শোষণ করাও');
+      L.fmtTree(r);
+      a.onclick = () => { fog = 1; L.bad(); L.say($('plantOut'), '😵 পানিতে সরাসরি দেওয়ায় বাষ্পীয় H2SO4 তৈরি হলো, যা <b>ঘন কুয়াশার</b> মতো ছড়িয়ে পড়ল! কাজের অসুবিধা, আর তরলে ফেরানোও কঠিন। অন্য উপায় খোঁজো।', 'bad'); };
+      b.onclick = () => { st = 3; L.good(); L.say($('plantOut'), '✅ ধাপ ৩: গাঢ় H2SO4 সহজে SO3 শুষে নিয়ে বানাল <b>ধূমায়মান সালফিউরিক এসিড</b>, যার নাম <b>অলিয়াম</b>।<div class="eq">H2SO4 + SO3 -> H2S2O7</div>', 'good'); stage(); };
+      r.append(a, b); L.fmtTree(r); ctl.append(r);
+    } else if (st === 3) {
+      const b = L.h('button', 'fill', '💧 অলিয়ামে পানি মেশাও');
+      b.onclick = () => { st = 4; L.win('plant'); L.say($('plantOut'), '🎉 ধাপ ৪: অলিয়াম পানির সাথে মিশে তৈরি হলো তরল <b>সালফিউরিক এসিড</b>! 👑<div class="eq">H2S2O7 + H2O -> 2H2SO4</div>', 'good'); stage(); };
+      const r = L.h('div', 'row'); r.append(b); ctl.append(r);
+    } else {
+      const b = L.h('button', null, '↺ আবার চালাও');
+      b.onclick = () => { st = 0; fog = 0; L.pop(); $('plantOut').hidden = true; stage(); };
+      const r = L.h('div', 'row'); r.append(b); ctl.append(r);
+    }
+  }
+  stage(); $('plantOut').hidden = true;
+  loopIf(svg, draw);
+})();
+
+/* ---- properties lab ---- */
+(() => {
+  const E = {
+    lime: { n: '🥛 চুনের পানি + লঘু H2SO4', p: 'এসিড ধর্ম', c0: '#7c3aed', c1: '#22c55e', top: 'চুনের পানি', txt: 'বেগুনি নির্দেশক সবুজ হলো: ক্ষার আর এসিড মিলে <b>লবণ আর পানি</b> হলো (প্রশমন)। এটা <b>এসিড ধর্ম</b>।<div class="eq">H2SO4 + Ca(OH)2 -> CaSO4 + 2H2O</div>' },
+    ki: { n: '⚪ KI + গাঢ় H2SO4', p: 'জারণ ধর্ম', c0: '#f8fafc', c1: '#78350f', top: 'KI গুঁড়া', txt: 'সাদা KI <b>বাদামি</b> হলো, কারণ আয়োডিন (I2) মুক্ত হলো, আর ঝাঁঝালো SO2 বের হলো। গাঢ় এসিড KI-কে জারিত করল: <b>জারণ ধর্ম</b>।<div class="eq">2KI + 2H2SO4 -> K2SO4 + I2 + SO2 + 2H2O</div>' },
+    cu: { n: '🟠 Cu + গাঢ় H2SO4 (গরম)', p: 'জারণ ধর্ম', c0: '#f8fafc', c1: '#3b82f6', top: 'কপারের টুকরা', txt: 'কপার ক্ষয় হয়ে দ্রবণ <b>নীল</b> (CuSO4) হলো, আর SO2 গ্যাস বের হলো। গাঢ় এসিড কপারকে জারিত করে নিজে বিজারিত হলো: <b>জারণ ধর্ম</b>। (লঘু এসিডে এটা হয় না!)<div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>' },
+    sugar: { n: '🍬 চিনি + গাঢ় H2SO4', p: 'নিরুদন ধর্ম', c0: '#ffffff', c1: '#111827', top: 'চিনি', txt: 'সাদা চিনি <b>কালো কার্বনের স্তম্ভ</b> হয়ে ফুলে উঠল, গরম বাষ্প বের হলো! গাঢ় এসিড চিনি থেকে পানি শুষে নিল: <b>নিরুদন ধর্ম</b>। (সাবধানে করতে হয়!)<div class="eq">C12H22O11 + H2SO4 -> 12C + H2SO4·11H2O</div>' }
+  };
+  const svg = $('lab'), done = new Set();
+  let cur = null, t = 0, anim = null;
+  Object.entries(E).forEach(([k, e]) => {
+    const b = L.h('button', 'chip', e.n);
+    b.onclick = () => { if (anim) return; cur = k; t = 0; [...$('expBtns').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); draw(); L.say($('labOut'), `${e.n}: ▶ করো চাপো।`, 'info'); };
+    $('expBtns').append(b);
+  });
+  L.fmtTree($('expBtns'));
+  function draw() {
+    const e = cur && E[cur];
+    let s = `<path d="M150 20 V170 Q150 200 180 200 Q210 200 210 170 V20" fill="#fff" stroke="#64748b" stroke-width="4"/>`;
+    if (e) {
+      if (cur === 'lime') s += `<rect x="153" y="90" width="54" height="${108}" rx="20" fill="${L.mix(e.c0, e.c1, t)}" opacity=".7"/>`;
+      if (cur === 'ki') { s += `<rect x="153" y="150" width="54" height="48" rx="20" fill="${L.mix(e.c0, e.c1, t)}" stroke="#cbd5e1"/>`; }
+      if (cur === 'cu') { s += `<rect x="153" y="110" width="54" height="88" rx="20" fill="${L.mix('#fef9c3', e.c1, t)}" opacity=".7"/><rect x="170" y="${170}" width="20" height="${20 * (1 - t * .7)}" fill="#c2410c"/>`; }
+      if (cur === 'sugar') { const h = 30 + t * 140; s += `<rect x="153" y="${198 - h}" width="54" height="${h}" rx="12" fill="${L.mix(e.c0, e.c1, Math.min(1, t * 1.5))}" stroke="#94a3b8"/>`; }
+      if (t > .3 && cur !== 'lime') for (let i = 0; i < 4; i++) s += `<text x="${165 + i * 10}" y="${14 - ((t * 200 + i * 15) % 20)}" font-size="10" font-weight="700" fill="#a16207">${cur === 'sugar' ? '♨️' : 'SO2'}</text>`;
+      if (t > 0 && t < 1) s += `<path d="M240 10 L215 40" stroke="#94a3b8" stroke-width="5"/><circle cx="213" cy="${44 + (t * 400 % 30)}" r="3" fill="#fde047"/>`;
+      s += `<text x="80" y="180" text-anchor="middle" font-size="12" font-weight="700">${e.top}</text><text x="285" y="30" text-anchor="middle" font-size="12" font-weight="700">${cur === 'lime' ? 'লঘু H2SO4' : 'গাঢ় H2SO4'}</text>`;
+    }
+    svg.innerHTML = s; L.fmtTree(svg);
+  }
+  $('doExp').onclick = () => {
+    if (!cur) { L.bad(); L.say($('labOut'), 'আগে একটি পরীক্ষা বাছো।', 'warn'); return; }
+    if (anim) return;
+    t = 0; L.pop();
+    const t0 = performance.now();
+    anim = requestAnimationFrame(function f(now) {
+      t = Math.min(1, (now - t0) / 2500); draw();
+      if (t < 1) { anim = requestAnimationFrame(f); return; }
+      anim = null; L.good(); L.say($('labOut'), E[cur].txt, 'good');
+      done.add(cur);
+      $('labGot').innerHTML = Object.entries(E).map(([k, e]) => `<span class="pill ${done.has(k) ? 'done' : ''}">${done.has(k) ? '✅' : '⬜'} ${e.n.split(' + ')[0]}</span>`).join('');
+      if (done.size === 4 && !svg.dataset.won) { svg.dataset.won = 1; L.win('lab'); }
+    });
+  };
+  $('labGot').innerHTML = Object.values(E).map(e => `<span class="pill">⬜ ${e.n.split(' + ')[0]}</span>`).join('');
+  draw();
+})();
+
+L.sort($('sortProp'), {
+  key: 'prop',
+  buckets: [['a', '🧪 এসিড ধর্ম', '#16a34a'], ['o', '🔥 জারণ ধর্ম', '#dc2626'], ['d', '💧 নিরুদন ধর্ম', '#111827']],
+  items: [
+    ['চুনের পানিতে লঘু H2SO4', 'a', 'ক্ষারের সাথে লবণ + পানি।'], ['KI-তে গাঢ় H2SO4, বাদামি রং', 'o', 'আয়োডিন মুক্ত হলো।'], ['কপারে গাঢ় H2SO4, নীল দ্রবণ', 'o', 'কপার জারিত হলো।'],
+    ['চিনিতে গাঢ় H2SO4, কালো স্তম্ভ', 'd', 'পানি শুষে নিল।'], ['লবণ ও পানি তৈরি', 'a', 'প্রশমন।'], ['যৌগ থেকে পানি শোষণ', 'd', 'নিরুদক = পানি শোষক।'], ['নিজে বিজারিত হয়ে SO2 দেয়', 'o', 'অন্যকে জারিত করে।', 'অন্যকে জারিত করলে নিজে কী হয়?']
+  ]
+});
+
+/* ---- safety ---- */
+(() => {
+  const svg = $('safe'), seen = new Set();
+  let mode = null, t = 0;
+  function draw() {
+    let s = `<path d="M120 60 V170 Q120 185 135 185 H225 Q240 185 240 170 V60" fill="#fff" stroke="#64748b" stroke-width="4"/>`;
+    const liquid = mode === 'w2a' ? '#fde047' : '#bfdbfe';
+    s += `<rect x="124" y="110" width="112" height="72" rx="8" fill="${liquid}" opacity=".8"/><text x="180" y="200" text-anchor="middle" font-size="11" font-weight="700">${mode === 'w2a' ? 'গাঢ় এসিড' : mode === 'a2w' ? 'পানি' : ''}</text>`;
+    if (mode && t < 1) s += `<path d="M${mode === 'w2a' ? 260 : 255} 20 Q200 30 180 ${40 + t * 40}" stroke="${mode === 'w2a' ? '#60a5fa' : '#facc15'}" stroke-width="${mode === 'w2a' ? 8 : 3}" fill="none"/>`;
+    if (mode === 'w2a' && t > .4) { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI, r = 30 + t * 70; s += `<circle cx="${180 + Math.cos(a) * r}" cy="${110 - Math.sin(a) * r}" r="5" fill="#fde047"/>`; } s += `<text x="180" y="50" text-anchor="middle" font-size="30">💥</text>`; }
+    if (mode === 'a2w' && t >= 1) s += `<text x="180" y="100" text-anchor="middle" font-size="26">👍</text><text x="180" y="150" text-anchor="middle" font-size="11">একটু গরম, কিন্তু নিরাপদ</text>`;
+    svg.innerHTML = s;
+  }
+  const go = m => {
+    mode = m; t = 0;
+    const t0 = performance.now();
+    requestAnimationFrame(function f(now) { t = Math.min(1, (now - t0) / 1500); draw(); if (t < 1) requestAnimationFrame(f); else after(); });
+  };
+  function after() {
+    seen.add(mode);
+    if (mode === 'w2a') { L.bad(); L.shake(svg); L.say($('safeOut'), '💥 বিপদ! অল্প পানি গাঢ় এসিডের উপর পড়ামাত্র প্রচণ্ড তাপে <b>ফুটে উঠে এসিড ছিটকে</b> বের হলো। চোখে-মুখে লাগলে মারাত্মক ক্ষতি!', 'bad'); }
+    else { L.good(); L.say($('safeOut'), '✅ ঠিক! অনেক পানির মধ্যে ধীরে ধীরে এসিড দিলে তাপ পুরো পানিতে ছড়িয়ে যায়, ছিটকায় না।<br>🧠 মনে রাখো: <b>"আগে পানি, পরে এসিড; ধীরে ধীরে, নাড়তে নাড়তে।"</b>', 'good'); }
+    if (seen.size === 2 && !svg.dataset.won) { svg.dataset.won = 1; L.win('safe'); }
+  }
+  $('w2a').onclick = () => go('w2a');
+  $('a2w').onclick = () => go('a2w');
+  draw();
+})();
+
+L.bars($('uses'), [['রাসায়নিক দ্রব্য', 28], ['রঞ্জক পদার্থ', 26], ['সাবান ও ডিটারজেন্ট', 26], ['ডাই', 7], ['ধাতব লবণ', 5], ['প্লাস্টিক', 3], ['সার', 3], ['স্টিল উৎপাদন', 2]], {
+  detail: { 'রাসায়নিক দ্রব্য': 'অন্য অনেক রাসায়নিক বানাতে সালফিউরিক এসিড লাগে। তাই সবার উপরে!', 'রঞ্জক পদার্থ': 'রং তৈরিতে।', 'সাবান ও ডিটারজেন্ট': 'তোমার বাসার ডিটারজেন্টেও এর অবদান আছে।', 'ডাই': 'কাপড় রাঙানোর রং।', 'সার': 'কৃষিতে সার তৈরিতে।', 'স্টিল উৎপাদন': 'স্টিল পরিষ্কার করতে।' }
+});
+
+L.quiz($('quiz'), [
+  ['সালফার কত তাপমাত্রায় গলে?', ['115°C', '100°C', '374°C'], 'তাই 100°C-এর বেশি গরম পানি লাগে।'],
+  ['ফ্রাশ পদ্ধতির সবচেয়ে ভেতরের পাইপ দিয়ে কী যায়?', ['20–22 বায়ুমণ্ডল চাপের বাতাস', 'সুপার হিটেড ওয়াটার', 'গলিত সালফার'], 'বাতাস গলিত সালফারকে ঠেলে তোলে।'],
+  ['চাপ বাড়ালে পানির স্ফুটনাঙ্ক...', ['বাড়ে', 'কমে', 'একই থাকে'], 'প্রেশার কুকারে রান্না তাই দ্রুত হয়।'],
+  ['SO2 + H2O -> ?', ['H2SO3', 'H2SO4', 'H2S'], 'সালফিউরাস এসিড, এসিড বৃষ্টির কারণ।'],
+  ['স্পর্শ পদ্ধতিতে প্রভাবক কোনটি?', ['ভ্যানাডিয়াম পেন্টা-অক্সাইড (V2O5)', 'লোহা', 'প্লাটিনাম পাত'], 'তাপমাত্রা 450–550°C।'],
+  ['অলিয়ামের সংকেত কী?', ['H2S2O7', 'H2SO4', 'SO3'], 'ধূমায়মান সালফিউরিক এসিড।'],
+  ['গাঢ় H2SO4 চিনিকে কালো করে কোন ধর্মের জন্য?', ['নিরুদন ধর্ম', 'এসিড ধর্ম', 'ক্ষার ধর্ম'], 'পানি শুষে নিয়ে কার্বন রেখে দেয়।'],
+  ['কোনটির জারণ ধর্ম নেই?', ['লঘু H2SO4', 'গাঢ় H2SO4', 'দুটোরই আছে'], 'বই অনুযায়ী লঘু H2SO4-এর জারণ ধর্ম নেই।'],
+  ['এসিড ও পানি মেশানোর নিরাপদ নিয়ম?', ['পানিতে ধীরে ধীরে এসিড', 'এসিডে পানি', 'দুটো একসাথে ঢেলে দাও'], 'আগে পানি, পরে এসিড।'],
+  ['সালফিউরিক এসিডের সবচেয়ে বেশি ব্যবহার কোথায়?', ['রাসায়নিক দ্রব্য তৈরিতে (28%)', 'সার (3%)', 'স্টিল (2%)'], 'চিত্র ১০.১৪।']
+], 'quiz');
+</script>
+</body>
+</html>

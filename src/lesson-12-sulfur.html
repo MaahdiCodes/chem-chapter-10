@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১২: সালফার ও সালফিউরিক এসিড</title>
+<!--#common-->
+<style>
+  .sl{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:8px;margin:6px 0;font-weight:700}
+  .sl input{accent-color:var(--c)}
+  .opts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>হলুদ অধাতু: সালফার 💛</h2>
+  <p>খনি থেকে শুধু ধাতু না, কিছু <b>অধাতুও</b> পাওয়া যায়। এদের বলে <b>খনিজ অধাতু</b>। সবচেয়ে বিখ্যাত: <b>সালফার</b> (S)।</p>
+  <div class="cards">
+    <div class="flip"><div class="front">🎨 দেখতে কেমন?</div><div class="back">উজ্জ্বল <b>হলুদ</b> কঠিন পদার্থ।</div></div>
+    <div class="flip"><div class="front">🕳️ কোথায় থাকে?</div><div class="back">সালফারের খনি থাকে <b>মাটির অনেক নিচে</b>।</div></div>
+    <div class="flip"><div class="front">🌡️ কত তাপে গলে?</div><div class="back"><b>115°C</b>-এ। পানির স্ফুটনাঙ্কের (100°C) চেয়ে একটু বেশি। মনে রাখো, পরে কাজে লাগবে!</div></div>
+  </div>
+  <div class="box info">🤔 সমস্যা: খনি অনেক গভীরে, সেখানে মানুষ নামানো কঠিন। কোনোভাবে সালফার <b>গলিয়ে পাম্প করে</b> তুলে আনা যায় কি? কিন্তু গলাতে লাগবে 115°C-এর বেশি গরম পানি, অথচ পানি তো 100°C-এ ফুটে বাষ্প হয়ে যায়! 😕</div>
+</section>
+
+<section>
+  <h2>প্রেশার কুকারের রহস্য 🍲</h2>
+  <p>চাপ বাড়ালে পানির <b>স্ফুটনাঙ্ক বাড়ে</b>! দুটো স্লাইডার নিয়ে খেলো। লক্ষ্য: পানিকে <b>তরল</b> রেখেই <b>150°C-এর বেশি</b> গরম করো।</p>
+  <svg id="pot" viewBox="0 0 360 220" aria-label="চাপ ও স্ফুটনাঙ্ক"></svg>
+  <div class="sl"><span>⏱️ চাপ</span><input type="range" id="pr" min="0" max="7" step="1" value="0" aria-label="চাপ"><span id="prV"></span></div>
+  <div class="sl"><span>🔥 তাপ</span><input type="range" id="ht" min="20" max="380" step="5" value="20" aria-label="তাপ"><span id="htV"></span></div>
+  <div class="box" id="potOut"></div>
+  <div class="box tip">📖 100°C থেকে 374°C-এর মধ্যে, বেশি চাপে তরল থাকা গরম পানিকে বলে <b>সুপার হিটেড ওয়াটার</b> (অতিতপ্ত পানি)।</div>
+  <p class="tip">স্ফুটনাঙ্কের মানগুলো বাস্তব মানের কাছাকাছি।</p>
+</section>
+
+<section>
+  <h2>ফ্রাশ পদ্ধতি: সালফার তোলো ⛏️💛</h2>
+  <p>খনিতে ঢোকানো হয় <b>তিনটি এককেন্দ্রিক পাইপ</b> (একটার ভেতরে আরেকটা), যাকে বলে <b>ফ্রাশ পাইপ</b>। ঠিক ক্রমে বোতাম চাপো:</p>
+  <svg id="frasch" viewBox="0 0 360 300" aria-label="ফ্রাশ পাইপ"></svg>
+  <div class="opts" id="frBtns"></div>
+  <div class="box" id="frOut">পাইপে চাপ দিলে কোনটা কী জানা যাবে।</div>
+  <h3>সালফারের ব্যবহার</h3>
+  <div class="cards">
+    <div class="flip"><div class="front">🧪 এসিড</div><div class="back"><b>সালফিউরিক এসিড</b> প্রস্তুতিতে।</div></div>
+    <div class="flip"><div class="front">🚗 রাবার</div><div class="back">রাবারকে টেকসই করতে সালফার মেশানো হয়: <b>ভলকানাইজিং</b>।</div></div>
+    <div class="flip"><div class="front">💊 ওষুধ</div><div class="back"><b>সালফানাইড</b> দিয়ে ওষুধ তৈরি হয়, যা ব্যাকটেরিয়া ধ্বংস করে।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>সালফার ডাই-অক্সাইড: বিষাক্ত গ্যাস ☠️</h2>
+  <p>কয়লা বা পেট্রোলিয়ামে সালফার থাকলে, পোড়ালে তৈরি হয় তীব্র ঝাঁঝালো SO2। ধাপে ধাপে দেখো কী হয়:</p>
+  <svg id="acid" viewBox="0 0 360 190" aria-label="এসিড বৃষ্টি"></svg>
+  <div id="acidSteps"></div>
+  <div class="flip"><div class="front">💭 বইয়ের দলগত কাজ: কপার নিষ্কাশনে উপজাত SO2 বের হয়। কী করা উচিত?</div><div class="back">আকাশে ছাড়লে এসিড বৃষ্টি হবে। তার বদলে SO2 ধরে <b>স্পর্শ পদ্ধতিতে সালফিউরিক এসিড</b> বানানো যায় (পরের পাতা)। এতে দূষণ কমে, আবার দামি পণ্যও পাওয়া যায়!</div></div>
+</section>
+
+<section>
+  <h2>স্পর্শ পদ্ধতি: এসিড কারখানা চালাও 🏭</h2>
+  <p>সালফিউরিক এসিড সবচেয়ে বেশি ব্যবহৃত হয়, তাই একে বলে <b>"রাসায়নিক দ্রব্যের রাজা"</b> 👑। কারখানায় কঠিন সালফার থেকে বানানো হয় <b>স্পর্শ পদ্ধতিতে</b>।</p>
+  <svg id="plant" viewBox="0 0 360 210" aria-label="স্পর্শ পদ্ধতির কারখানা"></svg>
+  <div id="plantCtl"></div>
+  <div class="box" id="plantOut"></div>
+</section>
+
+<section>
+  <h2>এসিডের তিন ধর্ম: ল্যাব 🧪</h2>
+  <p>বইয়ের একক কাজের পরীক্ষাগুলো করো। প্রতিটি পরীক্ষা বেছে <b>▶ করো</b> চাপো।</p>
+  <div class="cards">
+    <div class="flip"><div class="front">লঘু H2SO4</div><div class="back">অনেক পানির মধ্যে অল্প এসিড। শুধু <b>এসিড ধর্ম</b> আছে।</div></div>
+    <div class="flip"><div class="front">গাঢ় H2SO4</div><div class="back">পানি খুব কম। এসিড ধর্ম ছাড়াও <b>জারণ</b> ও <b>নিরুদন</b> ধর্ম আছে।</div></div>
+  </div>
+  <div class="opts" id="expBtns"></div>
+  <svg id="lab" viewBox="0 0 360 220" aria-label="পরীক্ষা নল"></svg>
+  <div class="row"><button class="fill" id="doExp">▶ করো</button></div>
+  <div class="box" id="labOut">একটি পরীক্ষা বাছো।</div>
+  <div class="row" id="labGot"></div>
+</section>
+
+<section>
+  <h2>কোন পরীক্ষায় কোন ধর্ম? 🕵️</h2>
+  <div id="sortProp"></div>
+</section>
+
+<section>
+  <h2>সাবধান! পানিতে এসিড ⚠️</h2>
+  <p>গাঢ় এসিড আর পানি মেশালে <b>প্রচুর তাপ</b> তৈরি হয়। কোনটা কোনটাতে ঢালবে? দুটোই চেষ্টা করে দেখো (এখানে নিরাপদ!):</p>
+  <svg id="safe" viewBox="0 0 360 200" aria-label="এসিড ও পানি মেশানো"></svg>
+  <div class="row"><button id="w2a">💧 ➜ 🧪 এসিডে পানি ঢালো</button><button id="a2w">🧪 ➜ 💧 পানিতে এসিড ঢালো (ধীরে)</button></div>
+  <div class="box" id="safeOut">কোনটা ঠিক?</div>
+</section>
+
+<section>
+  <h2>সালফিউরিক এসিড কোথায় যায়? 📊</h2>
+  <p>বইয়ের চিত্র ১০.১৪ অনুযায়ী ব্যবহারের ভাগ। যেকোনো সারিতে চাপ দাও:</p>
+  <div id="uses"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> ফ্রাশ পদ্ধতিতে তিনটি পাইপ দিয়ে কী কী যায়?<br><b>২.</b> স্পর্শ পদ্ধতির ধাপগুলো সমীকরণসহ লেখো।<br><b>৩.</b> SO3 সরাসরি পানিতে শোষণ করা হয় না কেন?<br><b>৪.</b> গাঢ় H2SO4-কে নিরুদক বলা হয় কেন? সমীকরণ দাও।<br><b>৫.</b> লঘু ও গাঢ় H2SO4-এর জারণ ধর্মে পার্থক্য কী?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> বাইরের পাইপ: সুপার হিটেড ওয়াটার (সালফার গলায়)। সবচেয়ে ভেতরের পাইপ: 20–22 বায়ুমণ্ডল চাপের বাতাস। মাঝের পাইপ: গলিত সালফার উপরে উঠে আসে।<br>
+    <b>২.</b><div class="eq">S + O2 -> SO2</div><div class="eq">2SO2 + O2 -> 2SO3 <small>(450–550°C, V2O5 প্রভাবক)</small></div><div class="eq">H2SO4 + SO3 -> H2S2O7 (অলিয়াম)</div><div class="eq">H2S2O7 + H2O -> 2H2SO4</div>
+    <b>৩.</b> সরাসরি পানিতে দিলে বাষ্পীয় H2SO4 ঘন কুয়াশার মতো তৈরি হয়, কাজের অসুবিধা হয় এবং তাকে তরলে পরিণত করা কঠিন।<br>
+    <b>৪.</b> কারণ গাঢ় H2SO4 যৌগ থেকে পানি শোষণ করে। <div class="eq">C12H22O11 + H2SO4 -> 12C + H2SO4·11H2O</div>
+    <b>৫.</b> লঘু H2SO4-এর জারণ ধর্ম নেই। গাঢ় H2SO4 কপারকে জারিত করে: <div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l12', title: 'পাঠ ১২: সালফার ও H₂SO₄', color: '#ca8a04', next: 'lesson-13-practice.html' });
+const $ = L.$;
+const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
+
+/* ---- pressure cooker ---- */
+(() => {
+  const BP = [[1, 100], [2, 120], [5, 152], [10, 180], [20, 212], [50, 264], [100, 311], [218, 374]];
+  const svg = $('pot');
+  let frame = 0, won = false;
+  function step() {
+    frame++;
+    const [p, bp] = BP[+$('pr').value], heat = +$('ht').value;
+    const water = Math.min(heat, bp), boil = heat >= bp;
+    $('prV').textContent = p + ' atm'; $('htV').textContent = heat + '°C';
+    let s = `<rect x="110" y="60" width="140" height="120" rx="14" fill="#cbd5e1" stroke="#475569" stroke-width="4"/><rect x="100" y="48" width="160" height="16" rx="6" fill="#64748b"/><rect x="172" y="28" width="16" height="22" rx="3" fill="#334155"/>`;
+    s += `<rect x="116" y="${boil ? 96 : 84}" width="128" height="${boil ? 80 : 92}" rx="8" fill="${L.mix('#93c5fd', '#f87171', Math.min(1, (water - 20) / 360))}"/>`;
+    if (boil) for (let i = 0; i < 10; i++) { const y = 170 - ((frame * 2 + i * 17) % 75); s += `<circle cx="${125 + (i * 13 % 110)}" cy="${y}" r="${3 + (i % 3)}" fill="#fff" opacity=".8"/>`; }
+    if (boil) for (let i = 0; i < 3; i++) s += `<path d="M${165 + i * 12} ${26 - ((frame + i * 10) % 20)} q4 -6 0 -12" stroke="#94a3b8" stroke-width="3" fill="none"/>`;
+    for (let i = 0; i < 5; i++) s += `<path d="M${135 + i * 22} 200 q6 ${-8 - heat / 30} 12 0 z" fill="#f97316" opacity="${Math.min(1, heat / 150)}"/>`;
+    s += `<g font-size="12" font-weight="700"><text x="20" y="80">চাপ: ${p} atm</text><text x="20" y="104">স্ফুটনাঙ্ক: ${bp}°C</text><text x="20" y="128" fill="#dc2626">পানি: ${water}°C</text><text x="270" y="110" fill="${boil ? '#dc2626' : '#2563eb'}">${boil ? 'ফুটছে! ♨️' : 'তরল 💧'}</text></g>`;
+    svg.innerHTML = s;
+  }
+  const upd = () => {
+    const [p, bp] = BP[+$('pr').value], heat = +$('ht').value, water = Math.min(heat, bp);
+    if (p === 1 && heat > 100) L.say($('potOut'), '😮 যত তাপই দাও, 1 atm চাপে পানি <b>100°C-এর বেশি</b> গরম হয় না, শুধু ফুটে বাষ্প হয়ে উড়ে যায়! এবার চাপ বাড়িয়ে দেখো।', 'warn');
+    else if (water > 150 && heat < bp) { L.say($('potOut'), `🎉 ${p} atm চাপে পানি ${water}°C-এও <b>তরল</b>! এটাই সুপার হিটেড ওয়াটার। এই পানি সহজেই সালফার (115°C) গলাতে পারে।`, 'good'); if (!won) { won = true; L.win('pot'); } }
+    else if (water > 150) L.say($('potOut'), `পানি ${water}°C-এ ফুটছে। তাপ একটু কমাও, যাতে তরল থাকে, কিন্তু 150°C-এর বেশি।`, 'info');
+    else L.say($('potOut'), `চাপ ${p} atm-এ পানি ফুটবে ${bp}°C-এ।`, 'info');
+  };
+  $('pr').oninput = () => { L.pop(); upd(); };
+  $('ht').oninput = upd;
+  upd();
+  loopIf(svg, step);
+})();
+
+/* ---- Frasch ---- */
+(() => {
+  const svg = $('frasch');
+  const acts = [['water', '💧 বাইরের পাইপে সুপার হিটেড ওয়াটার'], ['air', '💨 ভেতরের পাইপে চাপের বাতাস'], ['collect', '📦 উপরে সালফার জমাও']];
+  let st = 0, frame = 0, melt = 0, rise = 0, tank = 0;
+  const info = { o: '<b>বাইরের পাইপ</b>: সালফারের গলনাঙ্কের চেয়ে বেশি গরম <b>সুপার হিটেড ওয়াটার</b> নিচে নামে, সালফার গলায়।', m: '<b>মাঝের পাইপ</b>: গলিত সালফার এই পথে <b>উপরে উঠে আসে</b>।', i: '<b>সবচেয়ে ভেতরের পাইপ</b>: <b>20–22 বায়ুমণ্ডল</b> চাপের বাতাস নিচে নামে, গলিত সালফারকে ঠেলে উপরে তোলে।' };
+  const tapped = new Set();
+  function draw() {
+    frame++;
+    if (st >= 1) melt = Math.min(1, melt + .01);
+    if (st >= 2) rise = Math.min(1, rise + .008);
+    if (st >= 3) tank = Math.min(1, tank + .01);
+    let s = `<rect x="0" y="60" width="360" height="240" fill="#92400e"/><rect x="0" y="60" width="360" height="12" fill="#65a30d"/><rect x="0" y="120" width="360" height="60" fill="#78350f"/><rect x="0" y="180" width="360" height="40" fill="#a16207" opacity=".6"/>`;
+    s += `<path d="M40 230 Q180 205 320 230 L320 290 L40 290 Z" fill="${L.mix('#a3a3a3', '#facc15', .4 + melt * .6)}"/>`;
+    for (let i = 0; i < 14; i++) s += `<circle cx="${60 + i * 19}" cy="${250 + (i % 3) * 12}" r="7" fill="${melt > .5 ? '#fde047' : '#78716c'}" opacity="${1 - melt * .6}"/>`;
+    if (melt > .2) s += `<text x="280" y="285" font-size="11" font-weight="700" fill="#713f12">গলিত সালফার</text>`;
+    s += `<g class="tap" data-p="o"><rect x="150" y="30" width="60" height="230" fill="${st >= 1 ? '#3b82f6' : '#e2e8f0'}" stroke="#334155" stroke-width="2"/></g>`;
+    s += `<g class="tap" data-p="m"><rect x="162" y="18" width="36" height="244" fill="${rise > 0 ? '#fde047' : '#f1f5f9'}" stroke="#334155" stroke-width="2"/></g>`;
+    if (rise > 0 && rise < 1) s += `<rect x="163" y="${262 - rise * 244}" width="34" height="6" fill="#ca8a04"/>`;
+    s += `<g class="tap" data-p="i"><rect x="173" y="6" width="14" height="258" fill="${st >= 2 ? '#fff' : '#cbd5e1'}" stroke="#334155" stroke-width="2"/></g>`;
+    if (st >= 1) s += `<text x="${100 + (frame % 40)}" y="46" font-size="11" fill="#1d4ed8" font-weight="700">💧➡</text>`;
+    if (st >= 2) s += `<text x="140" y="12" font-size="11" fill="#475569" font-weight="700">💨 ⬇</text>`;
+    s += `<path d="M198 24 H290 V40" stroke="#334155" stroke-width="6" fill="none"/><rect x="268" y="40" width="70" height="40" rx="4" fill="#fff" stroke="#334155" stroke-width="2"/><rect x="270" y="${78 - tank * 36}" width="66" height="${tank * 36}" fill="#facc15"/><text x="303" y="96" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">পাত্র</text>`;
+    svg.innerHTML = s;
+  }
+  acts.forEach(([k, label], i) => {
+    const b = L.h('button', null, label);
+    b.onclick = () => {
+      if (i < st) return;
+      if (i !== st) {
+        L.bad(); L.shake(b);
+        L.say($('frOut'), i === 1 ? '🤔 সালফার এখনো <b>কঠিন</b>! কঠিন পাথর বাতাস দিয়ে ঠেলে তোলা যায় না। আগে গরম পানি দিয়ে গলাও।' : '🤔 এখনো সালফার ওঠেনি! আগের ধাপগুলো করো।', 'warn'); return;
+      }
+      st++; b.classList.add('on'); L.good();
+      if (k === 'water') L.say($('frOut'), '💧 সুপার হিটেড ওয়াটার নিচে নামল। তাপমাত্রা 115°C-এর বেশি, তাই <b>সালফার গলে গেল</b>!', 'info');
+      if (k === 'air') L.say($('frOut'), '💨 20–22 বায়ুমণ্ডল চাপের বাতাস ঢুকল। গরম পানির চাপ আর বাতাসের চাপে <b>গলিত সালফার মাঝের পাইপ দিয়ে উঠে আসছে</b>!', 'info');
+      if (k === 'collect') { L.say($('frOut'), '🎉 গলিত সালফার বাইরের পাত্রে জমা হলো, ঠান্ডা হয়ে হলুদ কঠিন সালফার! কোনো মানুষকে খনিতে নামতে হলো না।', 'good'); L.win('frasch'); }
+    };
+    $('frBtns').append(b);
+  });
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-p]'); if (!g) return; L.pop(); tapped.add(g.dataset.p); L.say($('frOut'), info[g.dataset.p], 'info'); if (tapped.size === 3) L.star('pipes'); });
+  loopIf(svg, draw);
+})();
+
+/* ---- SO2 & acid rain ---- */
+(() => {
+  const svg = $('acid');
+  let st = 0;
+  function draw() {
+    let s = `<rect width="360" height="190" fill="${st >= 2 ? '#cbd5e1' : '#e0f2fe'}"/><rect y="160" width="360" height="30" fill="#86efac"/>`;
+    s += `<text x="30" y="155" font-size="30">⚫</text><text x="70" y="155" font-size="26">${st >= 1 ? '🔥' : ''}</text>`;
+    if (st >= 1) for (let i = 0; i < 4; i++) s += `<circle cx="${80 + i * 22}" cy="${120 - i * 18}" r="${10 + i * 3}" fill="#facc15" opacity="${.7 - i * .12}"/>`;
+    if (st >= 1) s += `<text x="150" y="70" font-size="13" font-weight="700" fill="#854d0e">SO2 ☠️</text>`;
+    if (st >= 2) { s += `<ellipse cx="260" cy="40" rx="80" ry="22" fill="#64748b"/>`; for (let i = 0; i < 12; i++) s += `<line x1="${200 + i * 10}" y1="${70 + (i % 3) * 20}" x2="${197 + i * 10}" y2="${80 + (i % 3) * 20}" stroke="#dc2626" stroke-width="2"/>`; s += `<text x="260" y="45" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">H2SO3</text>`; }
+    if (st >= 3) s += `<text x="230" y="160" font-size="28">🥀</text><text x="280" y="160" font-size="28">🐟</text><text x="310" y="160" font-size="20">🏚️</text>`;
+    svg.innerHTML = s;
+  }
+  L.steps($('acidSteps'), [
+    { label: '🔥 সালফারযুক্ত কয়লা পোড়াও', run: () => { st = 1; draw(); }, text: 'সালফার বাতাসের অক্সিজেনের সাথে বিক্রিয়া করে <b>SO2</b> বানায়। এটি অত্যন্ত বিষাক্ত; নাক-মুখ দিয়ে ঢুকলে শরীরের ক্ষতি করে, চোখে জ্বালাপোড়া করে।<div class="eq">S + O2 -> SO2</div>' },
+    { label: '🌧️ বৃষ্টি নামাও', run: () => { st = 2; draw(); }, text: 'SO2 বৃষ্টির পানির সাথে বিক্রিয়া করে <b>সালফিউরাস এসিড</b> বানায়।<div class="eq">SO2 + H2O -> H2SO3</div>' },
+    { label: '🌍 ফলাফল দেখো', run: () => { st = 3; draw(); }, text: 'এই এসিডযুক্ত বৃষ্টিই <b>এসিড বৃষ্টি</b>। গাছপালা, মাছ, দালানকোঠার ক্ষতি করে।' }
+  ], 'acid', () => { st = 0; draw(); });
+  draw();
+})();
+
+/* ---- contact process plant ---- */
+(() => {
+  const svg = $('plant'), ctl = $('plantCtl');
+  let st = 0, frame = 0, fog = 0;
+  function draw() {
+    frame++;
+    const on = i => st > i;
+    let s = '';
+    s += `<rect x="10" y="90" width="70" height="90" rx="10" fill="${on(0) ? '#fde68a' : '#e5e7eb'}" stroke="#92400e" stroke-width="3"/><text x="45" y="${on(0) ? 140 : 140}" text-anchor="middle" font-size="22">${on(0) ? '🔥' : ''}</text><text x="45" y="198" text-anchor="middle" font-size="11" font-weight="700">১. চুল্লি</text>`;
+    s += `<rect x="100" y="60" width="70" height="120" rx="10" fill="${on(1) ? '#4f46e5' : '#c7d2fe'}" stroke="#312e81" stroke-width="3"/>`;
+    for (let i = 0; i < 4; i++) s += `<rect x="104" y="${78 + i * 24}" width="62" height="8" fill="#22c55e" opacity="${on(1) ? 1 : .4}"/>`;
+    s += `<text x="135" y="198" text-anchor="middle" font-size="11" font-weight="700">২. প্রভাবক চুল্লি</text>`;
+    s += `<rect x="190" y="60" width="70" height="120" rx="10" fill="${on(2) ? '#f0abfc' : '#fae8ff'}" stroke="#86198f" stroke-width="3"/><text x="225" y="198" text-anchor="middle" font-size="11" font-weight="700">৩. শোষণ</text>`;
+    s += `<rect x="280" y="100" width="70" height="80" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="3"/>`;
+    if (on(3)) s += `<rect x="283" y="${178 - 60}" width="64" height="60" rx="6" fill="#fde047" opacity=".7"/><text x="315" y="150" text-anchor="middle" font-size="11" font-weight="700">H2SO4</text>`;
+    s += `<text x="315" y="198" text-anchor="middle" font-size="11" font-weight="700">৪. মিশ্রণ</text>`;
+    [[80, 120, 100, 'SO2 + O2', 0], [170, 120, 190, 'SO3', 1], [260, 140, 280, 'H2S2O7', 2]].forEach(([x1, y, x2, l, i]) => { s += `<path d="M${x1} ${y} H${x2}" stroke="#64748b" stroke-width="6"/>`; if (on(i)) s += `<circle cx="${x1 + ((frame * .6) % (x2 - x1))}" cy="${y}" r="4" fill="#dc2626"/><text x="${(x1 + x2) / 2}" y="${y - 10}" text-anchor="middle" font-size="9" font-weight="700">${l}</text>`; });
+    if (fog > 0) { for (let i = 0; i < 9; i++) s += `<circle cx="${200 + (i * 31 % 140)}" cy="${40 + (i * 17 % 50)}" r="${18 + (i % 3) * 6}" fill="#e5e7eb" opacity="${fog * .85}"/>`; s += `<text x="270" y="30" text-anchor="middle" font-size="12" font-weight="700">ঘন কুয়াশা! 😵</text>`; fog = Math.max(0, fog - .004); }
+    svg.innerHTML = s;
+  }
+  function stage() {
+    ctl.innerHTML = '';
+    if (st === 0) {
+      const b = L.h('button', 'fill', '🔥 চুল্লিতে সালফার + শুষ্ক বায়ু দাও');
+      b.onclick = () => { st = 1; L.good(); L.say($('plantOut'), '✅ ধাপ ১: সালফার পুড়ে সালফার ডাই-অক্সাইড হলো। (বাতাস <b>শুষ্ক</b>, মানে জলীয় বাষ্প নেই)<div class="eq">S + O2 -> SO2</div>', 'good'); stage(); };
+      ctl.append(L.h('div', 'row')); ctl.firstChild.append(b);
+    } else if (st === 1) {
+      ctl.innerHTML = `<div class="sl"><span>🌡️ তাপ</span><input type="range" id="cT" min="200" max="800" step="25" value="300" aria-label="তাপমাত্রা"><span id="cTv">300°C</span></div><div class="row"><button id="cat">🧫 প্রভাবক V2O5: নেই</button><button class="fill" id="conv">▶ চালাও</button></div>`;
+      L.fmtTree(ctl);
+      let cat = false;
+      $('cT').oninput = () => { $('cTv').textContent = $('cT').value + '°C'; };
+      $('cat').onclick = () => { cat = !cat; $('cat').textContent = '🧫 প্রভাবক V₂O₅: ' + (cat ? 'আছে' : 'নেই'); $('cat').classList.toggle('on', cat); L.pop(); };
+      $('conv').onclick = () => {
+        const T = +$('cT').value;
+        if (!cat) { L.bad(); L.say($('plantOut'), '🐢 প্রভাবক ছাড়া বিক্রিয়া খুবই ধীর, প্রায় কিছুই SO3 হলো না। <b>ভ্যানাডিয়াম পেন্টা-অক্সাইড</b> দাও।', 'warn'); return; }
+        if (T < 450) { L.bad(); L.say($('plantOut'), '🥶 তাপ কম, বিক্রিয়া খুব ধীর। তাপ বাড়াও।', 'warn'); return; }
+        if (T > 550) { L.bad(); L.say($('plantOut'), '🥵 তাপ বেশি হয়ে গেল, SO3 কম পাওয়া যাচ্ছে আর জ্বালানিও নষ্ট। তাপ কমাও।', 'warn'); return; }
+        st = 2; L.good(); L.say($('plantOut'), `✅ ধাপ ২: ${T}°C আর V2O5 প্রভাবকে SO2 আর O2 মিলে সালফার ট্রাই-অক্সাইড হলো।<div class="eq">2SO2 + O2 -> 2SO3</div>`, 'good'); stage();
+      };
+    } else if (st === 2) {
+      const r = L.h('div', 'row'), a = L.h('button', null, '💧 SO3 সরাসরি পানিতে দাও'), b = L.h('button', null, '🧪 SO3 গাঢ় H2SO4-এ শোষণ করাও');
+      L.fmtTree(r);
+      a.onclick = () => { fog = 1; L.bad(); L.say($('plantOut'), '😵 পানিতে সরাসরি দেওয়ায় বাষ্পীয় H2SO4 তৈরি হলো, যা <b>ঘন কুয়াশার</b> মতো ছড়িয়ে পড়ল! কাজের অসুবিধা, আর তরলে ফেরানোও কঠিন। অন্য উপায় খোঁজো।', 'bad'); };
+      b.onclick = () => { st = 3; L.good(); L.say($('plantOut'), '✅ ধাপ ৩: গাঢ় H2SO4 সহজে SO3 শুষে নিয়ে বানাল <b>ধূমায়মান সালফিউরিক এসিড</b>, যার নাম <b>অলিয়াম</b>।<div class="eq">H2SO4 + SO3 -> H2S2O7</div>', 'good'); stage(); };
+      r.append(a, b); L.fmtTree(r); ctl.append(r);
+    } else if (st === 3) {
+      const b = L.h('button', 'fill', '💧 অলিয়ামে পানি মেশাও');
+      b.onclick = () => { st = 4; L.win('plant'); L.say($('plantOut'), '🎉 ধাপ ৪: অলিয়াম পানির সাথে মিশে তৈরি হলো তরল <b>সালফিউরিক এসিড</b>! 👑<div class="eq">H2S2O7 + H2O -> 2H2SO4</div>', 'good'); stage(); };
+      const r = L.h('div', 'row'); r.append(b); ctl.append(r);
+    } else {
+      const b = L.h('button', null, '↺ আবার চালাও');
+      b.onclick = () => { st = 0; fog = 0; L.pop(); $('plantOut').hidden = true; stage(); };
+      const r = L.h('div', 'row'); r.append(b); ctl.append(r);
+    }
+  }
+  stage(); $('plantOut').hidden = true;
+  loopIf(svg, draw);
+})();
+
+/* ---- properties lab ---- */
+(() => {
+  const E = {
+    lime: { n: '🥛 চুনের পানি + লঘু H2SO4', p: 'এসিড ধর্ম', c0: '#7c3aed', c1: '#22c55e', top: 'চুনের পানি', txt: 'বেগুনি নির্দেশক সবুজ হলো: ক্ষার আর এসিড মিলে <b>লবণ আর পানি</b> হলো (প্রশমন)। এটা <b>এসিড ধর্ম</b>।<div class="eq">H2SO4 + Ca(OH)2 -> CaSO4 + 2H2O</div>' },
+    ki: { n: '⚪ KI + গাঢ় H2SO4', p: 'জারণ ধর্ম', c0: '#f8fafc', c1: '#78350f', top: 'KI গুঁড়া', txt: 'সাদা KI <b>বাদামি</b> হলো, কারণ আয়োডিন (I2) মুক্ত হলো, আর ঝাঁঝালো SO2 বের হলো। গাঢ় এসিড KI-কে জারিত করল: <b>জারণ ধর্ম</b>।<div class="eq">2KI + 2H2SO4 -> K2SO4 + I2 + SO2 + 2H2O</div>' },
+    cu: { n: '🟠 Cu + গাঢ় H2SO4 (গরম)', p: 'জারণ ধর্ম', c0: '#f8fafc', c1: '#3b82f6', top: 'কপারের টুকরা', txt: 'কপার ক্ষয় হয়ে দ্রবণ <b>নীল</b> (CuSO4) হলো, আর SO2 গ্যাস বের হলো। গাঢ় এসিড কপারকে জারিত করে নিজে বিজারিত হলো: <b>জারণ ধর্ম</b>। (লঘু এসিডে এটা হয় না!)<div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>' },
+    sugar: { n: '🍬 চিনি + গাঢ় H2SO4', p: 'নিরুদন ধর্ম', c0: '#ffffff', c1: '#111827', top: 'চিনি', txt: 'সাদা চিনি <b>কালো কার্বনের স্তম্ভ</b> হয়ে ফুলে উঠল, গরম বাষ্প বের হলো! গাঢ় এসিড চিনি থেকে পানি শুষে নিল: <b>নিরুদন ধর্ম</b>। (সাবধানে করতে হয়!)<div class="eq">C12H22O11 + H2SO4 -> 12C + H2SO4·11H2O</div>' }
+  };
+  const svg = $('lab'), done = new Set();
+  let cur = null, t = 0, anim = null;
+  Object.entries(E).forEach(([k, e]) => {
+    const b = L.h('button', 'chip', e.n);
+    b.onclick = () => { if (anim) return; cur = k; t = 0; [...$('expBtns').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); draw(); L.say($('labOut'), `${e.n}: ▶ করো চাপো।`, 'info'); };
+    $('expBtns').append(b);
+  });
+  L.fmtTree($('expBtns'));
+  function draw() {
+    const e = cur && E[cur];
+    let s = `<path d="M150 20 V170 Q150 200 180 200 Q210 200 210 170 V20" fill="#fff" stroke="#64748b" stroke-width="4"/>`;
+    if (e) {
+      if (cur === 'lime') s += `<rect x="153" y="90" width="54" height="${108}" rx="20" fill="${L.mix(e.c0, e.c1, t)}" opacity=".7"/>`;
+      if (cur === 'ki') { s += `<rect x="153" y="150" width="54" height="48" rx="20" fill="${L.mix(e.c0, e.c1, t)}" stroke="#cbd5e1"/>`; }
+      if (cur === 'cu') { s += `<rect x="153" y="110" width="54" height="88" rx="20" fill="${L.mix('#fef9c3', e.c1, t)}" opacity=".7"/><rect x="170" y="${170}" width="20" height="${20 * (1 - t * .7)}" fill="#c2410c"/>`; }
+      if (cur === 'sugar') { const h = 30 + t * 140; s += `<rect x="153" y="${198 - h}" width="54" height="${h}" rx="12" fill="${L.mix(e.c0, e.c1, Math.min(1, t * 1.5))}" stroke="#94a3b8"/>`; }
+      if (t > .3 && cur !== 'lime') for (let i = 0; i < 4; i++) s += `<text x="${165 + i * 10}" y="${14 - ((t * 200 + i * 15) % 20)}" font-size="10" font-weight="700" fill="#a16207">${cur === 'sugar' ? '♨️' : 'SO2'}</text>`;
+      if (t > 0 && t < 1) s += `<path d="M240 10 L215 40" stroke="#94a3b8" stroke-width="5"/><circle cx="213" cy="${44 + (t * 400 % 30)}" r="3" fill="#fde047"/>`;
+      s += `<text x="80" y="180" text-anchor="middle" font-size="12" font-weight="700">${e.top}</text><text x="285" y="30" text-anchor="middle" font-size="12" font-weight="700">${cur === 'lime' ? 'লঘু H2SO4' : 'গাঢ় H2SO4'}</text>`;
+    }
+    svg.innerHTML = s; L.fmtTree(svg);
+  }
+  $('doExp').onclick = () => {
+    if (!cur) { L.bad(); L.say($('labOut'), 'আগে একটি পরীক্ষা বাছো।', 'warn'); return; }
+    if (anim) return;
+    t = 0; L.pop();
+    const t0 = performance.now();
+    anim = requestAnimationFrame(function f(now) {
+      t = Math.min(1, (now - t0) / 2500); draw();
+      if (t < 1) { anim = requestAnimationFrame(f); return; }
+      anim = null; L.good(); L.say($('labOut'), E[cur].txt, 'good');
+      done.add(cur);
+      $('labGot').innerHTML = Object.entries(E).map(([k, e]) => `<span class="pill ${done.has(k) ? 'done' : ''}">${done.has(k) ? '✅' : '⬜'} ${e.n.split(' + ')[0]}</span>`).join('');
+      if (done.size === 4 && !svg.dataset.won) { svg.dataset.won = 1; L.win('lab'); }
+    });
+  };
+  $('labGot').innerHTML = Object.values(E).map(e => `<span class="pill">⬜ ${e.n.split(' + ')[0]}</span>`).join('');
+  draw();
+})();
+
+L.sort($('sortProp'), {
+  key: 'prop',
+  buckets: [['a', '🧪 এসিড ধর্ম', '#16a34a'], ['o', '🔥 জারণ ধর্ম', '#dc2626'], ['d', '💧 নিরুদন ধর্ম', '#111827']],
+  items: [
+    ['চুনের পানিতে লঘু H2SO4', 'a', 'ক্ষারের সাথে লবণ + পানি।'], ['KI-তে গাঢ় H2SO4, বাদামি রং', 'o', 'আয়োডিন মুক্ত হলো।'], ['কপারে গাঢ় H2SO4, নীল দ্রবণ', 'o', 'কপার জারিত হলো।'],
+    ['চিনিতে গাঢ় H2SO4, কালো স্তম্ভ', 'd', 'পানি শুষে নিল।'], ['লবণ ও পানি তৈরি', 'a', 'প্রশমন।'], ['যৌগ থেকে পানি শোষণ', 'd', 'নিরুদক = পানি শোষক।'], ['নিজে বিজারিত হয়ে SO2 দেয়', 'o', 'অন্যকে জারিত করে।', 'অন্যকে জারিত করলে নিজে কী হয়?']
+  ]
+});
+
+/* ---- safety ---- */
+(() => {
+  const svg = $('safe'), seen = new Set();
+  let mode = null, t = 0;
+  function draw() {
+    let s = `<path d="M120 60 V170 Q120 185 135 185 H225 Q240 185 240 170 V60" fill="#fff" stroke="#64748b" stroke-width="4"/>`;
+    const liquid = mode === 'w2a' ? '#fde047' : '#bfdbfe';
+    s += `<rect x="124" y="110" width="112" height="72" rx="8" fill="${liquid}" opacity=".8"/><text x="180" y="200" text-anchor="middle" font-size="11" font-weight="700">${mode === 'w2a' ? 'গাঢ় এসিড' : mode === 'a2w' ? 'পানি' : ''}</text>`;
+    if (mode && t < 1) s += `<path d="M${mode === 'w2a' ? 260 : 255} 20 Q200 30 180 ${40 + t * 40}" stroke="${mode === 'w2a' ? '#60a5fa' : '#facc15'}" stroke-width="${mode === 'w2a' ? 8 : 3}" fill="none"/>`;
+    if (mode === 'w2a' && t > .4) { for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI, r = 30 + t * 70; s += `<circle cx="${180 + Math.cos(a) * r}" cy="${110 - Math.sin(a) * r}" r="5" fill="#fde047"/>`; } s += `<text x="180" y="50" text-anchor="middle" font-size="30">💥</text>`; }
+    if (mode === 'a2w' && t >= 1) s += `<text x="180" y="100" text-anchor="middle" font-size="26">👍</text><text x="180" y="150" text-anchor="middle" font-size="11">একটু গরম, কিন্তু নিরাপদ</text>`;
+    svg.innerHTML = s;
+  }
+  const go = m => {
+    mode = m; t = 0;
+    const t0 = performance.now();
+    requestAnimationFrame(function f(now) { t = Math.min(1, (now - t0) / 1500); draw(); if (t < 1) requestAnimationFrame(f); else after(); });
+  };
+  function after() {
+    seen.add(mode);
+    if (mode === 'w2a') { L.bad(); L.shake(svg); L.say($('safeOut'), '💥 বিপদ! অল্প পানি গাঢ় এসিডের উপর পড়ামাত্র প্রচণ্ড তাপে <b>ফুটে উঠে এসিড ছিটকে</b> বের হলো। চোখে-মুখে লাগলে মারাত্মক ক্ষতি!', 'bad'); }
+    else { L.good(); L.say($('safeOut'), '✅ ঠিক! অনেক পানির মধ্যে ধীরে ধীরে এসিড দিলে তাপ পুরো পানিতে ছড়িয়ে যায়, ছিটকায় না।<br>🧠 মনে রাখো: <b>"আগে পানি, পরে এসিড; ধীরে ধীরে, নাড়তে নাড়তে।"</b>', 'good'); }
+    if (seen.size === 2 && !svg.dataset.won) { svg.dataset.won = 1; L.win('safe'); }
+  }
+  $('w2a').onclick = () => go('w2a');
+  $('a2w').onclick = () => go('a2w');
+  draw();
+})();
+
+L.bars($('uses'), [['রাসায়নিক দ্রব্য', 28], ['রঞ্জক পদার্থ', 26], ['সাবান ও ডিটারজেন্ট', 26], ['ডাই', 7], ['ধাতব লবণ', 5], ['প্লাস্টিক', 3], ['সার', 3], ['স্টিল উৎপাদন', 2]], {
+  detail: { 'রাসায়নিক দ্রব্য': 'অন্য অনেক রাসায়নিক বানাতে সালফিউরিক এসিড লাগে। তাই সবার উপরে!', 'রঞ্জক পদার্থ': 'রং তৈরিতে।', 'সাবান ও ডিটারজেন্ট': 'তোমার বাসার ডিটারজেন্টেও এর অবদান আছে।', 'ডাই': 'কাপড় রাঙানোর রং।', 'সার': 'কৃষিতে সার তৈরিতে।', 'স্টিল উৎপাদন': 'স্টিল পরিষ্কার করতে।' }
+});
+
+L.quiz($('quiz'), [
+  ['সালফার কত তাপমাত্রায় গলে?', ['115°C', '100°C', '374°C'], 'তাই 100°C-এর বেশি গরম পানি লাগে।'],
+  ['ফ্রাশ পদ্ধতির সবচেয়ে ভেতরের পাইপ দিয়ে কী যায়?', ['20–22 বায়ুমণ্ডল চাপের বাতাস', 'সুপার হিটেড ওয়াটার', 'গলিত সালফার'], 'বাতাস গলিত সালফারকে ঠেলে তোলে।'],
+  ['চাপ বাড়ালে পানির স্ফুটনাঙ্ক...', ['বাড়ে', 'কমে', 'একই থাকে'], 'প্রেশার কুকারে রান্না তাই দ্রুত হয়।'],
+  ['SO2 + H2O -> ?', ['H2SO3', 'H2SO4', 'H2S'], 'সালফিউরাস এসিড, এসিড বৃষ্টির কারণ।'],
+  ['স্পর্শ পদ্ধতিতে প্রভাবক কোনটি?', ['ভ্যানাডিয়াম পেন্টা-অক্সাইড (V2O5)', 'লোহা', 'প্লাটিনাম পাত'], 'তাপমাত্রা 450–550°C।'],
+  ['অলিয়ামের সংকেত কী?', ['H2S2O7', 'H2SO4', 'SO3'], 'ধূমায়মান সালফিউরিক এসিড।'],
+  ['গাঢ় H2SO4 চিনিকে কালো করে কোন ধর্মের জন্য?', ['নিরুদন ধর্ম', 'এসিড ধর্ম', 'ক্ষার ধর্ম'], 'পানি শুষে নিয়ে কার্বন রেখে দেয়।'],
+  ['কোনটির জারণ ধর্ম নেই?', ['লঘু H2SO4', 'গাঢ় H2SO4', 'দুটোরই আছে'], 'বই অনুযায়ী লঘু H2SO4-এর জারণ ধর্ম নেই।'],
+  ['এসিড ও পানি মেশানোর নিরাপদ নিয়ম?', ['পানিতে ধীরে ধীরে এসিড', 'এসিডে পানি', 'দুটো একসাথে ঢেলে দাও'], 'আগে পানি, পরে এসিড।'],
+  ['সালফিউরিক এসিডের সবচেয়ে বেশি ব্যবহার কোথায়?', ['রাসায়নিক দ্রব্য তৈরিতে (28%)', 'সার (3%)', 'স্টিল (2%)'], 'চিত্র ১০.১৪।']
+], 'quiz');
+</script>
+</body>
+</html>

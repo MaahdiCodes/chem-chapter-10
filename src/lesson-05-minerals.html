@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৫: খনিজ, শিলা ও আকরিক</title>
+<!--#common-->
+<style>
+  #rock .tok{transition:transform .9s cubic-bezier(.5,1.5,.5,1)}
+  .mtr{display:grid;grid-template-columns:8.5em 1fr;gap:6px;align-items:center;margin:4px 0}
+  .mtr .meter i{background:#d97706}
+  .mtr .meter.cost i{background:#dc2626}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>তোমার ঘরেই খনি! 🏠⛏️</h2>
+  <p>চারপাশের অনেক জিনিস আসলে মাটির নিচ বা উপর থেকে তোলা পদার্থ দিয়ে তৈরি। প্রতিটি কার্ড উল্টে দেখো কোথা থেকে এসেছে:</p>
+  <div class="cards" id="home">
+    <div class="flip"><div class="front"><span class="emo">🥄</span>স্টিলের চামচ</div><div class="back">লোহা থেকে। লোহা আসে <b>হেমাটাইট</b> (Fe2O3) থেকে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🔌</span>বিদ্যুতের তার</div><div class="back">তামা থেকে। তামা আসে <b>কপার পাইরাইট</b> (CuFeS2) থেকে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🍳</span>হাঁড়ি-পাতিল</div><div class="back">অ্যালুমিনিয়াম থেকে। আসে <b>বক্সাইট</b> থেকে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">💍</span>সোনার আংটি</div><div class="back">সোনা মাটিতে প্রায় <b>বিশুদ্ধ অবস্থায়</b> পাওয়া যায়!</div></div>
+    <div class="flip"><div class="front"><span class="emo">🔥</span>চুলার গ্যাস</div><div class="back"><b>প্রাকৃতিক গ্যাস</b>, ভূগর্ভ থেকে। বাংলাদেশে প্রচুর পাওয়া যায়।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🍽️</span>চিনামাটির থালা</div><div class="back"><b>সাদা মাটি (কেওলিন)</b> থেকে। নেত্রকোনার বিজয়পুরে পাওয়া যায়!</div></div>
+    <div class="flip"><div class="front"><span class="emo">🪟</span>জানালার কাচ</div><div class="back">বালি (SiO2) থেকে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🧂</span>খাবার লবণ</div><div class="back">সমুদ্রের পানি থেকে (NaCl)।</div></div>
+  </div>
+  <p class="tip" id="homeCount">খুঁজে পেয়েছ: 0 / 8</p>
+  <div class="box info"><b>খনিজ সম্পদ</b> হলো প্রকৃতিতে মাটির ভেতরে তৈরি কঠিন, তরল বা গ্যাসীয় পদার্থ, যা তুলে এনে আমরা নানা কাজে ব্যবহার করি।</div>
+</section>
+
+<section>
+  <h2>ভূত্বকে কী কী আছে? 🌍</h2>
+  <p>আগে অনুমান করো: পৃথিবীর উপরের শক্ত স্তরে (ভূত্বক) কোন মৌল সবচেয়ে বেশি?</p>
+  <div id="guess"></div>
+  <h3>ভূত্বকের প্রধান উপাদান (ভরের %)</h3>
+  <div id="crust"></div>
+  <p class="tip"><small>তথ্যসূত্র: পাঠ্যবই, চিত্র ১০.০১</small></p>
+</section>
+
+<section>
+  <h2>খনিজ দুই রকম ⛰️</h2>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">⚙️</span>ধাতব খনিজ</div><div class="back">যা থেকে <b>ধাতু</b> নিষ্কাশন করা যায়। যেমন লোহা, তামা, সোনা, রুপার খনিজ।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🛢️</span>অধাতব খনিজ</div><div class="back">যা থেকে ধাতু পাওয়া যায় <b>না</b>। যেমন চুনাপাথর, কয়লা, খনিজ তেল, প্রাকৃতিক গ্যাস।</div></div>
+  </div>
+  <div id="sortKind"></div>
+</section>
+
+<section>
+  <h2>শিলার জাদুর যন্ত্র 🌋</h2>
+  <p>অনেক খনিজ মিলে শক্ত কণা, আর সেই কণা জমে তৈরি হয় <b>শিলা</b>। শিলা তিন রকম। পাথরটাকে প্রক্রিয়ার মধ্য দিয়ে নিয়ে গিয়ে তিন রকম শিলাই বানাও!</p>
+  <svg id="rock" viewBox="0 0 360 270" aria-label="শিলাচক্র"></svg>
+  <div class="row" id="procs"></div>
+  <div class="box" id="rockOut">শুরু: গলিত ম্যাগমা। একটি প্রক্রিয়া বেছে নাও।</div>
+  <p class="tip" id="rockGot"></p>
+  <div class="box info">মাটির নিচে মহাকর্ষ বল, তাপ, চাপ আর প্রাকৃতিক শক্তির প্রভাবে শিলা বিভিন্ন <b>স্তরে</b> সাজানো থাকে।</div>
+</section>
+
+<section>
+  <h2>খনিজ নাকি আকরিক? 💰</h2>
+  <p>সব খনিজ থেকে ধাতু বের করা <b>লাভজনক</b> নয়। যেখান থেকে কম খরচে বেশি ধাতু পাওয়া যায়, শুধু সেটাই <b>আকরিক</b>।</p>
+  <p class="tip">👆 একটি খনিজ বেছে নিয়ে লাভ-মিটার দেখো <small>(দাগগুলো ধারণা দেওয়ার জন্য, আসল মাপ নয়)</small></p>
+  <div class="row" id="minPick"></div>
+  <div class="mtr"><span>ধাতু কতটা সহজে পাওয়া যায়</span><div class="meter"><i id="mGain"></i></div></div>
+  <div class="mtr"><span>নিষ্কাশনের খরচ</span><div class="meter cost"><i id="mCost"></i></div></div>
+  <div class="box" id="minOut">একটি খনিজ বেছে নাও।</div>
+  <svg id="venn" viewBox="0 0 320 200" aria-label="খনিজ ও আকরিকের সম্পর্ক"></svg>
+  <div class="box" id="vennOut">👆 বড় বৃত্ত আর ছোট বৃত্তে চাপ দাও।</div>
+  <div class="mn">সব আকরিকই খনিজ, কিন্তু সব খনিজ আকরিক নয়।</div>
+  <p class="tip">ঠিক যেমন: সব আমই ফল, কিন্তু সব ফল আম নয় 🥭</p>
+</section>
+
+<section>
+  <h2>আকরিক আর তার ধাতু 🔗</h2>
+  <p>এই নামগুলো পরীক্ষায় বারবার আসে। জোড়া মেলাও:</p>
+  <div id="oreMatch"></div>
+</section>
+
+<section>
+  <h2>কোথায় পাওয়া যায়? 🗺️</h2>
+  <p>আগে মনে করা হতো খনিজ শুধু মাটির নিচেই থাকে। এখন জানি অনেক খনিজ ভূপৃষ্ঠেও পাওয়া যায়।</p>
+  <div id="sortWhere"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> খনিজ কাকে বলে?<br><b>২.</b> "সকল খনিজই আকরিক নয়": ব্যাখ্যা করো। <small>(সৃজনশীল ২-খ)</small></div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden><b>১.</b> মাটির উপরিভাগে বা তলদেশে যেসব পদার্থ থেকে আমরা প্রয়োজনীয় দ্রব্য (বিভিন্ন ধাতু বা অধাতু) সংগ্রহ করি, তাদের খনিজ বলে।<br><b>২.</b> যে খনিজ থেকে লাভজনকভাবে ধাতু নিষ্কাশন করা যায় শুধু সেটাই আকরিক। যেমন কাদামাটিতে অ্যালুমিনিয়াম আছে, তাই এটি অ্যালুমিনিয়ামের খনিজ। কিন্তু কাদামাটি থেকে লাভজনকভাবে Al পাওয়া যায় না, তাই এটি আকরিক নয়। অন্যদিকে বক্সাইট থেকে লাভজনকভাবে Al পাওয়া যায়, তাই বক্সাইট খনিজও, আকরিকও।</div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l5', title: 'পাঠ ৫: খনিজ, শিলা ও আকরিক', color: '#d97706', next: 'lesson-06-concentration.html' });
+const $ = L.$;
+
+(() => {
+  const seen = new Set();
+  $('home').addEventListener('flipped', e => {
+    seen.add(e.target);
+    $('homeCount').textContent = `খুঁজে পেয়েছ: ${seen.size} / 8`;
+    if (seen.size === 8) { $('homeCount').textContent += ' 🎉'; L.win('home'); }
+  });
+})();
+
+L.quiz($('guess'), [['ভূত্বকে কোন মৌল সবচেয়ে বেশি?', ['অক্সিজেন', 'লোহা', 'সোনা', 'অ্যালুমিনিয়াম'], 'অবাক হলে? প্রায় অর্ধেকই অক্সিজেন! তবে গ্যাস হয়ে নয়, পাথরের ভেতরে যৌগ হিসেবে (যেমন বালি SiO2)।']], 'guess');
+L.bars($('crust'), [['অক্সিজেন', 46], ['সিলিকন', 27], ['অ্যালুমিনিয়াম', 8.4], ['আয়রন', 5], ['ক্যালসিয়াম', 4], ['সোডিয়াম', 3], ['পটাশিয়াম', 3], ['ম্যাগনেসিয়াম', 2], ['অন্যান্য', 2]], {
+  detail: {
+    'অক্সিজেন': 'পাথর, বালি, মাটি সবকিছুর ভেতরে যৌগ হয়ে আছে।',
+    'সিলিকন': 'বালি (SiO2) আর বেশিরভাগ পাথরে থাকে। কাচ তৈরি হয় এ থেকে।',
+    'অ্যালুমিনিয়াম': 'ভূত্বকে সবচেয়ে বেশি পাওয়া <b>ধাতু</b>! তবু নিষ্কাশন কঠিন বলে একসময় সোনার চেয়েও দামি ছিল।',
+    'আয়রন': 'দ্বিতীয় সর্বাধিক ধাতু। হেমাটাইট (Fe2O3) এর প্রধান আকরিক।',
+    'ক্যালসিয়াম': 'চুনাপাথর (CaCO3) হিসেবে থাকে।',
+    'সোডিয়াম': 'লবণ (NaCl) হিসেবে, বিশেষ করে সমুদ্রে।',
+    'পটাশিয়াম': 'সার তৈরিতে লাগে।',
+    'ম্যাগনেসিয়াম': 'আগুনে উজ্জ্বল সাদা আলোয় জ্বলে।',
+    'অন্যান্য': 'তামা, সোনা, রুপা সব মিলে খুব সামান্য! তাই এগুলো দামি।'
+  }
+});
+
+L.sort($('sortKind'), {
+  key: 'kind',
+  buckets: [['m', '⚙️ ধাতব খনিজ', '#d97706'], ['n', '🛢️ অধাতব খনিজ', '#0f766e']],
+  items: [['হেমাটাইট (লোহা)', 'm'], ['বক্সাইট (অ্যালুমিনিয়াম)', 'm'], ['গ্যালেনা (লেড)', 'm'], ['সোনা', 'm'], ['রুপা', 'm'], ['চুনাপাথর', 'n', 'বইয়ে চুনাপাথরকে অধাতব খনিজ বলা হয়েছে।'], ['কয়লা', 'n'], ['খনিজ তেল', 'n'], ['প্রাকৃতিক গ্যাস', 'n'], ['সালফার', 'n', 'সালফার নিজেই একটি অধাতু (পাঠ ১২)।']]
+});
+
+/* ---- rock cycle machine ---- */
+(() => {
+  const N = { mag: [180, 48, '🌋', 'ম্যাগমা'], ign: [62, 150, '⛰️', 'আগ্নেয় শিলা'], sed: [298, 150, '🧱', 'পাললিক শিলা'], met: [180, 232, '💎', 'রূপান্তরিত শিলা'] };
+  const info = {
+    mag: 'আগ্নেয়গিরি থেকে বের হওয়া গলিত পদার্থের মিশ্রণ।',
+    ign: 'ম্যাগমা ঠান্ডা হয়ে কঠিন হলে <b>আগ্নেয় শিলা</b>। যেমন <b>গ্রানাইট</b>। এ থেকে অনেক মূল্যবান খনিজ পাওয়া যায়।',
+    sed: 'বৃষ্টি, বাতাস, কুয়াশা, ঝড়ে মাটি-বালি ধুয়ে পলি হয়ে স্তরে স্তরে জমে <b>পাললিক শিলা</b>। যেমন <b>বেলেপাথর</b>।',
+    met: 'আগ্নেয় বা পাললিক শিলা তাপ ও চাপে বদলে নতুন <b>রূপান্তরিত শিলা</b> হয়। বইয়ের উদাহরণ: <b>কয়লা</b>।'
+  };
+  const P = { cool: '❄️ ঠান্ডা করো', wear: '🌧️ ক্ষয় করে স্তরে জমাও', press: '🔥 তাপ ও চাপ দাও', melt: '🌋 গলিয়ে ফেলো' };
+  const T = {
+    mag: { cool: 'ign', wear: 'ম্যাগমা তো গলিত তরল! আগে ঠান্ডা হয়ে কঠিন হতে দাও।', press: 'ম্যাগমা তো গলিত তরল! আগে ঠান্ডা হতে দাও।', melt: 'এটা তো আগেই গলানো!' },
+    ign: { cool: 'এটা আগেই ঠান্ডা, কঠিন শিলা।', wear: 'sed', press: 'met', melt: 'mag' },
+    sed: { cool: 'এটা আগেই কঠিন শিলা।', wear: 'আবার ক্ষয় হয়ে পলি জমল, পাললিকই থাকল।', press: 'met', melt: 'mag' },
+    met: { cool: 'এটা আগেই কঠিন শিলা।', wear: 'sed', press: 'আরও তাপ-চাপে রূপান্তরিতই থাকল।', melt: 'mag' }
+  };
+  let cur = 'mag';
+  const got = new Set();
+  const svg = $('rock');
+  const arrow = (a, b, bend) => { const [x1, y1] = N[a], [x2, y2] = N[b], mx = (x1 + x2) / 2 + bend, my = (y1 + y2) / 2 + bend; return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#fdba74" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>`; };
+  svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker></defs>`
+    + arrow('mag', 'ign', -20) + arrow('ign', 'sed', -30) + arrow('ign', 'met', -10) + arrow('sed', 'met', 10) + arrow('sed', 'mag', -10) + arrow('met', 'sed', 20)
+    + Object.entries(N).map(([k, [x, y, e, n]]) => `<g class="tap" data-n="${k}"><circle cx="${x}" cy="${y}" r="30" fill="${k === 'mag' ? '#fecaca' : '#fef3c7'}" stroke="#f59e0b" stroke-width="3"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26">${e}</text><text x="${x}" y="${y + (k === 'met' ? -36 : 48)}" text-anchor="middle" font-size="13" font-weight="700">${n}</text></g>`).join('')
+    + `<g id="tok" class="tok" style="transform:translate(206px,26px)"><circle r="10" fill="#7c2d12" stroke="#fff" stroke-width="3"/><text x="14" y="4" text-anchor="start" font-size="11" font-weight="700" fill="#7c2d12">তুমি</text></g>`;
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-n]'); if (g) { L.pop(); L.say($('rockOut'), info[g.dataset.n], 'info'); } });
+  const drawGot = () => { $('rockGot').innerHTML = ['ign', 'sed', 'met'].map(k => `<span class="pill ${got.has(k) ? 'done' : ''}">${got.has(k) ? '✅' : '⬜'} ${N[k][3]}</span>`).join(''); };
+  Object.entries(P).forEach(([k, label]) => {
+    const b = L.h('button', null, label);
+    b.onclick = () => {
+      const r = T[cur][k];
+      if (N[r]) {
+        cur = r;
+        $('tok').style.transform = `translate(${N[r][0] + 26}px,${N[r][1] - 22}px)`;
+        L.good();
+        L.say($('rockOut'), `${label} → <b>${N[r][3]}</b>!<br>${info[r]}`, 'good');
+        if (r !== 'mag' && !got.has(r)) { got.add(r); L.star('rock-' + r); if (got.size === 3) L.win('rock'); }
+        drawGot();
+      } else { L.bad(); L.say($('rockOut'), '🤔 ' + r, 'warn'); }
+    };
+    $('procs').append(b);
+  });
+  drawGot();
+})();
+
+/* ---- profit meter ---- */
+(() => {
+  const M = [
+    ['বক্সাইট', 85, 30, '✅ <b>আকরিক</b>। বক্সাইট থেকে লাভজনকভাবে অ্যালুমিনিয়াম পাওয়া যায়। তাই এটি Al-এর খনিজও, আকরিকও।'],
+    ['কাদামাটি', 25, 95, '❌ <b>শুধু খনিজ, আকরিক নয়</b>। কাদামাটিতে Al আছে, কিন্তু বের করতে খরচ অনেক বেশি।'],
+    ['গ্যালেনা (PbS)', 85, 30, '✅ <b>আকরিক</b>। গ্যালেনা থেকে লাভজনকভাবে লেড পাওয়া যায়।'],
+    ['হেমাটাইট (Fe2O3)', 75, 25, '✅ <b>আকরিক</b>। লোহার প্রধান আকরিক।']
+  ];
+  const seen = new Set();
+  M.forEach(([n, g, c, t], i) => {
+    const b = L.h('button', null, n);
+    b.onclick = () => {
+      [...$('minPick').children].forEach(x => x.classList.toggle('on', x === b));
+      $('mGain').style.width = g + '%';
+      $('mCost').style.width = c + '%';
+      L.say($('minOut'), t, c > g ? 'bad' : 'good');
+      c > g ? L.bad() : L.good();
+      seen.add(i);
+      if (seen.size === M.length) L.star('profit');
+    };
+    $('minPick').append(b);
+  });
+  $('venn').innerHTML = `<g class="tap" data-v="min"><circle cx="160" cy="100" r="92" fill="#fef3c7" stroke="#d97706" stroke-width="3"/><text x="160" y="36" text-anchor="middle" font-size="16" font-weight="800">খনিজ</text><text x="86" y="110" text-anchor="middle" font-size="12">কাদামাটি</text><text x="236" y="150" text-anchor="middle" font-size="12">কয়লা</text></g>
+    <g class="tap" data-v="ore"><circle cx="175" cy="112" r="46" fill="#fdba74" stroke="#c2410c" stroke-width="3"/><text x="175" y="104" text-anchor="middle" font-size="15" font-weight="800">আকরিক</text><text x="175" y="124" text-anchor="middle" font-size="11">বক্সাইট, গ্যালেনা</text><text x="175" y="139" text-anchor="middle" font-size="11">হেমাটাইট</text></g>`;
+  const vs = new Set();
+  $('venn').addEventListener('click', e => {
+    const g = e.target.closest('[data-v]');
+    if (!g) return;
+    L.pop(); vs.add(g.dataset.v);
+    L.say($('vennOut'), g.dataset.v === 'ore' ? 'ছোট বৃত্ত (আকরিক) পুরোটাই বড় বৃত্তের <b>ভেতরে</b>। তাই প্রতিটি আকরিক অবশ্যই খনিজ।' : 'বড় বৃত্তের যে অংশ ছোট বৃত্তের <b>বাইরে</b>, সেগুলো খনিজ কিন্তু আকরিক নয় (যেমন কাদামাটি)।', 'info');
+    if (vs.size === 2) L.star('venn');
+  });
+})();
+
+L.match($('oreMatch'), {
+  key: 'ores',
+  pairs: [['বক্সাইট (Al2O3·2H2O)', 'অ্যালুমিনিয়াম'], ['গ্যালেনা (PbS)', 'লেড (সিসা)'], ['হেমাটাইট (Fe2O3)', 'আয়রন (লোহা)'], ['ক্যালামাইন (ZnCO3)', 'জিংক'], ['সিনেবার (HgS)', 'মার্কারি (পারদ)'], ['কপার পাইরাইট (CuFeS2)', 'কপার (তামা)'], ['রুটাইল (TiO2)', 'টাইটেনিয়াম'], ['জিরকন', 'জিরকোনিয়াম']]
+});
+
+L.sort($('sortWhere'), {
+  key: 'where',
+  buckets: [['up', '🏞️ ভূপৃষ্ঠে', '#16a34a'], ['down', '⛏️ ভূগর্ভে', '#92400e'], ['sea', '🌊 সমুদ্রের পানিতে', '#0284c7']],
+  items: [['সালফার', 'down', 'সালফারের খনি মাটির অনেক নিচে থাকে।'], ['সাদা মাটি (বিজয়পুর, নেত্রকোনা)', 'up', 'কেওলিন খনিজ ভূপৃষ্ঠেই পাওয়া যায়।'], ['জিরকন (কক্সবাজারের সৈকতের বালি)', 'up', 'সমুদ্রসৈকতের বালিতে, অর্থাৎ ভূপৃষ্ঠে।'], ['হেমাটাইট (লোহার খনিজ)', 'up', 'অনেক জায়গায় ভূপৃষ্ঠেই পাওয়া যায়।'], ['বক্সাইট', 'up', 'অনেক জায়গায় ভূপৃষ্ঠেই পাওয়া যায়।'], ['হ্যালোজেনের খনিজ', 'sea', 'ক্লোরিন, ব্রোমিন ইত্যাদির লবণ সমুদ্রের পানিতে।'], ['প্রাকৃতিক গ্যাস', 'down', 'মাটির নিচের স্তরে জমা থাকে।']]
+});
+
+L.quiz($('quiz'), [
+  ['আকরিক কাকে বলে?', ['যে খনিজ থেকে লাভজনকভাবে ধাতু পাওয়া যায়', 'যেকোনো খনিজ', 'যেকোনো চকচকে পাথর'], 'লাভজনকভাবে ধাতু বা অধাতু পাওয়া যায় এমন খনিজ।'],
+  ['কাদামাটি অ্যালুমিনিয়ামের কী?', ['শুধু খনিজ, আকরিক নয়', 'আকরিক', 'কোনোটিই নয়'], 'Al আছে, কিন্তু লাভজনকভাবে বের করা যায় না।'],
+  ['ভূত্বকে সবচেয়ে বেশি কোন ধাতু?', ['অ্যালুমিনিয়াম', 'আয়রন', 'ক্যালসিয়াম'], 'অক্সিজেন আর সিলিকন অধাতু। ধাতুর মধ্যে Al সবচেয়ে বেশি (8.4%)।'],
+  ['গ্রানাইট কোন শিলা?', ['আগ্নেয়', 'পাললিক', 'রূপান্তরিত'], 'ম্যাগমা ঠান্ডা হয়ে তৈরি।'],
+  ['বেলেপাথর কোন শিলা?', ['পাললিক', 'আগ্নেয়', 'রূপান্তরিত'], 'পলি স্তরে স্তরে জমে তৈরি।'],
+  ['কক্সবাজারের সৈকতের বালিতে কোন খনিজ পাওয়া যায়?', ['জিরকন', 'বক্সাইট', 'সালফার'], 'জিরকোনিয়ামের খনিজ জিরকন।'],
+  ['সিনেবার কোন ধাতুর আকরিক?', ['মার্কারি', 'কপার', 'জিংক', 'লেড'], 'সিনেবার = HgS। (বইয়ের বহুনির্বাচনি প্রশ্ন ৮)'],
+  ['ক্যালামাইনের সংকেত কোনটি?', ['ZnCO3', 'ZnS', 'CaCO3'], 'জিংক কার্বনেট। (সৃজনশীল ১-ক)']
+], 'quiz');
+</script>
+</body>
+</html>

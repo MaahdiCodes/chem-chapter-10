@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১০: সংকর ধাতু</title>
+<!--#common-->
+<style>
+  #layers .top{transition:transform .6s cubic-bezier(.5,1.6,.5,1)}
+  .stack{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:8px 0;border:2px solid #0002}
+  .stack span{display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:#111;transition:width .3s;white-space:nowrap;overflow:hidden}
+  .sl{display:grid;grid-template-columns:110px 1fr 52px;align-items:center;gap:8px;margin:6px 0;font-weight:700}
+  .sl input{accent-color:var(--c)}
+  .tl{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+  .tl button{flex:1;min-width:92px;line-height:1.3}
+  .tl button small{display:block;font-size:.75rem;opacity:.8}
+  .gold{width:120px;height:120px;border-radius:50%;margin:8px auto;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;box-shadow:inset -8px -10px 0 #0002,0 4px 14px #0003;transition:background .4s}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>খাঁটি সোনার গয়না হয় না কেন? 💍</h2>
+  <p>খাঁটি তামা, খাঁটি সোনা, খাঁটি লোহা: সবই বেশ <b>নরম</b>। একটু চাপেই বেঁকে যায়। কেন? ভেতরে উঁকি দিই!</p>
+  <p class="tip">👆 ছবিতে চাপ দিয়ে উপরের স্তরে ধাক্কা দাও</p>
+  <svg id="layers" viewBox="0 0 360 200" aria-label="পরমাণুর স্তর"></svg>
+  <div class="row"><button id="addSn">➕ কিছু টিন (Sn) পরমাণু মেশাও</button></div>
+  <div class="box" id="layOut">এখন শুধু কপার (Cu) পরমাণু, সব একই মাপের।</div>
+</section>
+
+<section>
+  <h2>সংকর ধাতু কী? 🍲</h2>
+  <p>একটি ধাতুর সাথে অন্য এক বা একাধিক ধাতু বা অধাতু মিশিয়ে, গলিয়ে, ঠান্ডা করে যে নতুন পদার্থ পাওয়া যায়, তাকে বলে <b>সংকর ধাতু</b> (অ্যালয়)।</p>
+  <div class="cards">
+    <div class="flip"><div class="front">👑 প্রধান ধাতু</div><div class="back">যেটি সবচেয়ে বেশি থাকে। যেমন পিতলে কপার 65%।</div></div>
+    <div class="flip"><div class="front">🧂 অপ্রধান ধাতু / অধাতু</div><div class="back">যেগুলো কম থাকে। যেমন পিতলে জিংক 35%। স্টিলে কার্বন 1% (অধাতু!)।</div></div>
+    <div class="flip"><div class="front">💪 কেন বানাই?</div><div class="back">বেশি <b>শক্ত</b>, <b>মরিচা পড়ে না</b> বা কম পড়ে, দেখতে সুন্দর, কাজের উপযোগী।</div></div>
+  </div>
+  <h3>ইতিহাসের সময়যন্ত্র ⏳</h3>
+  <div class="tl" id="tl"></div>
+  <div class="box" id="tlOut" hidden></div>
+</section>
+
+<section>
+  <h2>সংকর ধাতুর রান্নাঘর 👩‍🍳</h2>
+  <p>বইয়ের টেবিল ১০.০২ দেখে রেসিপি মেলাও। স্লাইডার সরিয়ে অপ্রধান উপাদানের পরিমাণ ঠিক করো, প্রধান ধাতু নিজে থেকেই বাকিটা হবে।</p>
+  <div class="row" id="recipes"></div>
+  <div class="box info" id="recTitle"></div>
+  <div class="stack" id="stack"></div>
+  <div id="sliders"></div>
+  <div class="row"><button id="hintR">📖 রেসিপি দেখাও</button><button class="fill" id="cook">🔥 গলিয়ে মেশাও</button></div>
+  <div class="box" id="cookOut" hidden></div>
+  <div class="row" id="cookGot"></div>
+</section>
+
+<section>
+  <h2>কোনটা দিয়ে কী বানাই? 🔧</h2>
+  <div id="sortUse"></div>
+</section>
+
+<section>
+  <h2>সোনার ক্যারেট 💰</h2>
+  <p>খাঁটি সোনা = <b>24 ক্যারেট</b>। যত কম ক্যারেট, তত বেশি কপার ইত্যাদি মেশানো, তত <b>শক্ত</b>।</p>
+  <div class="gold" id="gold">24K</div>
+  <div class="therm" style="display:flex;justify-content:center;gap:10px;align-items:center;font-weight:700">18K <input type="range" id="karat" min="0" max="3" step="1" value="3" aria-label="ক্যারেট" style="width:200px;accent-color:var(--c)"> 24K</div>
+  <div class="stack" id="kStack"></div>
+  <p style="text-align:center;font-weight:700">শক্তি 💪</p>
+  <div class="meter"><i id="hard" style="width:20%"></i></div>
+  <div class="box" id="kOut"></div>
+  <div class="flip"><div class="front">🧮 নিজে হিসাব করো: 22 ক্যারেটে সোনা কত %?</div><div class="back">22 ÷ 24 × 100 = <b>91.67%</b>। বাকি 8.33% কপার ও অন্যান্য ধাতু।</div></div>
+</section>
+
+<section>
+  <h2>প্রধান না অপ্রধান? 🤔</h2>
+  <div id="sortMain"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> সংকর ধাতু কাকে বলে? একটি উদাহরণ দাও।<br><b>২.</b> পিতল আর কাঁসার উপাদান কী কী?<br><b>৩.</b> স্টেইনলেস স্টিলে মরিচা পড়ে না কেন? এর উপাদান বলো।<br><b>৪.</b> গয়নায় 24 ক্যারেট সোনা ব্যবহার হয় না কেন?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> একটি ধাতুর সাথে অন্য ধাতু বা অধাতু মিশিয়ে গলিয়ে ঠান্ডা করে পাওয়া পদার্থ। যেমন পিতল (কপার + জিংক)।<br>
+    <b>২.</b> পিতল: কপার 65% + জিংক 35%। কাঁসা (ব্রোঞ্জ): কপার 90% + টিন 10%।<br>
+    <b>৩.</b> লোহা 74%, ক্রোমিয়াম 18%, নিকেল 8%। ক্রোমিয়াম ও নিকেল লোহাকে বাতাস-পানি থেকে রক্ষা করে, তাই মরিচা পড়ে না।<br>
+    <b>৪.</b> খাঁটি সোনা খুব নরম, সহজে বেঁকে বা ক্ষয়ে যায়। তাই কপার মিশিয়ে 22 বা 21 ক্যারেট বানানো হয়, যা শক্ত।
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l10', title: 'পাঠ ১০: সংকর ধাতু', color: '#a16207', next: 'lesson-11-corrosion.html' });
+const $ = L.$;
+const COLORS = { Fe: '#9ca3af', C: '#374151', Cr: '#a5b4fc', Ni: '#d1d5db', Cu: '#f97316', Zn: '#cbd5e1', Sn: '#e5e7eb', Al: '#e2e8f0', 'Mg+Mn+Fe': '#a3a3a3', Au: '#facc15', other: '#fb923c' };
+const NAMES = { Fe: 'লোহা', C: 'কার্বন', Cr: 'ক্রোমিয়াম', Ni: 'নিকেল', Cu: 'কপার', Zn: 'জিংক', Sn: 'টিন', Al: 'অ্যালুমিনিয়াম', 'Mg+Mn+Fe': 'Mg, Mn, Fe', Au: 'সোনা', other: 'কপার ও অন্যান্য' };
+const stackHTML = parts => parts.filter(([, v]) => v > 0).map(([k, v]) => `<span style="width:${v}%;background:${COLORS[k]}">${v >= 7 ? (k === 'other' ? 'অন্যান্য' : k) + ' ' + v + '%' : ''}</span>`).join('');
+
+/* ---- atom layers ---- */
+(() => {
+  const svg = $('layers');
+  let alloy = false, pushes = 0, busy = false;
+  function draw(shift) {
+    let s = '';
+    for (let r = 0; r < 4; r++) {
+      const top = r < 2;
+      s += `<g class="${top ? 'top' : ''}" style="transform:translateX(${top ? shift : 0}px)">`;
+      for (let c = 0; c < 9; c++) {
+        const big = alloy && (r * 9 + c) % 7 === 3;
+        const x = 40 + c * 36 + (r % 2) * 0, y = 40 + r * 36;
+        s += big ? `<circle cx="${x}" cy="${y}" r="22" fill="#94a3b8" stroke="#475569" stroke-width="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" font-size="12" font-weight="700">Sn</text>` : `<circle cx="${x}" cy="${y}" r="17" fill="#fb923c" stroke="#9a3412" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">Cu</text>`;
+      }
+      s += '</g>';
+    }
+    s += `<text x="8" y="70" font-size="26">👉</text>`;
+    svg.innerHTML = s;
+  }
+  svg.addEventListener('click', () => {
+    if (busy) return; busy = true; pushes++;
+    if (!alloy) {
+      draw(0); requestAnimationFrame(() => requestAnimationFrame(() => draw(36)));
+      L.tone([500, 300], 'sine', .1, .1);
+      L.say($('layOut'), '😮 উপরের স্তরগুলো সহজেই <b>পিছলে সরে গেল</b>! সব পরমাণু একই মাপের, তাই স্তরগুলো মসৃণভাবে একে অন্যের উপর দিয়ে গড়িয়ে যায়। এজন্যই খাঁটি ধাতু নরম।', 'warn');
+      setTimeout(() => { draw(0); busy = false; }, 1400);
+    } else {
+      draw(0); requestAnimationFrame(() => requestAnimationFrame(() => draw(6)));
+      L.tone([200, 180], 'square', .1, .08); L.shake(svg);
+      L.say($('layOut'), '💪 এবার স্তরগুলো <b>আটকে গেল</b>! বড় Sn পরমাণুগুলো খাঁজে বাধা দেয়, স্তর পিছলাতে পারে না। তাই কাঁসা (Cu + Sn) খাঁটি তামার চেয়ে অনেক <b>শক্ত</b>।', 'good');
+      setTimeout(() => { draw(0); busy = false; if (!svg.dataset.won) { svg.dataset.won = 1; L.win('layers'); } }, 900);
+    }
+  });
+  $('addSn').onclick = () => { alloy = !alloy; $('addSn').textContent = alloy ? '➖ টিন সরাও (খাঁটি তামা)' : '➕ কিছু টিন (Sn) পরমাণু মেশাও'; $('addSn').classList.toggle('on', alloy); L.pop(); draw(0); L.say($('layOut'), alloy ? 'এখন তামার মধ্যে কিছু বড় টিন পরমাণু। আবার ধাক্কা দাও!' : 'এখন শুধু কপার (Cu) পরমাণু, সব একই মাপের।', 'info'); };
+  draw(0);
+})();
+
+/* ---- timeline ---- */
+(() => {
+  const T = [
+    ['⛰️ প্রস্তর যুগ', 'অনেক আগে', 'মানুষ পাথরের হাতিয়ার ব্যবহার করত।'],
+    ['🟠 তাম্রযুগ', '৫০০০–৩০০০ খ্রি.পূ.', 'মানুষ প্রথম তামা দিয়ে হাতিয়ার বানাল। কিন্তু তামা নরম, হাতিয়ার বেশিদিন কাজ করত না।'],
+    ['🟤 ব্রোঞ্জ যুগ', '৩০০০–১০০০ খ্রি.পূ.', 'তামার সাথে টিন মিশিয়ে <b>ব্রোঞ্জ</b> (কাঁসা) বানাল। এটা শক্ত, তাই হাতিয়ার আর বাসন টেকসই হলো। এটা ছিল এক যুগান্তকারী আবিষ্কার!'],
+    ['✈️ আজ', 'এখন', 'স্টিল দিয়ে রেললাইন, স্টেইনলেস স্টিল দিয়ে চামচ-সিঙ্ক, ডুরালমিন দিয়ে উড়োজাহাজ!']
+  ];
+  const seen = new Set();
+  T.forEach(([n, y, t], i) => {
+    const b = L.h('button', null, `${n}<small>${y}</small>`);
+    b.onclick = () => { [...$('tl').children].forEach(x => x.classList.toggle('on', x === b)); L.tone([300 + i * 100], 'sine', .1, .1); seen.add(i); L.say($('tlOut'), `<b>${n}</b> (${y}): ${t}`, 'info'); if (seen.size === T.length) L.star('timeline'); };
+    $('tl').append(b);
+  });
+})();
+
+/* ---- alloy kitchen ---- */
+(() => {
+  const R = {
+    steel: { n: 'স্টিল', main: 'Fe', parts: { C: [1, 0, 10] }, use: 'রেলের চাকা ও লাইন, ইঞ্জিন, জাহাজ, ক্রেন, ছুরি, কাঁচি, ঘড়ির স্প্রিং, চুম্বক, কৃষি যন্ত্রপাতি।', e: '🚂' },
+    ss: { n: 'স্টেইনলেস স্টিল (মরিচাবিহীন ইস্পাত)', main: 'Fe', parts: { Cr: [18, 0, 30], Ni: [8, 0, 20] }, use: 'ছুরি, কাঁটা চামচ, পাকঘরের সিঙ্ক, রসায়ন শিল্পের বিক্রিয়া পাত্র, অস্ত্রোপচারের যন্ত্রপাতি।', e: '🍴' },
+    brass: { n: 'পিতল (ব্রাস)', main: 'Cu', parts: { Zn: [35, 0, 50] }, use: 'অলংকার, কলকব্জার বিয়ারিং, বৈদ্যুতিক সুইচ, দরজার হাতল, ডেকচি-পাতিল।', e: '🚪' },
+    bronze: { n: 'কাঁসা (ব্রোঞ্জ)', main: 'Cu', parts: { Sn: [10, 0, 30] }, use: 'ধাতু গলানো যন্ত্রাংশ, থালা, গ্লাস।', e: '🍽️' },
+    dural: { n: 'ডুরালমিন', main: 'Al', parts: { Cu: [4, 0, 10], 'Mg+Mn+Fe': [1, 0, 5] }, use: 'উড়োজাহাজের বডি, বাইসাইকেলের পার্টস। খুব হালকা কিন্তু শক্ত!', e: '✈️' }
+  };
+  const done = new Set();
+  let cur = null, val = {};
+  Object.entries(R).forEach(([k, r]) => {
+    const b = L.h('button', 'chip', `${r.e} ${r.n.split(' (')[0]}`);
+    b.onclick = () => { cur = k; [...$('recipes').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); load(); };
+    $('recipes').append(b);
+  });
+  function parts() { const r = R[cur]; const minor = Object.keys(r.parts).reduce((a, p) => a + val[p], 0); return [[r.main, 100 - minor], ...Object.keys(r.parts).map(p => [p, val[p]])]; }
+  function drawStack() { $('stack').innerHTML = stackHTML(parts()); }
+  function load() {
+    const r = R[cur]; val = {};
+    $('recTitle').innerHTML = `${r.e} বানাও: <b>${r.n}</b> · প্রধান ধাতু: <b>${NAMES[r.main]} (${r.main})</b>`;
+    $('sliders').innerHTML = '';
+    Object.entries(r.parts).forEach(([p, [, lo, hi]]) => {
+      val[p] = lo;
+      const row = L.h('div', 'sl'), inp = L.h('input'), v = L.h('span', null, '0%');
+      inp.type = 'range'; inp.min = lo; inp.max = hi; inp.step = 1; inp.value = lo; inp.setAttribute('aria-label', NAMES[p]);
+      inp.oninput = () => { val[p] = +inp.value; v.textContent = val[p] + '%'; drawStack(); };
+      row.append(L.h('span', null, `${NAMES[p]} (${p})`), inp, v);
+      $('sliders').append(row);
+    });
+    $('cookOut').hidden = true;
+    drawStack();
+  }
+  $('hintR').onclick = () => {
+    if (!cur) { L.say($('cookOut'), 'আগে উপর থেকে একটি সংকর ধাতু বাছো।', 'warn'); return; }
+    const r = R[cur], p = parts();
+    L.pop(); L.say($('cookOut'), '📖 রেসিপি: ' + [[r.main, 100 - Object.values(r.parts).reduce((a, x) => a + x[0], 0)], ...Object.entries(r.parts).map(([k, x]) => [k, x[0]])].map(([k, x]) => `${NAMES[k]} ${x}%`).join(' + '), 'info');
+  };
+  $('cook').onclick = () => {
+    if (!cur) { L.bad(); L.say($('cookOut'), 'আগে উপর থেকে একটি সংকর ধাতু বাছো।', 'warn'); return; }
+    const r = R[cur];
+    const ok = Object.entries(r.parts).every(([p, [want]]) => val[p] === want);
+    if (!ok) { L.bad(); L.shake($('stack')); const miss = Object.entries(r.parts).map(([p, [want]]) => val[p] === want ? '' : `${NAMES[p]} ${val[p] < want ? 'আরও বাড়াও ⬆️' : 'কমাও ⬇️'}`).filter(Boolean).join(', '); L.say($('cookOut'), `🤔 মিশ্রণ ঠিক হয়নি। ${miss}। (রেসিপি দেখতে পারো)`, 'bad'); return; }
+    L.say($('cookOut'), `🎉 তৈরি হলো <b>${r.n}</b>! ${r.e}<br><b>ব্যবহার:</b> ${r.use}`, 'good');
+    if (!done.has(cur)) { done.add(cur); L.good(); L.star('cook-' + cur); }
+    $('cookGot').innerHTML = Object.entries(R).map(([k, x]) => `<span class="pill ${done.has(k) ? 'done' : ''}">${done.has(k) ? '✅' : '⬜'} ${x.n.split(' (')[0]}</span>`).join('');
+    if (done.size === 5 && !$('stack').dataset.won) { $('stack').dataset.won = 1; L.win('kitchen'); }
+  };
+  $('cookGot').innerHTML = Object.values(R).map(x => `<span class="pill">⬜ ${x.n.split(' (')[0]}</span>`).join('');
+})();
+
+L.sort($('sortUse'), {
+  key: 'use',
+  buckets: [['st', '🚂 স্টিল', '#6b7280'], ['ss', '🍴 স্টেইনলেস', '#6366f1'], ['br', '🚪 পিতল', '#ca8a04'], ['bz', '🍽️ কাঁসা', '#b45309'], ['du', '✈️ ডুরালমিন', '#0ea5e9']],
+  items: [
+    ['রেললাইন', 'st', 'স্টিল খুব শক্ত।'], ['ঘড়ির স্প্রিং', 'st', 'স্টিল।'], ['পাকঘরের সিঙ্ক', 'ss', 'পানিতে মরিচা পড়ে না।'], ['অস্ত্রোপচারের যন্ত্র', 'ss', 'মরিচাবিহীন, পরিষ্কার রাখা সহজ।'],
+    ['দরজার হাতল', 'br', 'পিতল সোনালি ও টেকসই।'], ['বৈদ্যুতিক সুইচ', 'br', 'পিতল।'], ['থালা-গ্লাস', 'bz', 'কাঁসার থালা!'], ['উড়োজাহাজের বডি', 'du', 'হালকা কিন্তু শক্ত।'], ['বাইসাইকেলের পার্টস', 'du', 'ডুরালমিন।']
+  ]
+});
+
+/* ---- karat ---- */
+(() => {
+  const K = [[18, 75, 'খুব শক্ত, তাই ভালো কাজের গয়না।', 95], [21, 87.5, 'অলংকার।', 70], [22, 91.67, 'অলংকার (সবচেয়ে জনপ্রিয়)।', 50], [24, 100, 'ডেন্টিস্ট্রি, মুদ্রা, ইলেকট্রনিক সংযোগ। খুব নরম!', 18]];
+  const seen = new Set();
+  const set = () => {
+    const [k, au, use, hard] = K[+$('karat').value];
+    $('gold').textContent = k + 'K';
+    $('gold').style.background = L.mix('#fb923c', '#facc15', (au - 75) / 25);
+    $('kStack').innerHTML = stackHTML([['Au', au], ['other', +(100 - au).toFixed(2)]]);
+    $('hard').style.width = hard + '%';
+    L.say($('kOut'), `<b>${k} ক্যারেট</b>: সোনা ${au}%${au < 100 ? `, কপার ও অন্যান্য ${+(100 - au).toFixed(2)}%` : ''}<br>ব্যবহার: ${use}`, 'info');
+    seen.add(k); if (seen.size === 4) L.star('karat');
+  };
+  $('karat').oninput = () => { L.pop(); set(); };
+  set();
+})();
+
+L.sort($('sortMain'), {
+  key: 'main',
+  buckets: [['m', '👑 প্রধান', '#a16207'], ['n', '🧂 অপ্রধান', '#64748b']],
+  items: [
+    ['পিতলে কপার', 'm', '65%, সবচেয়ে বেশি।'], ['পিতলে জিংক', 'n', '35%।'], ['স্টিলে লোহা', 'm', '99%।'], ['স্টিলে কার্বন', 'n', 'মাত্র 1%, আর এটা অধাতু!'],
+    ['কাঁসায় টিন', 'n', '10%।'], ['ডুরালমিনে অ্যালুমিনিয়াম', 'm', '95%।'], ['স্টেইনলেসে ক্রোমিয়াম', 'n', '18%।'], ['22 ক্যারেটে সোনা', 'm', '91.67%।']
+  ]
+});
+
+L.quiz($('quiz'), [
+  ['পিতলের উপাদান কী?', ['কপার + জিংক', 'কপার + টিন', 'লোহা + কার্বন'], 'পিতল = Cu 65% + Zn 35%।'],
+  ['কাঁসা (ব্রোঞ্জ) কী দিয়ে তৈরি?', ['কপার + টিন', 'কপার + জিংক', 'অ্যালুমিনিয়াম + কপার'], 'Cu 90% + Sn 10%।'],
+  ['স্টিলে কোন অধাতু থাকে?', ['কার্বন', 'সালফার', 'অক্সিজেন'], 'লোহা 99% + কার্বন 1%।'],
+  ['উড়োজাহাজের বডি কোন সংকর ধাতুতে তৈরি?', ['ডুরালমিন', 'পিতল', 'কাঁসা'], 'হালকা আর শক্ত।'],
+  ['খাঁটি ধাতু নরম কেন?', ['একই মাপের পরমাণুর স্তর সহজে পিছলায়', 'পরমাণু নেই', 'গলে থাকে'], 'ভিন্ন মাপের পরমাণু মেশালে স্তর আটকে যায়।'],
+  ['22 ক্যারেট সোনায় সোনা কত %?', ['91.67%', '100%', '75%'], '22/24 × 100'],
+  ['কোন ক্যারেটের সোনা সবচেয়ে শক্ত?', ['18 ক্যারেট', '24 ক্যারেট', '22 ক্যারেট', '21 ক্যারেট'], 'সবচেয়ে বেশি কপার মেশানো, তাই সবচেয়ে শক্ত। (বইয়ের প্রশ্ন ৪)'],
+  ['স্টেইনলেস স্টিলে ক্রোমিয়াম কত %?', ['18%', '8%', '74%'], 'Fe 74%, Cr 18%, Ni 8%।'],
+  ['ব্রোঞ্জ যুগ কোন সময়?', ['৩০০০–১০০০ খ্রিস্টপূর্ব', '৫০০০–৩০০০ খ্রিস্টপূর্ব', '১৯০০ সাল'], 'তাম্রযুগের পরে।']
+], 'quiz');
+</script>
+</body>
+</html>

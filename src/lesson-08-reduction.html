@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৮: সক্রিয়তা সিরিজ ও ধাতু নিষ্কাশন</title>
+<!--#common-->
+<style>
+  .metals{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .grid3{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;text-align:center;font-size:.9rem;margin:8px 0}
+  .grid3 div{padding:6px 2px;border-radius:8px;background:#f8fafc}
+  .grid3 .hd{font-weight:700;background:#fce7f3}
+  .chant{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+  .chant button{font-size:1.05rem;min-width:62px;line-height:1.25}
+  .chant button small{display:block;font-size:.8rem;opacity:.8}
+  .therm{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700}
+  .therm input{width:210px;accent-color:var(--c)}
+  #lad .rung{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>ধাতুদের শক্তির লড়াই 🥊</h2>
+  <p>প্রতিটি ধাতু ইলেকট্রন <b>দিয়ে দিতে</b> চায় (পাঠ ১-২)। কেউ খুব সহজে দেয় (বেশি <b>সক্রিয়</b>), কেউ সহজে দেয় না (কম সক্রিয়)। কে বেশি শক্তিশালী, পরীক্ষা করে দেখি!</p>
+  <p class="tip">👆 একটি ধাতুর পাত বাছো, তারপর একটি বিকারে চাপ দাও। ৬টি জোড়া পরীক্ষা করো।</p>
+  <div class="metals" id="metalBtns"></div>
+  <svg id="lab" viewBox="0 0 360 230" aria-label="প্রতিস্থাপন পরীক্ষাগার"></svg>
+  <div class="box" id="labOut">কোনো বিকারে পাত ডোবালে কী হয় দেখো।</div>
+  <div class="grid3" id="labGrid"></div>
+  <div id="labQ" hidden></div>
+</section>
+
+<section>
+  <h2>সক্রিয়তা সিরিজ: ধাতুর র‍্যাংকিং 🏆</h2>
+  <p>এভাবে সব ধাতু পরীক্ষা করে বিজ্ঞানীরা একটা <b>র‍্যাংকিং তালিকা</b> বানিয়েছেন। মুখস্থ করার ছড়া (প্রতিটি শব্দে চাপ দাও):</p>
+  <div class="chant" id="chant"></div>
+  <div class="box" id="chantOut" hidden></div>
+  <p class="tip">👆 মইয়ের যেকোনো ধাপে চাপ দাও</p>
+  <svg id="lad" viewBox="0 0 360 420" aria-label="সক্রিয়তা মই"></svg>
+  <div class="box" id="ladOut">উপরে = বেশি সক্রিয়, নিচে = কম সক্রিয়।</div>
+</section>
+
+<section>
+  <h2>সাজাও তো! 🧗</h2>
+  <p>সবচেয়ে <b>বেশি সক্রিয়</b> থেকে <b>কম সক্রিয়</b> ক্রমে সাজাও (ছড়াটা মনে করো):</p>
+  <div id="ord"></div>
+</section>
+
+<section>
+  <h2>কার্বন বনাম ধাতু: দড়ি টানাটানি 💪</h2>
+  <p>ধাতুর অক্সাইডে <b>অক্সিজেন</b> নিয়ে টানাটানি! সক্রিয়তা সিরিজে কার্বনের জায়গা <b>Al আর Zn-এর মাঝে</b>। কার্বনের <b>নিচের</b> ধাতুর অক্সাইড থেকে কার্বন অক্সিজেন কেড়ে নিতে পারে, <b>উপরের</b> ধাতুর পারে না।</p>
+  <div class="metals" id="tugBtns"></div>
+  <svg id="tug" viewBox="0 0 360 170" aria-label="দড়ি টানাটানি"></svg>
+  <div class="row"><button class="fill" id="pull">💪 কার্বন, টানো!</button></div>
+  <div class="box" id="tugOut">আগে একটি অক্সাইড বাছো।</div>
+  <div id="tugGot" class="row"></div>
+</section>
+
+<section>
+  <h2>দিয়াশলাইয়ের কাঠিতে লেড! 🔥 (বইয়ের একক কাজ, পৃ. ২৪৪)</h2>
+  <p>উপকরণ: হলুদ <b>লেড অক্সাইড (PbO)</b>, দিয়াশলাইয়ের কাঠি, বার্নার, সাদা কাগজ। ⚠️ লেড ও এর বাষ্প বিষাক্ত, খালি হাতে ধরবে না, বাষ্প নিঃশ্বাসে নেবে না।</p>
+  <p class="tip">👆 ছবিতে চাপ দিয়ে ধাপে ধাপে পরীক্ষা করো</p>
+  <svg id="match" viewBox="0 0 360 200" aria-label="দিয়াশলাইয়ের কাঠিতে PbO বিজারণ"></svg>
+  <div class="meter"><i id="heatBar" style="width:0%"></i></div>
+  <div class="box" id="matchOut">ধাপ ১: কাঠিটা এমনভাবে পোড়াও যেন বারুদের কোনো অবশেষ না থাকে। 👆 ছবিতে চাপ দাও।</div>
+  <h3>মন্তব্য করো (বইয়ের প্রশ্ন)</h3>
+  <div class="cards">
+    <div class="flip"><div class="front">(i) পোড়া অংশ পানিতে ভেজানো কেন?</div><div class="back">ভেজা থাকলে লেড অক্সাইডের গুঁড়া কাঠির মাথায় <b>লেগে থাকে</b>।</div></div>
+    <div class="flip"><div class="front">(ii) রাসায়নিক বিক্রিয়া হয়েছে কি?</div><div class="back">হ্যাঁ! হলুদ গুঁড়া থেকে উজ্জ্বল ধূসর ধাতু, মানে <b>নতুন পদার্থ</b> তৈরি হয়েছে।</div></div>
+    <div class="flip"><div class="front">(iii) কার্বন এলো কোথা থেকে?</div><div class="back">পোড়া কাঠির <b>কয়লা</b> হয়ে যাওয়া অংশ থেকে। কাঠ পুড়ে কার্বন (কয়লা) হয়।</div></div>
+    <div class="flip"><div class="front">(iv) কথায় ও সংকেতে সমীকরণ</div><div class="back">লেড অক্সাইড + কার্বন ⟶ লেড + কার্বন মনোক্সাইড<div class="eq">PbO + C -> Pb + CO</div>কার্বন বিজারক, PbO বিজারিত।</div></div>
+    <div class="flip"><div class="front">(v) CuO, FeO বা ZnO দিলে?</div><div class="back"><b>CuO</b>: হবে, Cu কার্বনের অনেক নিচে, সহজেই লালচে কপার পাবে।<br><b>FeO, ZnO</b>: এরাও কার্বনের নিচে, কিন্তু কার্বনের কাছাকাছি। তাই <b>অনেক বেশি তাপ</b> লাগে (কারখানার চুল্লিতে হয়), বার্নারের ছোট শিখায় সম্ভবত হবে না।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>⚡ অ্যালুমিনিয়াম: বিদ্যুৎ দিয়ে নিষ্কাশন</h2>
+  <p>Al কার্বনের <b>উপরে</b>, তাই কার্বন পারে না। বিদ্যুৎ দিয়ে গলিত Al2O3 ভাঙতে হয় (<b>তড়িৎ বিশ্লেষণ</b>)। কিন্তু সমস্যা: Al2O3 গলে <b>2050°C</b>-এ! 😱</p>
+  <svg id="al" viewBox="0 0 360 310" aria-label="অ্যালুমিনিয়ামের তড়িৎ বিশ্লেষণ"></svg>
+  <div class="row"><button id="cryo">🧂 ক্রায়োলাইট: নেই</button></div>
+  <div class="therm">🌡️ <input type="range" id="alT" min="0" max="2200" step="50" value="500" aria-label="তাপমাত্রা"> <span id="alTv"></span></div>
+  <div class="row"><button class="fill" id="alRun">⚡ বিদ্যুৎ চালু করো</button></div>
+  <div class="box" id="alOut">লক্ষ্য: সবচেয়ে কম খরচে অ্যালুমিনিয়াম বানাও।</div>
+  <div class="box" id="bill" hidden></div>
+</section>
+
+<section>
+  <h2>ইলেকট্রোডে কী ঘটে? 🔌</h2>
+  <div class="box tip">🧠 <b>ক্যা</b>টায়ন (+) যায় <b>ক্যা</b>থোডে (−)। <b>অ্যা</b>নায়ন (−) যায় <b>অ্যা</b>নোডে (+)। বিপরীত চার্জ আকর্ষণ করে!</div>
+  <div id="alSteps"></div>
+  <div class="box warn">📕 <b>বইয়ে ছাপার ভুল (পৃ. ২৪৩):</b> ক্যাথোডের সমীকরণে ইলেকট্রন সংখ্যা মেলে না। ঠিকটা হলো <span class="eq" style="display:inline-block">4Al^3+ + 12e- -> 4Al</span>। গুনে দেখো: 4টি Al^3+-এর মোট চার্জ +12, তাই 12টি ইলেকট্রন লাগবে।</div>
+  <div class="flip"><div class="front">🤔 কার্বন অ্যানোড মাঝে মাঝে বদলাতে হয় কেন?</div><div class="back">অ্যানোডে তৈরি গরম O2 কার্বনের সাথে বিক্রিয়া করে CO2 হয়, অ্যানোড ধীরে ধীরে ক্ষয়ে যায়।<div class="eq">C + O2 -> CO2</div></div></div>
+</section>
+
+<section>
+  <h2>পারদ: শুধু তাপেই! 🌡️</h2>
+  <p>সিনেবার (HgS) থেকে পারদ পেতে কার্বন বা বিদ্যুৎ লাগে না। বাতাসে গরম করলেই হয়। একে বলে <b>স্ববিজারণ</b>। সক্রিয়তা সিরিজের নিচের দিকের কম সক্রিয় ধাতু <b>Cu, Hg, Ag</b>-এর সালফাইড আকরিকে কোনো বিজারক ছাড়া শুধু উত্তপ্ত করেই বিজারণ ঘটানো যায়।</p>
+  <svg id="hg" viewBox="0 0 360 170" aria-label="সিনেবার থেকে পারদ"></svg>
+  <div id="hgSteps"></div>
+</section>
+
+<section>
+  <h2>কোন ধাতু কোন উপায়ে? 🗺️</h2>
+  <div id="sortM"></div>
+  <div class="box info">📌 নিয়ম এক লাইনে: <b>খুব সক্রিয় ⟶ বিদ্যুৎ</b>, <b>মাঝারি ⟶ কার্বন</b>, <b>কম সক্রিয় ⟶ শুধু তাপ</b>, <b>একদম নিষ্ক্রিয় ⟶ মুক্ত অবস্থায় পাওয়া যায়</b>।</div>
+</section>
+
+<section>
+  <h2>ভাবনার প্রশ্ন 💭 (বইয়ের দলগত কাজ)</h2>
+  <div class="flip"><div class="front">Al2O3 2050°C-এ গলে। কারখানা খরচ কমাতে কী করে?</div><div class="back">গলিত <b>ক্রায়োলাইটে</b> Al2O3 দ্রবীভূত করে। মিশ্রণ অনেক কম তাপে (প্রায় 800–1000°C) গলে, তাই বিদ্যুৎ খরচ অনেক কমে। মিশ্রণ বিদ্যুৎও ভালো পরিবহন করে।</div></div>
+  <div class="flip"><div class="front">NaCl গলে 801°C-এ। এর সাথে CaCl2 মেশালে প্রায় 600°C-এ গলে। লাভ কী? সমস্যা কী?</div><div class="back"><b>লাভ:</b> কম তাপ, কম খরচ।<br><b>সমস্যা:</b> তড়িৎ বিশ্লেষণে Na-এর সাথে কিছু Ca-ও মুক্ত হতে পারে। আর অ্যানোডে বিষাক্ত <b>ক্লোরিন গ্যাস</b> বের হয়, তাই সেটা ধরে রাখা বা কাজে লাগানো জরুরি।<div class="eq">2NaCl -> 2Na + Cl2</div></div></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> সক্রিয়তা সিরিজ কী? কার্বন কোথায় বসে?<br><b>২.</b> Zn কে ZnO থেকে কার্বন দিয়ে পাওয়া যায়, কিন্তু Al কে Al2O3 থেকে কেন পাওয়া যায় না?<br><b>৩.</b> Al-এর তড়িৎ বিশ্লেষণে ক্যাথোড ও অ্যানোডের সমীকরণ লেখো।<br><b>৪.</b> ক্রায়োলাইট কেন মেশানো হয়?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> ধাতুগুলোকে সক্রিয়তার ক্রম অনুযায়ী সাজানো তালিকা: K Na Ca Mg Al (C) Zn Fe Pb (H) Cu Hg Ag Pt Au। কার্বন Al আর Zn-এর মাঝে।<br>
+    <b>২.</b> Zn কার্বনের চেয়ে কম সক্রিয়, তাই কার্বন অক্সিজেন কেড়ে নিতে পারে: <span class="eq" style="display:inline-block">ZnO + C -> Zn + CO</span>। Al কার্বনের চেয়ে বেশি সক্রিয়, অক্সিজেন ছাড়ে না, তাই তড়িৎ বিশ্লেষণ লাগে।<br>
+    <b>৩.</b> ক্যাথোড (−): <span class="eq" style="display:inline-block">4Al^3+ + 12e- -> 4Al</span><br>অ্যানোড (+): <span class="eq" style="display:inline-block">6O^2- -> 3O2 + 12e-</span><br>
+    <b>৪.</b> Al2O3-এর গলনাঙ্ক 2050°C। ক্রায়োলাইটে দ্রবীভূত করলে প্রায় 800–1000°C-এই কাজ হয়, বিদ্যুৎ খরচ কমে।
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l8', title: 'পাঠ ৮: সক্রিয়তা ও বিজারণ', color: '#db2777', next: 'lesson-09-refining-iron.html' });
+const $ = L.$;
+const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
+
+/* ---- displacement lab ---- */
+(() => {
+  const M = { Zn: { r: 3, c: '#94a3b8', n: 'জিংক' }, Fe: { r: 2, c: '#57534e', n: 'লোহা' }, Cu: { r: 1, c: '#c2410c', n: 'কপার' } };
+  const S = [['Cu', 'CuSO4', '#3b82f6'], ['Fe', 'FeSO4', '#86efac'], ['Zn', 'ZnSO4', '#f1f5f9']];
+  const after = { Zn: '#f1f5f9', Fe: '#86efac' };
+  const deposit = { Cu: '#b45309', Fe: '#1c1917' };
+  const res = {};
+  let pick = null, dip = null, busy = false;
+  const svg = $('lab');
+  Object.keys(M).forEach(m => {
+    const b = L.h('button', 'chip', `<i class="dot" style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${M[m].c}"></i> ${m} পাত`);
+    b.onclick = () => { if (busy) return; pick = m; [...$('metalBtns').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); };
+    $('metalBtns').append(b);
+  });
+  function draw() {
+    let s = '';
+    S.forEach(([sm, f, c], i) => {
+      const x = 20 + i * 115, d = dip && dip.i === i ? dip : null;
+      const liquid = d && d.t >= 1 && d.react ? L.mix(c, after[d.m], .85) : d && d.react ? L.mix(c, after[d.m], d.t * .85) : c;
+      s += `<g class="tap" data-i="${i}"><path d="M${x} 70 V200 Q${x} 210 ${x + 10} 210 H${x + 80} Q${x + 90} 210 ${x + 90} 200 V70" fill="#fff" stroke="#64748b" stroke-width="3"/><rect x="${x + 3}" y="110" width="84" height="97" fill="${liquid}" opacity=".75"/><text x="${x + 45}" y="226" text-anchor="middle" font-size="12" font-weight="700">${f}</text>`;
+      if (d) {
+        const y = 20 + Math.min(d.t * 3, 1) * 60;
+        s += `<rect x="${x + 33}" y="${y}" width="24" height="110" rx="3" fill="${M[d.m].c}" stroke="#0005"/>`;
+        if (d.react && d.t > .3) for (let k = 0; k < 14; k++) s += `<circle cx="${x + 35 + (k * 7 % 20)}" cy="${y + 60 + (k * 13 % 48)}" r="${2 + Math.min(1, d.t) * 2}" fill="${deposit[sm]}"/>`;
+        s += `<text x="${x + 45}" y="${y - 4}" text-anchor="middle" font-size="12" font-weight="700">${d.m}</text>`;
+      }
+      s += '</g>';
+    });
+    svg.innerHTML = s;
+  }
+  function grid() {
+    let g = '<div class="hd">পাত ↓ / দ্রবণ →</div>' + S.map(s => `<div class="hd">${s[1]}</div>`).join('');
+    Object.keys(M).forEach(m => { g += `<div class="hd">${m}</div>` + S.map(([sm]) => `<div>${sm === m ? '—' : res[m + sm] == null ? '❔' : res[m + sm] ? '✅ বিক্রিয়া' : '❌ কিছু না'}</div>`).join(''); });
+    $('labGrid').innerHTML = g;
+  }
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('[data-i]');
+    if (!g || busy) return;
+    if (!pick) { L.bad(); L.say($('labOut'), 'আগে উপর থেকে একটি ধাতুর পাত বাছো।', 'warn'); return; }
+    const i = +g.dataset.i, sm = S[i][0];
+    if (sm === pick) { L.say($('labOut'), `${pick} পাত নিজের লবণ ${S[i][1]}-এ ডোবালে কিছুই হয় না। অন্য বিকার বাছো।`, 'info'); return; }
+    busy = true; L.pop();
+    const react = M[pick].r > M[sm].r;
+    dip = { i, m: pick, t: 0, react };
+    const t0 = performance.now();
+    (function anim(now) {
+      dip.t = (now - t0) / 1800; draw();
+      if (dip.t < 1.2) return requestAnimationFrame(anim);
+      busy = false; res[pick + sm] = react; grid();
+      if (react) { L.good(); L.say($('labOut'), `✅ <b>${pick}</b> পাতের গায়ে ${sm === 'Cu' ? 'লালচে-বাদামি কপারের' : 'কালচে লোহার'} আস্তরণ পড়ল! দ্রবণের রং ফিকে হলো।<div class="eq">${pick} + ${S[i][1]} -> ${pick}SO4 + ${sm}</div>${pick} বেশি সক্রিয়, তাই সে ইলেকট্রন দিয়ে ${sm}^2+-কে সরিয়ে নিজে দ্রবণে গেল। (${pick} জারিত, ${sm}^2+ বিজারিত)`, 'good'); }
+      else { L.tone([260, 220], 'triangle', .12, .08); L.say($('labOut'), `❌ কিছুই হলো না। ${pick} তো ${sm}-এর চেয়ে <b>কম সক্রিয়</b>, তাই ${sm}-কে সরাতে পারে না।`, 'bad'); }
+      if (Object.keys(res).length === 6 && !svg.dataset.won) { svg.dataset.won = 1; L.win('lab'); $('labQ').hidden = false; }
+    })(t0);
+  });
+  draw(); grid();
+  L.quiz($('labQ'), [['টেবিল দেখে বলো: সবচেয়ে সক্রিয় কে?', ['Zn', 'Fe', 'Cu'], 'Zn দুটোকেই সরাল, Cu কাউকেই না। তাই Zn > Fe > Cu।'], ['সবচেয়ে কম সক্রিয় কে?', ['Cu', 'Fe', 'Zn'], 'Cu কারও জায়গা নিতে পারল না।']], 'labq');
+})();
+
+/* ---- chant + ladder ---- */
+const SERIES = [
+  ['K', 'পটাশিয়াম', 'কে'], ['Na', 'সোডিয়াম', 'না'], ['Ca', 'ক্যালসিয়াম', 'কাঁদে'], ['Mg', 'ম্যাগনেসিয়াম', 'মা?'], ['Al', 'অ্যালুমিনিয়াম', 'আলো'],
+  ['Zn', 'জিংক', 'জ্বেলে'], ['Fe', 'আয়রন (লোহা)', 'ফেরে'], ['Pb', 'লেড (সীসা)', 'পাখি,'], ['Cu', 'কপার (তামা)', 'কুহু'], ['Hg', 'মার্কারি (পারদ)', 'হায়!'],
+  ['Ag', 'সিলভার (রুপা)', 'আগে'], ['Pt', 'প্লাটিনাম', 'পাতা'], ['Au', 'গোল্ড (সোনা)', 'অঙ্কুর']
+];
+(() => {
+  const seen = new Set();
+  SERIES.forEach(([sym, name, word], i) => {
+    const b = L.h('button', null, `${word}<small>?</small>`);
+    b.onclick = () => {
+      b.innerHTML = `${word}<small>${sym}</small>`; b.classList.add('on'); L.tone([400 + i * 40], 'sine', .1, .1);
+      seen.add(i);
+      L.say($('chantOut'), `<b>${word}</b> ⟶ <b>${sym}</b> = ${name}`, 'info');
+      if (seen.size === SERIES.length) { L.win('chant'); L.say($('chantOut'), '🎉 পুরো ছড়া: <b>"কে না কাঁদে মা? আলো জ্বেলে ফেরে পাখি, কুহু হায়! আগে পাতা অঙ্কুর।"</b><br>K Na Ca Mg Al Zn Fe Pb Cu Hg Ag Pt Au', 'good'); }
+    };
+    $('chant').append(b);
+  });
+  const zone = i => i <= 4 ? ['#fecdd3', '⚡ তড়িৎ বিশ্লেষণ'] : i <= 8 ? ['#e5e7eb', '⚫ কার্বন বিজারণ'] : i === 9 ? ['#fde68a', '🔥 শুধু তাপ'] : ['#fef9c3', '✨ মুক্ত অবস্থায়'];
+  const info = {
+    K: 'পানির সাথে প্রচণ্ড বিক্রিয়া করে আগুন ধরে যায়! কেরোসিনে ডুবিয়ে রাখা হয়।', Na: 'পানিতে দিলে ছোটাছুটি করে বিক্রিয়া করে। কেরোসিনে রাখা হয়।', Ca: 'পানির সাথে বিক্রিয়া করে।', Mg: 'উজ্জ্বল সাদা আলোয় জ্বলে।',
+    Al: 'খুব সক্রিয়, কিন্তু গায়ে পাতলা অক্সাইডের আবরণ পড়ে নিজেকে রক্ষা করে। তাই হাঁড়ি-পাতিল টেকে।', Zn: 'কার্বন দিয়ে বিজারণ করা যায় (অনেক তাপে)।', Fe: 'মরিচা পড়ে। মাত্রা ব্লাস্ট ফার্নেসে কার্বন দিয়ে পাওয়া যায় (পাঠ ৯)।', Pb: 'PbO + C -> Pb + CO',
+    Cu: 'কম সক্রিয়, তাই বৈদ্যুতিক তারে ব্যবহার হয়, সহজে ক্ষয় হয় না।', Hg: 'একমাত্র তরল ধাতু! HgS শুধু বাতাসে গরম করলেই পারদ পাওয়া যায়।', Ag: 'প্রায় নিষ্ক্রিয়, গয়নায় ব্যবহার।', Pt: 'খুব নিষ্ক্রিয়, মুক্ত অবস্থায় পাওয়া যায়।', Au: 'সবচেয়ে নিষ্ক্রিয়! হাজার বছরেও চকচকে থাকে। মুক্ত অবস্থায় পাওয়া যায়।',
+    C: 'কার্বন ধাতু নয়, কিন্তু তুলনার জন্য তালিকায় বসানো হয়। এর নিচের ধাতুর অক্সাইড থেকে কার্বন অক্সিজেন কেড়ে নিতে পারে।', H: 'হাইড্রোজেনও তুলনার জন্য। এর উপরের ধাতু লঘু এসিড থেকে H2 গ্যাস বের করতে পারে।'
+  };
+  const rows = [];
+  SERIES.forEach(([sym], i) => { rows.push([sym, i]); if (sym === 'Al') rows.push(['C', -1]); if (sym === 'Pb') rows.push(['H', -2]); });
+  let s = `<defs><linearGradient id="arr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#db2777"/><stop offset="1" stop-color="#fbcfe8"/></linearGradient></defs><rect x="8" y="10" width="14" height="400" rx="7" fill="url(#arr)"/><text x="30" y="22" font-size="11" font-weight="700" fill="#be185d">বেশি সক্রিয়</text><text x="30" y="408" font-size="11" font-weight="700" fill="#be185d">কম সক্রিয়</text>`;
+  rows.forEach(([sym, i], r) => {
+    const y = 14 + r * 26.5;
+    const special = i < 0;
+    const [bg, label] = special ? ['#1f2937', ''] : zone(i);
+    s += `<g class="rung tap" data-s="${sym}"><rect x="100" y="${y}" width="${special ? 120 : 160}" height="22" rx="11" fill="${bg}" stroke="#0002"/><text x="${special ? 160 : 180}" y="${y + 16}" text-anchor="middle" font-size="14" font-weight="700" fill="${special ? '#fff' : '#111'}">${sym}${special ? (sym === 'C' ? ' (কার্বন)' : ' (হাইড্রোজেন)') : ''}</text></g>`;
+  });
+  [[0, 4, '#fecdd3', '⚡ বিদ্যুৎ'], [5, 8, '#e5e7eb', '⚫ কার্বন'], [9, 9, '#fde68a', '🔥 তাপ'], [10, 12, '#fef9c3', '✨ মুক্ত']].forEach(([a, b, c, t]) => {
+    const ra = rows.findIndex(r => r[1] === a), rb = rows.findIndex(r => r[1] === b);
+    const y1 = 14 + ra * 26.5, y2 = 14 + rb * 26.5 + 22;
+    s += `<rect x="268" y="${y1}" width="86" height="${y2 - y1}" rx="8" fill="${c}" stroke="#0002"/><text x="311" y="${(y1 + y2) / 2 + 5}" text-anchor="middle" font-size="12" font-weight="700">${t}</text>`;
+  });
+  $('lad').innerHTML = s;
+  const tapped = new Set();
+  $('lad').addEventListener('click', e => {
+    const g = e.target.closest('[data-s]'); if (!g) return;
+    const sym = g.dataset.s, row = SERIES.find(x => x[0] === sym);
+    L.pop(); tapped.add(sym);
+    L.say($('ladOut'), `<b>${sym}${row ? ' = ' + row[1] : ''}</b>: ${info[sym]}`, sym === 'C' || sym === 'H' ? 'warn' : 'info');
+    if (tapped.size >= 8 && !$('lad').dataset.won) { $('lad').dataset.won = 1; L.win('ladder'); }
+  });
+})();
+
+L.order($('ord'), { key: 'order', items: ['K পটাশিয়াম', 'Na সোডিয়াম', 'Mg ম্যাগনেসিয়াম', 'Al অ্যালুমিনিয়াম', 'Zn জিংক', 'Fe লোহা', 'Cu তামা', 'Ag রুপা', 'Au সোনা'] });
+
+/* ---- tug of war ---- */
+(() => {
+  const OX = { ZnO: ['Zn', 1, 'ZnO + C -> Zn + CO'], FeO: ['Fe', 1, 'FeO + C -> Fe + CO'], PbO: ['Pb', 1, 'PbO + C -> Pb + CO'], CuO: ['Cu', 1, 'CuO + C -> Cu + CO'], MgO: ['Mg', 0], Al2O3: ['Al', 0] };
+  const svg = $('tug'), got = new Set();
+  let ox = null, off = 0, over = false;
+  Object.keys(OX).forEach(k => {
+    const b = L.h('button', 'chip', k);
+    b.onclick = () => { ox = k; off = 0; over = false; [...$('tugBtns').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); draw(); L.say($('tugOut'), `কার্বন বনাম ${OX[k][0]}। অক্সিজেন কে পাবে? 💪 টানো চাপতে থাকো!`, 'info'); };
+    $('tugBtns').append(b);
+  });
+  function draw() {
+    const m = ox ? OX[ox][0] : '?';
+    let s = `<rect x="0" y="130" width="360" height="40" fill="#bbf7d0"/><line x1="180" y1="128" x2="180" y2="170" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>`;
+    s += `<g style="transform:translateX(${off}px);transition:transform .25s"><line x1="70" y1="100" x2="290" y2="100" stroke="#a16207" stroke-width="6"/>${L.ball('O', 180, 100, 18)}${L.ball('C', 60, 100, 24)}${ox ? L.ball(m, 300, 100, 24) : ''}</g>`;
+    s += `<text x="60" y="150" text-anchor="middle" font-size="12" font-weight="700">কার্বন</text><text x="300" y="150" text-anchor="middle" font-size="12" font-weight="700">${ox ? m : ''}</text>`;
+    svg.innerHTML = s;
+  }
+  const pull = () => {
+    if (!ox) { L.bad(); L.say($('tugOut'), 'আগে একটি অক্সাইড বাছো।', 'warn'); return; }
+    if (over) return;
+    const [m, win, eq] = OX[ox];
+    off += win ? -16 : 14; L.tone([win ? 330 : 200], 'square', .06, .05); draw();
+    if (Math.abs(off) >= 80) {
+      over = true; got.add(ox);
+      if (win) { L.good(); L.say($('tugOut'), `🎉 কার্বন জিতল! ${m} কার্বনের <b>নিচে</b>, তাই অক্সিজেন ছেড়ে দিল।<div class="eq">${eq}</div>`, 'good'); }
+      else { L.bad(); L.say($('tugOut'), `😤 যত টানোই, ${m} জিতল! ${m} কার্বনের <b>উপরে</b>, অক্সিজেনকে শক্ত করে ধরে রাখে। ${m}-এর জন্য লাগে <b>তড়িৎ বিশ্লেষণ</b>।`, 'bad'); }
+      $('tugGot').innerHTML = Object.keys(OX).map(k => `<span class="pill ${got.has(k) ? 'done' : ''}">${got.has(k) ? (OX[k][1] ? '⚫' : '⚡') : '⬜'} ${k}</span>`).join('');
+      if (got.size === 6 && !svg.dataset.won) { svg.dataset.won = 1; L.win('tug'); }
+    }
+  };
+  $('pull').onclick = pull;
+  svg.addEventListener('click', pull);
+  draw();
+})();
+
+/* ---- matchstick-charcoal PbO ---- */
+(() => {
+  const svg = $('match');
+  let stage = 0, heat = 0, frame = 0, burn = 0;
+  // stage 0 = fresh stick, 1 = burnt to charcoal, 2 = wet, 3 = PbO coated, 4 = heating in burner, 5 = lead beads, 6 = found under lens
+  function step() {
+    frame++;
+    if (stage === 0 && burn > 0) burn = Math.min(1, burn + .01);
+    if (stage === 4 && heat > 0 && heat < 1) heat = Math.max(.01, heat - .0015);
+    const p = Math.min(1, heat);
+    const hot = stage === 4 || stage === 5, tipX = hot ? 250 : 220;
+    let s = '';
+    if (stage === 6) s += `<rect x="40" y="40" width="280" height="140" rx="6" fill="#fff" stroke="#cbd5e1"/>`;
+    if (stage < 6) s += `<rect x="190" y="150" width="40" height="40" rx="4" fill="#475569"/><text x="210" y="198" text-anchor="middle" font-size="10" fill="#fff">বার্নার</text>`;
+    if (stage < 6) s += `<path d="M200 150 Q210 ${120 - p * 20 - Math.sin(frame * .3) * 3} 220 150 Z" fill="${p > .5 ? '#60a5fa' : '#fb923c'}" opacity=".9"/>`;
+    s += `<g style="transform:rotate(${hot ? 18 : 0}deg);transform-origin:60px 100px;transition:transform .5s">`;
+    s += `<rect x="40" y="95" width="${tipX - 50}" height="10" rx="3" fill="#d6a46b"/>`;
+    const head = stage === 0 ? L.mix('#dc2626', '#111827', burn) : '#111827';
+    s += `<ellipse cx="${tipX - 4}" cy="100" rx="14" ry="9" fill="${head}"/>`;
+    if (stage === 0 && burn > 0 && burn < 1) s += `<path d="M${tipX + 4} 100 q10 -20 0 -34 q-8 14 -10 6 z" fill="#f97316"/>`;
+    if (stage >= 2) s += `<ellipse cx="${tipX - 4}" cy="100" rx="15" ry="10" fill="#60a5fa" opacity=".35"/>`;
+    if (stage >= 3 && stage < 5) s += `<ellipse cx="${tipX - 4}" cy="100" rx="15" ry="10" fill="${L.mix('#facc15', '#9ca3af', p)}"/>`;
+    if (stage >= 5) for (let i = 0; i < 5; i++) s += `<circle cx="${tipX - 12 + i * 5}" cy="${96 + (i % 2) * 7}" r="3.5" fill="#d1d5db" stroke="#475569"/><circle cx="${tipX - 13 + i * 5}" cy="${95 + (i % 2) * 7}" r="1" fill="#fff"/>`;
+    s += '</g>';
+    if (stage === 2) s += `<text x="300" y="80" font-size="26">💧</text>`;
+    if (stage === 3) s += `<text x="290" y="80" font-size="12" font-weight="700" fill="#a16207">PbO 🟡</text>`;
+    if (stage === 6) s += `<circle cx="214" cy="100" r="30" fill="#e0f2fe" opacity=".45" stroke="#334155" stroke-width="4"/><path d="M235 121 L262 148" stroke="#334155" stroke-width="7"/>`;
+    svg.innerHTML = s;
+    $('heatBar').style.width = Math.round(stage >= 5 ? 100 : stage === 4 ? p * 100 : 0) + '%';
+  }
+  const say = (t, k = 'info') => L.say($('matchOut'), t, k);
+  svg.addEventListener('click', () => {
+    if (stage === 0) { if (burn > 0) return; burn = .01; L.tone([300, 200], 'sawtooth', .08, .05); say('🔥 কাঠি পুড়ছে... মাথাটা কয়লা (কার্বন) হয়ে যাচ্ছে।'); setTimeout(() => { stage = 1; say('ধাপ ২: পোড়া, কয়লা হয়ে যাওয়া অংশটা <b>পানিতে ভেজাও</b>। 👆 চাপ দাও।'); }, 1700); }
+    else if (stage === 1) { stage = 2; L.pop(); say('ধাপ ৩: ভেজা মাথায় একটু <b>লেড অক্সাইড</b> লাগাও। 👆 চাপ দাও।'); }
+    else if (stage === 2) { stage = 3; L.pop(); say('ধাপ ৪: লেড অক্সাইড লাগানো মাথাটা <b>বার্নারের আগুনে</b> ধরো। 👆 চাপ দাও।'); }
+    else if (stage === 3) { stage = 4; heat = .01; L.pop(); say('🔥 আগুনে ধরা হলো! 👆 বারবার চাপ দিয়ে তাপ বাড়াও।'); }
+    else if (stage === 4) {
+      heat += .12; L.tone([200 + heat * 300], 'sawtooth', .05, .03);
+      if (heat >= 1) { heat = 1; stage = 5; L.good(); say('✨ উজ্জ্বল <b>ধূসর গলিত লেডের ছোট্ট বিন্দু</b> তৈরি হলো! ধাপ ৫: ঠান্ডা করে সাদা কাগজে রেখে <b>আতসি কাচ</b> দিয়ে খোঁজো। 👆 চাপ দাও।'); }
+      else say('তাপ: ' + Math.round(heat * 100) + '%');
+    }
+    else if (stage === 5) { stage = 6; L.win('match'); say('🎉 আতসি কাচে চকচকে লেডের কণা দেখা যাচ্ছে! কাঠির কয়লার কার্বন PbO থেকে অক্সিজেন কেড়ে নিল।<div class="eq">PbO + C -D-> Pb + CO</div>(লেড না পেলে বইয়ে বলা আছে ii–v ধাপ আবার করতে।)', 'good'); }
+  });
+  loopIf(svg, step);
+})();
+
+/* ---- Al electrolysis ---- */
+(() => {
+  const svg = $('al');
+  let cryo = false, T = 500, running = false, t = 0, pool = 0, ions = [], bubbles = [], frame = 0, used = 0, best = null;
+  const mp = () => cryo ? 850 : 2050;
+  $('cryo').onclick = () => { if (running) return; cryo = !cryo; $('cryo').textContent = '🧂 ক্রায়োলাইট: ' + (cryo ? 'মেশানো হয়েছে' : 'নেই'); $('cryo').classList.toggle('on', cryo); L.pop(); L.say($('alOut'), cryo ? 'ক্রায়োলাইট (Na3AlF6) মেশানো হলো। এখন মিশ্রণ অনেক কম তাপে গলবে!' : 'ক্রায়োলাইট সরানো হলো। গলনাঙ্ক আবার 2050°C।', 'info'); };
+  const setT = () => { T = +$('alT').value; $('alTv').textContent = T + '°C'; }; $('alT').oninput = setT; setT();
+  function spawn() { ions = []; for (let i = 0; i < 10; i++) ions.push({ q: '+', x: 70 + Math.random() * 220, y: 160 + Math.random() * 60 }); for (let i = 0; i < 14; i++) ions.push({ q: '-', x: 70 + Math.random() * 220, y: 160 + Math.random() * 60 }); }
+  spawn();
+  $('alRun').onclick = () => {
+    if (running) return;
+    if (T < mp()) { L.bad(); L.say($('alOut'), `❄️ মিশ্রণ এখনো <b>কঠিন</b> (গলে ${mp()}°C-এ)। কঠিন অবস্থায় আয়নগুলো নড়তে পারে না, তাই বিদ্যুৎ চলে না। তাপ বাড়াও${cryo ? '' : ' বা অন্য কোনো বুদ্ধি খোঁজো'}।`, 'warn'); return; }
+    running = true; t = 0; pool = 0; bubbles = []; spawn(); L.pop();
+    L.say($('alOut'), '⚡ বিদ্যুৎ চলছে... আয়নগুলো কোথায় যাচ্ছে দেখো!', 'info');
+  };
+  function finish() {
+    running = false;
+    const cost = Math.round(T / 20);
+    $('bill').hidden = false; $('bill').className = 'box ' + (cost <= 55 ? 'good' : 'warn');
+    $('bill').innerHTML = `💡 বিদ্যুৎ বিল: ${'💸'.repeat(Math.max(1, Math.round(cost / 15)))} (${cost} একক)`;
+    if (!cryo) { L.good(); L.say($('alOut'), '✅ অ্যালুমিনিয়াম পেলে! কিন্তু 2050°C ধরে রাখতে <b>অনেক বিদ্যুৎ খরচ</b>। 💡 এমন কিছু মেশাও যাতে কম তাপেই গলে।', 'warn'); }
+    else if (T > 1100) { L.good(); L.say($('alOut'), '✅ অ্যালুমিনিয়াম পেলে! তবে ক্রায়োলাইট থাকলে এত তাপ লাগে না। তাপ কমিয়ে (প্রায় 850–1000°C) আবার চেষ্টা করো, বিল কমবে।', 'warn'); }
+    else { L.say($('alOut'), '🎉 দারুণ! ক্রায়োলাইটের জন্য কম তাপে, কম খরচে অ্যালুমিনিয়াম পেলে। কারখানাতেও ঠিক এভাবেই হয়।', 'good'); if (!svg.dataset.won) { svg.dataset.won = 1; L.win('al'); } }
+  }
+  function step() {
+    frame++;
+    const molten = T >= mp();
+    if (running) {
+      t++;
+      ions.forEach(n => {
+        if (n.done) return;
+        if (n.q === '+') { n.y += .7; n.x += Math.sin(frame * .1 + n.y) * .3; if (n.y > 232) { n.done = true; pool = Math.min(14, pool + 1.2); } }
+        else { const ax = n.x < 180 ? 120 : 240; n.x += (ax - n.x) * .02; n.y -= .7; if (n.y < 152) { n.done = true; bubbles.push({ x: n.x, y: 150 }); } }
+      });
+      if (t > 260) finish();
+    }
+    bubbles.forEach(b => { b.y -= 1; }); bubbles = bubbles.filter(b => b.y > 118);
+    const melt = molten ? L.mix('#fb923c', '#fde047', Math.min(1, (T - mp()) / 600)) : '#e2e8f0';
+    let s = `<rect x="30" y="110" width="300" height="160" rx="10" fill="#475569"/><rect x="42" y="118" width="276" height="140" rx="6" fill="#111827"/><rect x="50" y="130" width="260" height="${120 - pool}" fill="${melt}" opacity="${molten ? .85 : 1}"/>`;
+    if (!molten) for (let i = 0; i < 40; i++) s += `<rect x="${55 + (i * 37 % 250)}" y="${135 + (i * 17 % 105)}" width="6" height="6" fill="#cbd5e1" transform="rotate(30 ${58 + (i * 37 % 250)} ${138 + (i * 17 % 105)})"/>`;
+    if (pool > 0) s += `<rect x="50" y="${250 - pool}" width="260" height="${pool}" fill="#d1d5db"/><text x="180" y="${248}" text-anchor="middle" font-size="10" font-weight="700">গলিত Al</text>`;
+    [100, 220].forEach(x => { s += `<rect x="${x}" y="60" width="40" height="${95 - (running ? t / 60 : 0)}" fill="#1f2937" stroke="#9ca3af"/><text x="${x + 20}" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#fca5a5">+</text>`; });
+    s += `<path d="M120 60 V30 H240 V60" fill="none" stroke="#dc2626" stroke-width="3"/><rect x="150" y="14" width="60" height="26" rx="4" fill="#fbbf24" stroke="#92400e"/><text x="180" y="32" text-anchor="middle" font-size="12" font-weight="700">ব্যাটারি</text><path d="M30 200 H10 V22 H150" fill="none" stroke="#2563eb" stroke-width="3"/>`;
+    s += `<text x="14" y="214" font-size="16" font-weight="700" fill="#2563eb">−</text><text x="180" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">কার্বন আস্তরণ = ক্যাথোড (−)</text><text x="180" y="54" text-anchor="middle" font-size="10" font-weight="700">কার্বন অ্যানোড (+)</text>`;
+    if (molten) ions.forEach(n => { if (!n.done) s += `<circle cx="${n.x}" cy="${n.y}" r="6" fill="${n.q === '+' ? '#ec4899' : '#38bdf8'}" stroke="#fff"/><text x="${n.x}" y="${n.y + 3.5}" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">${n.q === '+' ? 'Al' : 'O'}</text>`; });
+    bubbles.forEach(b => { s += `<circle cx="${b.x}" cy="${b.y}" r="4" fill="none" stroke="#fff" stroke-width="1.5"/>`; });
+    s += `<text x="180" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="${molten ? '#16a34a' : '#64748b'}">${molten ? 'গলিত ✓' : 'কঠিন'} · গলনাঙ্ক ${mp()}°C</text>`;
+    s += `<g font-size="11"><circle cx="282" cy="66" r="5" fill="#ec4899"/><text x="290" y="70">Al^3+</text><circle cx="282" cy="86" r="5" fill="#38bdf8"/><text x="290" y="90">O^2-</text></g>`;
+    svg.innerHTML = s;
+  }
+  loopIf(svg, step);
+})();
+
+L.steps($('alSteps'), [
+  { label: '১. গলিত Al2O3 ভেঙে আয়ন হয়', text: 'গলিত অবস্থায় অ্যালুমিনিয়াম অক্সাইড আয়নে ভাগ হয়ে যায়:<div class="eq">2Al2O3 -> 4Al^3+ + 6O^2-</div>' },
+  { label: '২. ক্যাথোডে (−) কী হয়?', text: 'ধনাত্মক Al^3+ যায় ঋণাত্মক ক্যাথোডে। সেখানে ইলেকট্রন <b>নেয়</b> ⟶ বিজারণ (মনে আছে? বি-পে = বিজারণ পায়)<div class="eq">4Al^3+ + 12e- -> 4Al</div>' },
+  { label: '৩. অ্যানোডে (+) কী হয়?', text: 'ঋণাত্মক O^2- যায় ধনাত্মক অ্যানোডে। সেখানে ইলেকট্রন <b>দেয়</b> ⟶ জারণ (জা-হা = জারণ হারায়)<div class="eq">6O^2- -> 3O2 + 12e-</div>' },
+  { label: '৪. সব মিলিয়ে', text: '12টি ইলেকট্রন দেওয়া = 12টি নেওয়া। ✅ দুই পাশ মিলে গেল!<div class="eq">2Al2O3 -> 4Al + 3O2</div>' }
+], 'alsteps');
+
+/* ---- HgS ---- */
+(() => {
+  const svg = $('hg');
+  let st = 0;
+  function draw() {
+    let s = `<path d="M40 60 H230 Q260 60 260 90 Q260 120 230 120 H40 Z" fill="#f8fafc" stroke="#64748b" stroke-width="3"/><path d="M260 90 H310 V140" fill="none" stroke="#64748b" stroke-width="6"/><path d="M290 140 H330 V165 H290 Z" fill="#e0f2fe" stroke="#64748b" stroke-width="2"/>`;
+    if (st >= 1) s += `<text x="80" y="155" font-size="22">🔥🔥🔥</text><text x="20" y="54" font-size="11" fill="#0369a1" font-weight="700">💨 বাতাস</text>`;
+    const red = st === 0 ? 22 : st === 1 ? 14 : 2;
+    for (let i = 0; i < red; i++) s += `<circle cx="${70 + (i * 23 % 150)}" cy="${108 - (i * 7 % 14)}" r="5" fill="#b91c1c"/>`;
+    if (st >= 1 && st < 2) for (let i = 0; i < 8; i++) s += `<circle cx="${80 + (i * 19 % 120)}" cy="${100 - (i * 5 % 10)}" r="5" fill="#f97316"/>`;
+    if (st >= 1) s += `<text x="160" y="50" font-size="11" font-weight="700" fill="#a16207">SO2 ↑</text>`;
+    if (st >= 2) for (let i = 0; i < 6; i++) s += `<circle cx="${296 + (i * 9 % 30)}" cy="${158 - (i % 2) * 6}" r="4" fill="#cbd5e1" stroke="#64748b"/>`;
+    if (st >= 2) s += `<text x="310" y="130" text-anchor="middle" font-size="11" font-weight="700">পারদ 💧</text>`;
+    s += `<text x="150" y="80" text-anchor="middle" font-size="11" font-weight="700">${['লাল সিনেবার HgS', 'HgS + HgO', 'পারদ বাষ্প হয়ে বেরিয়ে ঠান্ডা হলো'][st]}</text>`;
+    svg.innerHTML = s;
+  }
+  L.steps($('hgSteps'), [
+    { label: '🔥 বাতাসে গরম করো', run: () => { st = 1; draw(); }, text: 'সিনেবারের একাংশ জারিত হয়ে মারকিউরিক অক্সাইড হয়:<div class="eq">2HgS + 3O2 -D-> 2HgO + 2SO2</div>' },
+    { label: '🔥 আরও গরম করো', run: () => { st = 2; draw(); }, text: 'তৈরি হওয়া HgO বাকি HgS-এর সাথে বিক্রিয়া করে <b>পারদ</b> দেয়। আলাদা কোনো বিজারক লাগল না!<div class="eq">2HgO + HgS -D-> 3Hg + SO2</div>' }
+  ], 'hg', () => { st = 0; draw(); });
+  draw();
+})();
+
+L.sort($('sortM'), {
+  key: 'sort',
+  buckets: [['e', '⚡ তড়িৎ বিশ্লেষণ', '#db2777'], ['c', '⚫ কার্বন বিজারণ', '#374151'], ['h', '🔥 শুধু তাপ', '#d97706'], ['f', '✨ মুক্ত অবস্থায়', '#ca8a04']],
+  items: [
+    ['Al2O3 থেকে Al', 'e', 'Al কার্বনের উপরে।'], ['NaCl থেকে Na', 'e', 'Na খুব সক্রিয়।'], ['MgCl2 থেকে Mg', 'e', 'Mg কার্বনের উপরে।', 'মই দেখো: Mg কোথায়?'],
+    ['ZnO থেকে Zn', 'c', 'Zn কার্বনের নিচে।'], ['PbO থেকে Pb', 'c', 'দিয়াশলাইয়ের পরীক্ষা মনে আছে?'], ['Fe2O3 থেকে Fe', 'c', 'ব্লাস্ট ফার্নেসে কার্বন দিয়ে।'],
+    ['HgS থেকে Hg', 'h', 'স্ববিজারণ।'], ['সোনা (Au)', 'f', 'নিষ্ক্রিয়, মুক্ত অবস্থায় পাওয়া যায়।'], ['প্লাটিনাম (Pt)', 'f', 'নিষ্ক্রিয়।']
+  ]
+});
+
+L.quiz($('quiz'), [
+  ['সক্রিয়তা সিরিজে কার্বনের অবস্থান কোথায়?', ['Al ও Zn-এর মাঝে', 'K-এর উপরে', 'Au-এর নিচে', 'Cu ও Hg-এর মাঝে'], 'K Na Ca Mg Al (C) Zn Fe ...'],
+  ['CuSO4 দ্রবণে লোহার পেরেক রাখলে কী হবে?', ['পেরেকে কপারের আস্তরণ পড়বে', 'কিছুই হবে না', 'পেরেক সোনা হয়ে যাবে'], 'Fe বেশি সক্রিয়, Cu-কে সরিয়ে দেয়।'],
+  ['কোন ধাতু কার্বন বিজারণে নিষ্কাশন করা হয়?', ['Zn', 'Na', 'Al', 'K'], 'Zn কার্বনের নিচে। (বইয়ের প্রশ্ন ১০)'],
+  ['Al2O3-এর গলনাঙ্ক কত?', ['2050°C', '1100°C', '801°C', '100°C'], 'তাই ক্রায়োলাইট মেশানো হয়। (বইয়ের প্রশ্ন ৯)'],
+  ['Al-এর তড়িৎ বিশ্লেষণে ক্যাথোডে কী জমা হয়?', ['অ্যালুমিনিয়াম', 'অক্সিজেন', 'কার্বন'], 'Al^3+ ক্যাথোডে গিয়ে ইলেকট্রন নিয়ে Al হয়।'],
+  ['4Al^3+ + ?e- -> 4Al; ? কত?', ['12', '3', '4', '6'], '4 × 3 = 12টি চার্জ, তাই 12টি ইলেকট্রন।'],
+  ['অ্যানোডে O^2- কী করে?', ['ইলেকট্রন দিয়ে O2 হয় (জারণ)', 'ইলেকট্রন নেয় (বিজারণ)', 'কিছু করে না'], '6O^2- -> 3O2 + 12e-'],
+  ['সিনেবার থেকে পারদ পেতে কী লাগে?', ['শুধু বাতাসে তাপ', 'বিদ্যুৎ', 'কার্বন'], 'স্ববিজারণ: 2HgO + HgS -> 3Hg + SO2'],
+  ['কোন ধাতু প্রকৃতিতে মুক্ত অবস্থায় পাওয়া যায়?', ['সোনা', 'সোডিয়াম', 'অ্যালুমিনিয়াম'], 'সোনা সবচেয়ে নিষ্ক্রিয়।']
+], 'quiz');
+</script>
+</body>
+</html>

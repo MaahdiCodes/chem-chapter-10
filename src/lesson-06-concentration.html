@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৬: ধাতু নিষ্কাশন ১: চূর্ণন ও ঘনীকরণ</title>
+<!--#common-->
+<style>
+  .jaw{transition:transform .25s}
+  .drum{transform-origin:180px 130px}
+  .drum.spin{animation:spin .5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:.9rem}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;margin-right:3px}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>খনি থেকে চকচকে ধাতু: ৫টি ধাপ 🏭</h2>
+  <p>খনি থেকে যে পাথর তোলা হয়, তাতে ধাতু থাকে <b>যৌগ</b> হিসেবে (অক্সাইড, সালফাইড, কার্বনেট...)। সাথে মেশানো থাকে বালি-মাটি, যাকে বলে <b>খনিজমল</b> বা অপদ্রব্য।</p>
+  <div class="flip"><div class="front">সোনা বা প্লাটিনামের বেলায়?</div><div class="back">এরা প্রায় <b>নিষ্ক্রিয়</b>, কারও সাথে সহজে বিক্রিয়া করে না। তাই প্রকৃতিতে <b>বিশুদ্ধ অবস্থায়</b> পাওয়া যায়। বাকি ধাতুগুলো যৌগ হয়ে থাকে।</div></div>
+  <p>যৌগ থেকে ধাতু বের করার কাজকে বলে <b>ধাতু নিষ্কাশন</b>। ধাপগুলো ঠিক ক্রমে সাজাও (আন্দাজ করো!):</p>
+  <div id="ord"></div>
+  <div class="box info">📌 সব ধাপ সব ধাতুর জন্য লাগে না। ধাতুর ধর্ম দেখে ঠিক করা হয় কোনগুলো লাগবে। এই পাঠে প্রথম দুটি ধাপ।</div>
+</section>
+
+<section>
+  <h2>ধাপ ১: চূর্ণ-বিচূর্ণ করা 🔨</h2>
+  <p>খনি থেকে আসে বড় শক্ত পাথর। প্রথমে <b>জো ক্রাশার</b> (চোয়ালের মতো যন্ত্র) ছোট টুকরা করে, তারপর <b>বল ক্রাশার</b> (ঘুরন্ত ড্রামে লোহার বল) মিহি পাউডার বানায়।</p>
+  <p class="tip">👆 পাথরে বা বোতামে চাপ দাও</p>
+  <svg id="crush" viewBox="0 0 360 230" aria-label="ক্রাশার"></svg>
+  <div class="row"><button class="fill" id="crushBtn"></button><button id="crushReset">↺ আবার</button></div>
+  <div class="box" id="crushOut"></div>
+  <div class="flip"><div class="front">গুঁড়া করার দরকার কী?</div><div class="back">ছোট দানা হলে খনিজমল আলাদা করা সহজ হয়, আর বিক্রিয়াও দ্রুত হয়। (আস্ত আলুর চেয়ে কুচি করা আলু তাড়াতাড়ি সেদ্ধ হয়!)</div></div>
+</section>
+
+<section>
+  <h2>ধাপ ২: ঘনীকরণ = খনিজমল সরানো 🧹</h2>
+  <p>পাউডারেও আকরিকের সাথে বালি-মাটি মেশানো থাকে। এগুলো সরিয়ে <b>বিশুদ্ধ আকরিক</b> পাওয়ার পদ্ধতিকে বলে <b>আকরিকের ঘনীকরণ</b>। (ঠিক যেমন চাল থেকে কাঁকর বাছা!)</p>
+  <p>পদ্ধতি চার রকম। প্রতিটিতে একটা <b>পার্থক্য</b> কাজে লাগানো হয়:</p>
+  <div class="cards">
+    <div class="flip"><div class="front">💧 হাইড্রোলাইটিক</div><div class="back">আকরিক <b>ভারী</b>, খনিজমল <b>হালকা</b></div></div>
+    <div class="flip"><div class="front">🧼 ফেনা ভাসমান</div><div class="back">সালফাইড আকরিক <b>তেলে ভেজে</b>, বালি ভেজে পানিতে</div></div>
+    <div class="flip"><div class="front">🧲 চৌম্বকীয়</div><div class="back">একটি <b>চুম্বকে আকৃষ্ট</b> হয়, অন্যটি হয় না</div></div>
+    <div class="flip"><div class="front">⚗️ রাসায়নিক</div><div class="back">কোনো পদার্থ শুধু একটির সাথে <b>বিক্রিয়া</b> করে</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>💧 হাইড্রোলাইটিক পদ্ধতি</h2>
+  <p><b>অক্সাইড আকরিকের</b> জন্য। অক্সাইড আকরিকের কণা <b>ভারী</b>, খনিজমল <b>হালকা</b>। হেলানো, খাঁজকাটা, কম্পমান টেবিলে পানি ঢাললে ভারী আকরিক খাঁজে আটকে যায়, হালকা বালি পানিতে ধুয়ে চলে যায়।</p>
+  <div class="legend"><span><i class="dot" style="background:#7f1d1d"></i>ভারী আকরিক</span><span><i class="dot" style="background:#facc15"></i>হালকা বালি (খনিজমল)</span></div>
+  <svg id="hydro" viewBox="0 0 360 230" aria-label="হাইড্রোলাইটিক টেবিল"></svg>
+  <div class="row"><button id="water">💧 পানি ছাড়ো</button><button id="shake">〰️ টেবিল কাঁপাও</button><button id="hydroReset">↺</button></div>
+  <div class="box" id="hydroOut">পানি ছাড়ো আর টেবিল কাঁপাও!</div>
+</section>
+
+<section>
+  <h2>🧼 ফেনা ভাসমান পদ্ধতি</h2>
+  <p><b>সালফাইড আকরিকের</b> জন্য (যেমন গ্যালেনা PbS, জিংক ব্লেন্ড ZnS)। ঠিক ক্রমে বোতাম চাপো:</p>
+  <div class="legend"><span><i class="dot" style="background:#334155"></i>সালফাইড আকরিক</span><span><i class="dot" style="background:#d6a14b"></i>বালি (খনিজমল)</span></div>
+  <svg id="froth" viewBox="0 0 320 260" aria-label="ফেনা ভাসমান ট্যাংক"></svg>
+  <div class="row" id="frothBtns"></div>
+  <div class="box" id="frothOut">একটি বড় ট্যাংক তৈরি। শুরু করো!</div>
+  <div class="flip"><div class="front">🏠 বাড়িতে / ল্যাবে পরীক্ষা (বইয়ের)</div><div class="back">টেস্টটিউবে বালি + আকরিকের গুঁড়া + পানি নিয়ে ঝাঁকাও। তারপর একটু তরল সাবান আর কয়েক ফোঁটা কেরোসিন দিয়ে আবার ঝাঁকাও। স্পেচুলা দিয়ে ফেনা তুলে ওয়াচ গ্লাসে দেখো: খনিজ ফেনায় ভাসে, বালি তলায় পড়ে।</div></div>
+</section>
+
+<section>
+  <h2>🧲 চৌম্বকীয় পৃথকীকরণ</h2>
+  <p>আকরিক বা খনিজমলের কোনো একটি যদি <b>চুম্বকে আকৃষ্ট</b> হয়। গুঁড়া ঘূর্ণায়মান বেল্টে চলে। একটি চাকা চুম্বক। চৌম্বক কণা চাকায় লেগে থেকে কাছে পড়ে, অচৌম্বক কণা দূরে ছিটকে পড়ে। যেমন <b>ক্রোমাইট</b> (FeO·Cr2O3), <b>রুটাইল</b> (TiO2)।</p>
+  <div class="legend"><span><i class="dot" style="background:#1e293b"></i>চৌম্বক কণা</span><span><i class="dot" style="background:#fbbf24"></i>অচৌম্বক কণা</span></div>
+  <svg id="mag" viewBox="0 0 360 250" aria-label="চৌম্বকীয় পৃথকীকরণ"></svg>
+  <div class="row"><button id="magToggle">🧲 চুম্বক: বন্ধ</button><button class="fill" id="magRun">▶ চালাও</button></div>
+  <div class="box" id="magOut">আগে চুম্বক বন্ধ রেখে একবার চালাও, তারপর চালু করে আবার চালাও। পার্থক্য দেখো!</div>
+</section>
+
+<section>
+  <h2>⚗️ রাসায়নিক পদ্ধতি: বক্সাইট থেকে বিশুদ্ধ Al2O3</h2>
+  <p>বক্সাইটের সাথে খনিজমল হিসেবে থাকে আয়রন অক্সাইড, টাইটেনিয়াম অক্সাইড, বালি। <b>NaOH</b> শুধু বক্সাইটের সাথে বিক্রিয়া করে, বাকিদের সাথে না। ধাপে ধাপে করো:</p>
+  <div class="legend"><span><i class="dot" style="background:#f8fafc;border:1px solid #94a3b8"></i>বক্সাইট</span><span><i class="dot" style="background:#b91c1c"></i>Fe2O3</span><span><i class="dot" style="background:#64748b"></i>TiO2</span><span><i class="dot" style="background:#d6a14b"></i>বালি</span></div>
+  <svg id="chem" viewBox="0 0 340 220" aria-label="বক্সাইটের রাসায়নিক ঘনীকরণ"></svg>
+  <div id="chemSteps"></div>
+</section>
+
+<section>
+  <h2>কোন আকরিকে কোন পদ্ধতি? 🤔</h2>
+  <div id="sortMethod"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> আকরিকের ঘনীকরণ কাকে বলে?<br><b>২.</b> সালফাইড আকরিকের ঘনীকরণে কোন পদ্ধতি, আর কেন?<br><b>৩.</b> বক্সাইট থেকে বিশুদ্ধ Al2O3 পাওয়ার তিনটি সমীকরণ লেখো।</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden><b>১.</b> আকরিকের সাথে মিশে থাকা খনিজমল দূর করে বিশুদ্ধ আকরিক পাওয়ার পদ্ধতি।<br><b>২.</b> ফেনা ভাসমান পদ্ধতি। সালফাইড কণা তেলে ভিজে বাতাসের বুদবুদের সাথে ফেনা হয়ে ভেসে ওঠে, বালি তলায় পড়ে থাকে।<br><b>৩.</b><div class="eq">Al2O3·2H2O + 2NaOH -D-> 2NaAlO2 + 3H2O</div><div class="eq">NaAlO2 + 2H2O -> Al(OH)3↓ + NaOH</div><div class="eq">2Al(OH)3 -> Al2O3 + 3H2O <small>1100°C</small></div></div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l6', title: 'পাঠ ৬: চূর্ণন ও ঘনীকরণ', color: '#7c3aed', next: 'lesson-07-roasting.html' });
+const $ = L.$;
+const sims = [];
+(function tick() { sims.forEach(s => { if (L.visible(s.el)) s.step(); }); requestAnimationFrame(tick); })();
+
+L.order($('ord'), { key: 'order', items: ['⛏️ আকরিক চূর্ণ-বিচূর্ণ করা', '🧹 আকরিকের ঘনীকরণ', '🔥 ঘনীকৃত আকরিককে অক্সাইডে রূপান্তর', '⚙️ অক্সাইড থেকে মুক্ত ধাতু', '✨ ধাতু বিশুদ্ধিকরণ'] });
+
+/* ---- crusher ---- */
+(() => {
+  let n = 1, stage = 'jaw', seed = [];
+  for (let i = 0; i < 40; i++) seed.push([Math.random(), Math.random(), Math.random()]);
+  const svg = $('crush');
+  function draw(close) {
+    let s = '';
+    if (stage === 'jaw') {
+      const r = 44 / Math.sqrt(n);
+      s += `<text x="180" y="20" text-anchor="middle" font-size="14" font-weight="700">জো ক্রাশার</text>`;
+      s += `<polygon class="jaw" points="40,30 120,30 140,200 40,200" fill="#6d28d9" style="transform:translateX(${close ? 22 : 0}px)"/><polygon class="jaw" points="320,30 240,30 220,200 320,200" fill="#6d28d9" style="transform:translateX(${close ? -22 : 0}px)"/>`;
+      s += `<g class="tap" id="rocks">` + seed.slice(0, n).map(([a, b, c]) => { const x = 180 + (a - .5) * Math.min(70, 30 + n * 3), y = 200 - r - b * Math.min(120, n * 8); return `<polygon points="${[0, 1, 2, 3, 4, 5].map(k => { const ang = k * Math.PI / 3 + c, rr = r * (.75 + .25 * Math.sin(k * 2 + c * 9)); return (x + rr * Math.cos(ang)) + ',' + (y + rr * Math.sin(ang)); }).join(' ')}" fill="#92400e" stroke="#451a03" stroke-width="2"/>`; }).join('') + `</g>`;
+    } else {
+      s += `<text x="180" y="20" text-anchor="middle" font-size="14" font-weight="700">বল ক্রাশার</text><g class="drum ${close ? 'spin' : ''}"><circle cx="180" cy="130" r="90" fill="#e9d5ff" stroke="#6d28d9" stroke-width="8"/>`;
+      for (let i = 0; i < 7; i++) s += `<circle cx="${180 + 50 * Math.cos(i)}" cy="${130 + 50 * Math.sin(i)}" r="13" fill="#94a3b8" stroke="#334155"/>`;
+      if (stage === 'ball') seed.forEach(([a, b]) => { s += `<rect x="${120 + a * 120}" y="${150 + b * 50}" width="9" height="9" fill="#92400e"/>`; });
+      else for (let i = 0; i < 160; i++) s += `<circle cx="${110 + (i * 37 % 140)}" cy="${170 + (i * 13 % 40)}" r="2" fill="#a16207"/>`;
+      s += `</g>`;
+    }
+    svg.innerHTML = s;
+    $('crushBtn').textContent = stage === 'jaw' ? (n < 16 ? '🦷 চোয়াল বন্ধ করো' : '➡️ বল ক্রাশারে দাও') : stage === 'ball' ? '🔄 ড্রাম ঘোরাও' : '✅ মিহি পাউডার তৈরি!';
+    $('crushBtn').disabled = stage === 'powder';
+  }
+  function act() {
+    if (stage === 'jaw' && n < 16) {
+      draw(true); L.tone([140, 110], 'sawtooth', .07, .06);
+      setTimeout(() => { n *= 2; draw(false); L.say($('crushOut'), `টুকরা: ${n}টি` + (n === 16 ? ' 👍 এবার বল ক্রাশারে দাও।' : ''), 'info'); }, 250);
+    } else if (stage === 'jaw') { stage = 'ball'; L.pop(); draw(false); L.say($('crushOut'), 'ছোট টুকরাগুলো লোহার বলসহ ড্রামে। এবার ঘোরাও!', 'info'); }
+    else if (stage === 'ball') {
+      draw(true); L.tone([200, 220, 200, 240], 'square', .12, .03);
+      setTimeout(() => { stage = 'powder'; draw(false); L.say($('crushOut'), '🎉 ড্রাম ঘোরার সময় বলগুলো টুকরাগুলোকে পিষে <b>মিহি পাউডার</b> বানাল!', 'good'); L.win('crush'); }, 1600);
+    }
+  }
+  $('crushBtn').onclick = act;
+  svg.addEventListener('click', act);
+  $('crushReset').onclick = () => { n = 1; stage = 'jaw'; L.pop(); draw(false); $('crushOut').hidden = true; };
+  draw(false);
+  $('crushOut').hidden = true;
+})();
+
+/* ---- hydrolytic table ---- */
+(() => {
+  const svg = $('hydro'), grooves = [.38, .58, .78];
+  let parts, water = false, shake = false, won = false, frame = 0;
+  const pos = (t, off) => [20 + 320 * t + off * .4, 60 + 130 * t - 7 - off];
+  function reset() {
+    parts = [];
+    for (let i = 0; i < 12; i++) parts.push({ ore: true, t: Math.random() * .2, o: Math.random() * 6, stuck: -1 });
+    for (let i = 0; i < 18; i++) parts.push({ ore: false, t: Math.random() * .2, o: Math.random() * 6, stuck: -1 });
+    won = false; water = shake = false;
+    $('water').classList.remove('on'); $('shake').classList.remove('on');
+    L.say($('hydroOut'), 'পানি ছাড়ো আর টেবিল কাঁপাও!', 'info');
+  }
+  function step() {
+    frame++;
+    const jig = shake ? Math.sin(frame * .9) * 2 : 0;
+    parts.forEach(p => {
+      if (p.gone || p.stuck >= 0) return;
+      if (water) p.t += p.ore ? .0011 * (shake ? 1.5 : .6) : .0042;
+      else if (shake) p.t += p.ore ? .0002 : .0004;
+      if (p.ore) grooves.forEach((g, k) => { if (p.stuck < 0 && Math.abs(p.t - g) < .006 && (shake || Math.random() < .5)) { p.stuck = k; p.t = g; } });
+      if (p.t > 1) p.gone = true;
+    });
+    let s = `<polygon points="20,60 340,190 340,200 20,70" fill="#c4b5fd"/>` + grooves.map(g => { const [x, y] = pos(g, 0); return `<path d="M${x - 9} ${y + 7} L${x} ${y + 15} L${x + 9} ${y + 7}" fill="#7c3aed"/>`; }).join('');
+    s += `<g transform="translate(${jig},0)">`;
+    if (water) s += `<polygon points="20,48 340,178 340,190 20,60" fill="#60a5fa" opacity=".45"/><line x1="20" y1="54" x2="340" y2="184" stroke="#fff" stroke-width="2" stroke-dasharray="8 10" stroke-dashoffset="${-frame * 2}" opacity=".8"/>`;
+    parts.forEach(p => {
+      if (p.gone) return;
+      const [x, y] = p.stuck >= 0 ? pos(p.t, -6 - p.o * .3) : pos(p.t, p.o);
+      s += `<circle cx="${x}" cy="${y}" r="${p.ore ? 6 : 4}" fill="${p.ore ? '#7f1d1d' : '#facc15'}" stroke="#0003"/>`;
+    });
+    s += `</g><rect x="300" y="200" width="56" height="26" rx="5" fill="#fde68a" stroke="#ca8a04"/><text x="328" y="218" text-anchor="middle" font-size="11">বর্জ্য</text>`;
+    svg.innerHTML = s;
+    const sandLeft = parts.filter(p => !p.ore && !p.gone).length;
+    const kept = parts.filter(p => p.ore && p.stuck >= 0).length, lost = parts.filter(p => p.ore && p.gone).length;
+    if (!won && sandLeft === 0) {
+      won = true;
+      if (lost <= 3) { L.win('hydro'); L.say($('hydroOut'), `🎉 সব বালি ধুয়ে গেছে! খাঁজে আটকে আছে ${kept}টি ভারী আকরিক কণা। এটাই <b>ঘনীভূত আকরিক</b>।`, 'good'); }
+      else L.say($('hydroOut'), `বালি গেছে, কিন্তু ${lost}টি আকরিক কণাও ভেসে গেল! 💡 টেবিল <b>কাঁপালে</b> ভারী কণা খাঁজে ভালো বসে। ↺ চেপে আবার চেষ্টা করো।`, 'warn');
+    }
+  }
+  $('water').onclick = () => { water = !water; $('water').classList.toggle('on', water); L.pop(); if (!water && !won) L.say($('hydroOut'), 'পানি ছাড়া হালকা বালি সরবে না!', 'warn'); };
+  $('shake').onclick = () => { shake = !shake; $('shake').classList.toggle('on', shake); L.pop(); };
+  $('hydroReset').onclick = () => { L.pop(); reset(); };
+  reset();
+  sims.push({ el: svg, step });
+})();
+
+/* ---- froth flotation ---- */
+(() => {
+  const svg = $('froth');
+  const acts = [['ore', '⛰️ আকরিকের গুঁড়া দাও'], ['water', '💧 পানি দাও'], ['oil', '🛢️ অল্প অল্প তেল দাও'], ['air', '💨 বাতাস চালাও'], ['take', '🥄 ফেনা তুলে নাও']];
+  const msgs = {
+    ore: 'ট্যাংকে আকরিকের গুঁড়া (সাথে বালি) দেওয়া হলো।',
+    water: 'পানি দেওয়া হলো। সব কণা এখন পানির নিচে।',
+    oil: 'অল্প অল্প তেল দেওয়া হলো। সালফাইড কণাগুলো তেলে ভেজে, বালি ভেজে না।',
+    air: 'বাতাস চালালে বুদবুদ ওঠে। তেলে ভেজা সালফাইড কণা বুদবুদে লেগে <b>ফেনার আকারে ভেসে ওঠে</b>। বালি তলায় থাকে।',
+    take: '🎉 ফেনাসহ আকরিক আলাদা করা হলো! খনিজমল (বালি) পাত্রের তলায় পড়ে রইল।'
+  };
+  let st = 0, parts = [], bubbles = [], frame = 0, taken = false;
+  function reset() {
+    st = 0; taken = false; bubbles = []; parts = [];
+    for (let i = 0; i < 14; i++) parts.push({ s: true, x: 70 + Math.random() * 180, y: 225 - Math.random() * 15 });
+    for (let i = 0; i < 16; i++) parts.push({ s: false, x: 70 + Math.random() * 180, y: 228 - Math.random() * 10 });
+    $('frothBtns').innerHTML = '';
+    acts.forEach(([k, label], i) => {
+      const b = L.h('button', null, label);
+      b.onclick = () => {
+        if (i < st) return;
+        if (i !== st) { L.bad(); L.shake(b); L.say($('frothOut'), `🤔 এখনই নয়! আগে "${acts[st][1]}"।`, 'warn'); return; }
+        st++; b.classList.add('on'); L.good();
+        L.say($('frothOut'), msgs[k], st === 5 ? 'good' : 'info');
+        if (k === 'take') { taken = true; L.win('froth'); }
+      };
+      $('frothBtns').append(b);
+    });
+    const again = L.h('button', null, '↺');
+    again.onclick = () => { L.pop(); reset(); L.say($('frothOut'), 'আবার শুরু!', 'info'); };
+    $('frothBtns').append(again);
+  }
+  function step() {
+    frame++;
+    if (st >= 4 && frame % 4 === 0) bubbles.push({ x: 70 + Math.random() * 180, y: 232 });
+    bubbles.forEach(b => { b.y -= 1.6; b.x += Math.sin((b.y + b.x) * .1) * .4; });
+    bubbles = bubbles.filter(b => b.y > 70);
+    if (st >= 4) parts.forEach(p => { if (p.s && p.y > 66 + (p.x % 12)) p.y -= .7; });
+    let s = `<rect x="40" y="40" width="240" height="200" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="4"/>`;
+    if (st >= 2) s += `<rect x="42" y="62" width="236" height="176" fill="#93c5fd" opacity=".6"/>`;
+    if (st >= 3) s += `<rect x="42" y="58" width="236" height="8" fill="#fde047" opacity=".8"/>`;
+    if (st >= 4 && !taken) for (let i = 0; i < 24; i++) s += `<circle cx="${50 + i * 9.6}" cy="${58 + Math.sin(i * 1.7 + frame * .05) * 4}" r="8" fill="#fff" stroke="#cbd5e1"/>`;
+    bubbles.forEach(b => { s += `<circle cx="${b.x}" cy="${b.y}" r="4" fill="#fff" opacity=".8"/>`; });
+    if (st >= 1) parts.forEach(p => { if (taken && p.s) return; s += `<circle cx="${p.x}" cy="${p.y}" r="${p.s ? 5 : 4}" fill="${p.s ? '#334155' : '#d6a14b'}"/>`; });
+    if (st >= 4) s += `<line x1="160" y1="20" x2="160" y2="235" stroke="#64748b" stroke-width="5"/><text x="168" y="30" font-size="11">বাতাস</text>`;
+    if (taken) s += `<rect x="284" y="150" width="34" height="80" rx="4" fill="#e2e8f0" stroke="#475569"/>` + parts.filter(p => p.s).map((p, i) => `<circle cx="${292 + (i % 3) * 9}" cy="${222 - Math.floor(i / 3) * 9}" r="4" fill="#334155"/>`).join('') + `<text x="301" y="144" text-anchor="middle" font-size="10">ঘনীভূত</text>`;
+    svg.innerHTML = s;
+  }
+  reset();
+  sims.push({ el: svg, step });
+})();
+
+/* ---- magnetic separation ---- */
+(() => {
+  const svg = $('mag'), R = [92, 120], RR = 24;
+  let on = false, parts = [], running = false, spawned = 0, bins = { near: [0, 0], far: [0, 0] }, wonOnce = false, ranOff = false;
+  $('magToggle').onclick = () => { on = !on; $('magToggle').textContent = '🧲 চুম্বক: ' + (on ? 'চালু' : 'বন্ধ'); $('magToggle').classList.toggle('on', on); L.pop(); };
+  $('magRun').onclick = () => { if (running) return; parts = []; spawned = 0; bins = { near: [0, 0], far: [0, 0] }; running = true; L.pop(); $('magOut').className = 'box info'; $('magOut').textContent = 'চলছে...'; };
+  function step() {
+    if (running && spawned < 30 && Math.random() < .12) { parts.push({ m: Math.random() < .5, x: 300 + Math.random() * 10, y: 40, ph: 'fall', a: 0, vx: 0, vy: 0 }); spawned++; }
+    parts.forEach(p => {
+      if (p.ph === 'fall') { p.y += 2.5; if (p.y >= 92) { p.y = 92; p.ph = 'belt'; } }
+      else if (p.ph === 'belt') { p.x -= 1.6; if (p.x <= R[0]) { p.x = R[0]; if (p.m && on) { p.ph = 'wrap'; p.a = -Math.PI / 2; } else { p.ph = 'fly'; p.vx = -1.6; p.vy = 0; } } }
+      else if (p.ph === 'wrap') { p.a -= .05; p.x = R[0] + (RR + 4) * Math.cos(p.a); p.y = R[1] + (RR + 4) * Math.sin(p.a); if (p.a < -Math.PI * 1.85) { p.ph = 'drop'; } }
+      else if (p.ph === 'drop') { p.y += 2.6; if (p.y > 222) { p.ph = 'done'; bins.near[p.m ? 0 : 1]++; } }
+      else if (p.ph === 'fly') { p.x += p.vx; p.vy += .12; p.y += p.vy; if (p.y > 222) { p.ph = 'done'; (p.x < 70 ? bins.far : bins.near)[p.m ? 0 : 1]++; } }
+    });
+    let s = `<polygon points="285,8 330,8 318,34 297,34" fill="#a78bfa"/><text x="307" y="24" text-anchor="middle" font-size="10" fill="#fff">গুঁড়া</text>`;
+    s += `<rect x="${R[0]}" y="${R[1] - RR - 2}" width="${300 - R[0]}" height="${2 * RR + 4}" rx="${RR}" fill="none" stroke="#1f2937" stroke-width="5"/>`;
+    s += `<circle cx="${R[0]}" cy="${R[1]}" r="${RR}" fill="${on ? '#ef4444' : '#86efac'}" stroke="#14532d" stroke-width="2"/><text x="${R[0]}" y="${R[1] + 5}" text-anchor="middle" font-size="15">${on ? '🧲' : ''}</text><circle cx="300" cy="${R[1]}" r="${RR}" fill="#86efac" stroke="#14532d" stroke-width="2"/>`;
+    s += `<rect x="8" y="200" width="60" height="40" rx="4" fill="#a16207"/><text x="38" y="225" text-anchor="middle" font-size="10" fill="#fff">অচৌম্বক</text><rect x="74" y="200" width="56" height="40" rx="4" fill="#57534e"/><text x="102" y="225" text-anchor="middle" font-size="10" fill="#fff">চৌম্বক</text>`;
+    parts.forEach(p => { if (p.ph !== 'done') s += `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${p.m ? '#1e293b' : '#fbbf24'}" stroke="#0004"/>`; });
+    s += `<text x="38" y="196" text-anchor="middle" font-size="10">⚫${bins.far[0]} 🟡${bins.far[1]}</text><text x="102" y="196" text-anchor="middle" font-size="10">⚫${bins.near[0]} 🟡${bins.near[1]}</text>`;
+    svg.innerHTML = s;
+    if (running && spawned >= 30 && parts.every(p => p.ph === 'done')) {
+      running = false;
+      if (!on) { ranOff = true; L.say($('magOut'), `চুম্বক বন্ধ থাকায় সব কণা একসাথে দূরের পাত্রে পড়ল (⚫${bins.far[0]} + 🟡${bins.far[1]})। কিছুই আলাদা হলো না! এবার চুম্বক চালু করে চালাও।`, 'warn'); }
+      else { L.say($('magOut'), `🎉 চৌম্বক কণা (⚫${bins.near[0]}টি) চাকায় লেগে থেকে কাছের পাত্রে, অচৌম্বক কণা (🟡${bins.far[1]}টি) ছিটকে দূরে পড়ল। আলাদা হয়ে গেল!` + (ranOff ? '' : '<br><small>চুম্বক বন্ধ রেখেও একবার চালিয়ে পার্থক্য দেখো।</small>'), 'good'); if (!wonOnce) { wonOnce = true; L.win('mag'); } }
+    }
+  }
+  sims.push({ el: svg, step });
+})();
+
+/* ---- chemical method for bauxite ---- */
+(() => {
+  const svg = $('chem');
+  let st = 0;
+  const imp = [];
+  for (let i = 0; i < 26; i++) imp.push([Math.random(), Math.random(), i % 3]);
+  const impCol = ['#b91c1c', '#64748b', '#d6a14b'];
+  function beaker(x, liquid, label) { return `<path d="M${x} 60 V190 H${x + 110} V60" fill="none" stroke="#475569" stroke-width="3"/>${liquid ? `<rect x="${x + 2}" y="100" width="106" height="88" fill="${liquid}" opacity=".55"/>` : ''}<text x="${x + 55}" y="210" text-anchor="middle" font-size="11">${label}</text>`; }
+  function draw() {
+    let s = '';
+    if (st === 0) {
+      s += beaker(110, null, 'বক্সাইট + খনিজমল');
+      for (let i = 0; i < 40; i++) s += `<circle cx="${120 + (i * 31 % 90)}" cy="${178 - (i * 7 % 30)}" r="5" fill="#f8fafc" stroke="#94a3b8"/>`;
+      imp.forEach(([a, b, c]) => { s += `<circle cx="${120 + a * 90}" cy="${150 + b * 35}" r="4" fill="${impCol[c]}"/>`; });
+    } else if (st === 1) {
+      s += beaker(110, '#e0f2fe', 'NaOH দ্রবণ + তাপ') + `<text x="165" y="218" text-anchor="middle" font-size="18">🔥</text>`;
+      imp.forEach(([a, b, c]) => { s += `<circle cx="${120 + a * 90}" cy="${165 + b * 20}" r="4" fill="${impCol[c]}"/>`; });
+      s += `<text x="165" y="125" text-anchor="middle" font-size="11">NaAlO2 (দ্রবীভূত)</text>`;
+    } else if (st === 2) {
+      s += `<path d="M40 40 L120 40 L90 100 L70 100 Z" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>`;
+      imp.forEach(([a, b, c]) => { s += `<circle cx="${62 + a * 36}" cy="${52 + b * 30}" r="3.5" fill="${impCol[c]}"/>`; });
+      s += `<text x="80" y="30" text-anchor="middle" font-size="11">ছাঁকনিতে খনিজমল</text>` + beaker(190, '#e0f2fe', 'স্বচ্ছ NaAlO2 দ্রবণ') + `<path d="M80 100 Q80 130 200 110" fill="none" stroke="#60a5fa" stroke-width="3" stroke-dasharray="4 4"/>`;
+    } else if (st === 3) {
+      s += beaker(110, '#e0f2fe', 'পানি মেশানো হলো');
+      for (let i = 0; i < 50; i++) s += `<circle cx="${116 + (i * 23 % 98)}" cy="${184 - (i * 3 % 12)}" r="3.5" fill="#fff" stroke="#cbd5e1"/>`;
+      s += `<text x="165" y="150" text-anchor="middle" font-size="11">Al(OH)3 ↓ (সাদা অধঃক্ষেপ)</text>`;
+    } else {
+      s += `<path d="M120 130 L210 130 L195 185 L135 185 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>`;
+      for (let i = 0; i < 40; i++) s += `<circle cx="${140 + (i * 19 % 52)}" cy="${178 - (i * 5 % 22)}" r="3.5" fill="#fff" stroke="#e2e8f0"/>`;
+      s += `<text x="165" y="205" text-anchor="middle" font-size="18">🔥🔥🔥</text><text x="165" y="100" text-anchor="middle" font-size="12">1100°C, বাষ্প বেরিয়ে যায় ♨️</text><text x="165" y="215" text-anchor="middle" font-size="11" dy="-38">বিশুদ্ধ Al2O3 ✨</text>`;
+    }
+    svg.innerHTML = s;
+  }
+  L.steps($('chemSteps'), [
+    { label: '➕ NaOH দাও ও গরম করো 🔥', run: () => { st = 1; draw(); }, text: 'বক্সাইট NaOH-এর সাথে বিক্রিয়া করে <b>দ্রবীভূত</b> সোডিয়াম অ্যালুমিনেট হলো। খনিজমল বিক্রিয়া করল না, কঠিনই রইল।<div class="eq">Al2O3·2H2O + 2NaOH -D-> 2NaAlO2 + 3H2O</div>' },
+    { label: '⏬ ছেঁকে নাও', run: () => { st = 2; draw(); }, text: 'কঠিন খনিজমল ছাঁকনিতে আটকে গেল। নিচে স্বচ্ছ দ্রবণ।' },
+    { label: '💧 পানি মেশাও', run: () => { st = 3; draw(); }, text: 'গরম সোডিয়াম অ্যালুমিনেট পানির সাথে বিক্রিয়া করে অ্যালুমিনিয়াম হাইড্রক্সাইড তৈরি করল, যা <b>তলায় অধঃক্ষিপ্ত</b> হলো। NaOH পানিতে দ্রবীভূত থাকে।<div class="eq">NaAlO2 + 2H2O -> Al(OH)3↓ + NaOH</div>' },
+    { label: '🔥 1100°C-এ উত্তপ্ত করো', run: () => { st = 4; draw(); }, text: '🎉 পেলাম <b>বিশুদ্ধ অ্যালুমিনিয়াম অক্সাইড</b>! এটাই পাঠ ৮-এ তড়িৎ বিশ্লেষণে যাবে।<div class="eq">2Al(OH)3 -> Al2O3 + 3H2O <small>1100°C</small></div>' }
+  ], 'chem', () => { st = 0; draw(); });
+  draw();
+})();
+
+L.sort($('sortMethod'), {
+  key: 'method',
+  buckets: [['h', '💧 হাইড্রোলাইটিক', '#0284c7'], ['f', '🧼 ফেনা ভাসমান', '#64748b'], ['m', '🧲 চৌম্বকীয়', '#dc2626'], ['c', '⚗️ রাসায়নিক', '#16a34a']],
+  items: [['হেমাটাইট Fe2O3 (ভারী অক্সাইড)', 'h', 'অক্সাইড আকরিক ভারী, খনিজমল হালকা।'], ['গ্যালেনা PbS', 'f', 'সালফাইড আকরিক।', 'নামের শেষে কী আছে? S = সালফাইড'], ['জিংক ব্লেন্ড ZnS', 'f', 'সালফাইড আকরিক।'], ['সিনেবার HgS', 'f', 'সালফাইড আকরিক।'], ['ক্রোমাইট FeO·Cr2O3', 'm', 'চৌম্বক ধর্ম আছে।'], ['রুটাইল TiO2', 'm', 'বই অনুযায়ী চৌম্বকীয় পৃথকীকরণ।'], ['বক্সাইট (NaOH দিয়ে)', 'c', 'NaOH শুধু বক্সাইটের সাথে বিক্রিয়া করে।']]
+});
+
+L.quiz($('quiz'), [
+  ['খনিজমল কী?', ['আকরিকের সাথে মিশে থাকা অপদ্রব্য (বালি-মাটি)', 'বিশুদ্ধ ধাতু', 'এক ধরনের আকরিক'], 'যেমন বক্সাইটের সাথে বালি।'],
+  ['বল ক্রাশারের কাজ কী?', ['ছোট টুকরাকে মিহি পাউডার করা', 'বড় পাথরকে প্রথমে ভাঙা', 'খনিজমল আলাদা করা'], 'প্রথমে জো ক্রাশার, তারপর বল ক্রাশার।'],
+  ['ফেনা ভাসমান পদ্ধতি কোন আকরিকের জন্য?', ['সালফাইড', 'অক্সাইড', 'কার্বনেট'], 'সালফাইড কণা তেলে ভিজে ফেনায় ভাসে।'],
+  ['হাইড্রোলাইটিক পদ্ধতি কোন পার্থক্য কাজে লাগায়?', ['ভারী আর হালকা', 'চৌম্বক আর অচৌম্বক', 'তেলে ভেজা আর না ভেজা'], 'ভারী আকরিক খাঁজে থাকে, হালকা খনিজমল ভেসে যায়।'],
+  ['বক্সাইটের ঘনীকরণে কোন রাসায়নিক যোগ করা হয়?', ['NaOH', 'H2SO4', 'NaCl'], 'NaOH শুধু বক্সাইটের সাথে বিক্রিয়া করে NaAlO2 দেয়।'],
+  ['NaAlO2 + 2H2O -> ? + NaOH-এ ? কোনটি?', ['Al(OH)3', 'Al2O3', 'Al'], 'সাদা অধঃক্ষেপ অ্যালুমিনিয়াম হাইড্রক্সাইড।'],
+  ['বিশুদ্ধ Al2O3 পেতে Al(OH)3-কে কত তাপমাত্রায় গরম করা হয়?', ['1100°C', '100°C', '2050°C'], '2Al(OH)3 -> Al2O3 + 3H2O'],
+  ['কোনটি খনিজমল? (বইয়ের প্রশ্ন ৭)', ['SiO2', 'Al2O3', 'PbS', 'ZnS'], 'SiO2 = বালি। বাকিগুলো আকরিকের অংশ।']
+], 'quiz');
+</script>
+</body>
+</html>

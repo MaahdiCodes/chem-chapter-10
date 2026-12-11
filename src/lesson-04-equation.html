@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৪: রাসায়নিক বিক্রিয়া ও সমীকরণ</title>
+<!--#common-->
+<style>
+  #dance g.a{transition:transform 1s cubic-bezier(.6,1.4,.5,1)}
+  #dance .bonds{transition:opacity .4s}
+  .tok{border:2px dashed #86efac;background:#f0fdf4;border-radius:10px;padding:2px 8px;margin:2px;min-height:40px;font-size:1.1rem;color:#14532d}
+  .tok.seen{border-style:solid;background:#dcfce7}
+  .tok.sel{background:#fde68a;border-color:#f59e0b}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>পরিবর্তন দুই রকম 🔄</h2>
+  <p>আমাদের চারপাশে জিনিস প্রতিনিয়ত বদলায়। কিন্তু সব বদলানো "বিক্রিয়া" নয়।</p>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">🧊</span>ভৌত পরিবর্তন</div><div class="back">শুধু রূপ বা অবস্থা বদলায়, <b>নতুন পদার্থ তৈরি হয় না</b>। বরফ গলে পানি হলেও সেটা পানিই।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🔥</span>রাসায়নিক পরিবর্তন</div><div class="back"><b>নতুন পদার্থ তৈরি হয়</b>। কাগজ পুড়ে ছাই আর ধোঁয়া হয়, কাগজ আর ফেরত আসে না। একেই বলে <b>রাসায়নিক বিক্রিয়া</b>।</div></div>
+  </div>
+  <h3>খেলা: কোনটা কোন ঘরে?</h3>
+  <div id="sortChange"></div>
+  <h3>বিক্রিয়া হচ্ছে কি না বোঝার লক্ষণ 🔎</h3>
+  <div class="cards">
+    <div class="flip"><div class="front">🎨 রং বদল</div><div class="back">লোহায় মরিচা পড়ে লালচে বাদামি হয়।</div></div>
+    <div class="flip"><div class="front">🧼 গ্যাস / বুদবুদ</div><div class="back">চুনাপাথরে এসিড দিলে বুদবুদ ওঠে (CO2)।</div></div>
+    <div class="flip"><div class="front">🌡️ তাপ বা আলো</div><div class="back">আগুনে কাঠ পোড়া, ম্যাগনেসিয়াম জ্বলা।</div></div>
+    <div class="flip"><div class="front">⬇️ তলানি (অধঃক্ষেপ)</div><div class="back">স্বচ্ছ দ্রবণে হঠাৎ কঠিন কণা তৈরি হয়ে তলায় জমে।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>বিক্রিয়া মানে পরমাণুর নাচ 💃</h2>
+  <p>বিক্রিয়ায় পরমাণুরা <b>পুরোনো জুটি ভেঙে নতুন জুটি বাঁধে</b>, ঠিক লেগো খেলনার মতো। পরমাণু নতুন তৈরিও হয় না, হারিয়েও যায় না।</p>
+  <div class="row" id="danceBtns"></div>
+  <svg id="dance" viewBox="0 0 400 200" aria-label="বিক্রিয়ায় পরমাণুর নতুন জোড়া"></svg>
+  <p class="big" id="danceEq"></p>
+  <div class="row"><button class="fill" id="go">🔥 বিক্রিয়া ঘটাও</button></div>
+  <div class="box info" id="danceOut"></div>
+</section>
+
+<section>
+  <h2>সমীকরণ পড়তে শেখো 📖</h2>
+  <p>রাসায়নিক সমীকরণ হলো বিক্রিয়ার <b>ছোট করে লেখা গল্প</b>। প্রতিটি অংশে চাপ দিয়ে মানে দেখো:</p>
+  <div class="row" id="eqPick"></div>
+  <div class="eq" id="reader" style="white-space:normal"></div>
+  <div class="box" id="readOut">একটি অংশে চাপ দাও।</div>
+  <div class="row"><button id="sentenceBtn">📢 পুরো বাক্যটা শোনো</button></div>
+  <div class="box good" id="sentence" hidden></div>
+  <div class="box"><b class="green">বিক্রিয়ক</b> = তীরের <b>বামে</b>, শুরুতে যা ছিল।<br><b class="green">উৎপাদ</b> = তীরের <b>ডানে</b>, শেষে যা তৈরি হলো।</div>
+  <h3>চিহ্নের অভিধান</h3>
+  <div class="cards">
+    <div class="flip"><div class="front">Δ</div><div class="back">তাপ দেওয়া হয়েছে</div></div>
+    <div class="flip"><div class="front">↓</div><div class="back">অধঃক্ষেপ: কঠিন হয়ে তলায় জমে</div></div>
+    <div class="flip"><div class="front">↑</div><div class="back">গ্যাস হয়ে উড়ে যায়</div></div>
+    <div class="flip"><div class="front">(s) (l) (g) (aq)</div><div class="back">কঠিন, তরল, গ্যাস, পানিতে দ্রবীভূত</div></div>
+    <div class="flip"><div class="front">তীরের উপরে লেখা</div><div class="back">শর্ত: তাপমাত্রা (যেমন 1100°C) বা প্রভাবক</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>বিক্রিয়ক নাকি উৎপাদ? 🧪</h2>
+  <div class="eq">2PbS + 3O2 -D-> 2PbO + 2SO2</div>
+  <p class="tip">লেড সালফাইড (গ্যালেনা) বাতাসে গরম করলে কী হয় (পাঠ ৭-এ আরও দেখবে)।</p>
+  <div id="sortRP"></div>
+</section>
+
+<section>
+  <h2>কেন সমীকরণ মেলাতে হয়? ⚖️</h2>
+  <p>পরমাণু হারায় না, নতুনও আসে না। তাই তীরের <b>দুই পাশে প্রতিটি মৌলের পরমাণু সমান</b> থাকতেই হবে। একে বলে <b>ভরের সংরক্ষণ সূত্র</b>।</p>
+  <div class="box bad">H2 + O2 -> H2O<br>বামে O 2টি, ডানে O 1টি। একটা O পরমাণু কি হাওয়ায় মিলিয়ে গেল? অসম্ভব! তাই এই সমীকরণ <b>অসম্পূর্ণ</b>।</div>
+  <div class="box warn"><b>সোনার নিয়ম 🥇</b><br>✅ শুধু সামনের <b>বড় সংখ্যা</b> (সহগ) বদলাতে পারবে।<br>❌ নিচের <b>ছোট সংখ্যা</b> কখনো বদলাবে না।</div>
+  <div class="flip"><div class="front">ছোট সংখ্যা বদলালে কী হয়?</div><div class="back">H2O-কে H2O2 করলে সেটা আর পানি থাকে না! H2O2 হলো হাইড্রোজেন পার-অক্সাইড, ক্ষত পরিষ্কারের ওষুধ। পদার্থটাই বদলে যায়।</div></div>
+  <div class="cards">
+    <div class="flip"><div class="front">কৌশল ১</div><div class="back">প্রতিটি মৌলের পরমাণু দুই পাশে <b>গুনে</b> লেখো।</div></div>
+    <div class="flip"><div class="front">কৌশল ২</div><div class="back">যে মৌল <b>মাত্র একবার</b> করে আছে, আগে সেটা মেলাও। O ও H সাধারণত শেষে।</div></div>
+    <div class="flip"><div class="front">কৌশল ৩</div><div class="back">একটা মেলালে অন্যটা বদলে যেতে পারে। তাই <b>আবার গোনো</b>।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>সমীকরণ মেলানোর খেলা 🎯</h2>
+  <div id="bal"></div>
+</section>
+
+<section>
+  <h2>তোমার সেই প্রশ্ন: Al + O2 -> Al2O3 🧩</h2>
+  <p>ধাপে ধাপে দেখো, তারপর আগের পাতার খেলায় (সমীকরণ ৪) নিজে করো।</p>
+  <div class="eq" id="alEq">Al + O2 -> Al2O3</div>
+  <div id="alSteps"></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> রাসায়নিক বিক্রিয়া কী? একটি উদাহরণ দাও।<br><b>২.</b> কাগজে লেখো: Mg + O2 -> MgO মেলাও।<br><b>৩.</b> সমীকরণ মেলানোর সময় ছোট সংখ্যা বদলানো যায় না কেন?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden><b>১.</b> যে পরিবর্তনে নতুন পদার্থ তৈরি হয়। যেমন কয়লা পুড়ে CO2 হয়।<br><b>২.</b> 2Mg + O2 -> 2MgO<br><b>৩.</b> ছোট সংখ্যা বদলালে পদার্থটাই বদলে যায় (H2O থেকে H2O2)।</div>
+  <p>🎉 অভিনন্দন! ভিত্তির চারটি পাঠ শেষ। এবার আসল অধ্যায়: <b>খনিজ সম্পদ: ধাতু-অধাতু</b>!</p>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l4', title: 'পাঠ ৪: রাসায়নিক বিক্রিয়া ও সমীকরণ', color: '#16a34a', next: 'lesson-05-minerals.html' });
+const $ = L.$;
+
+L.sort($('sortChange'), {
+  key: 'change',
+  buckets: [['ph', '🧊 ভৌত<br><small>নতুন পদার্থ নেই</small>', '#0284c7'], ['ch', '🔥 রাসায়নিক<br><small>নতুন পদার্থ</small>', '#dc2626']],
+  items: [['বরফ গলা', 'ph', 'বরফ, পানি দুটোই H2O।'], ['কাগজ পোড়ানো', 'ch', 'ছাই আর ধোঁয়া নতুন পদার্থ।'], ['লোহায় মরিচা', 'ch', 'মরিচা নতুন পদার্থ (Fe2O3·nH2O)।'], ['পানিতে চিনি গোলা', 'ph', 'পানি শুকালে চিনি ফেরত পাবে।'], ['ডিম সেদ্ধ', 'ch', 'রান্না করা ডিম আর কাঁচা হয় না।'], ['দুধ থেকে দই', 'ch', 'দইয়ে নতুন পদার্থ তৈরি হয়।'], ['কাচ ভাঙা', 'ph', 'টুকরাগুলোও কাচ।'], ['পানি ফুটে বাষ্প', 'ph', 'বাষ্পও H2O।'], ['গ্যাসের চুলা জ্বলা', 'ch', 'গ্যাস পুড়ে CO2 ও পানি হয়।'], ['মোম গলা', 'ph', 'গলা মোম ঠান্ডা হলে আবার মোম।']]
+});
+
+/* ---- atom dance ---- */
+(() => {
+  const scenes = [
+    { name: 'কয়লা পোড়া', eqA: 'C + O2', eqB: 'CO2', full: 'C + O2 -> CO2', text: 'কার্বন (কয়লা) অক্সিজেনে পুড়ে কার্বন ডাই-অক্সাইড হয়। 🔥',
+      at: [['C', 80, 100, 200, 100], ['O', 240, 100, 164, 100], ['O', 276, 100, 236, 100]], bA: [[1, 2]], bB: [[0, 1], [0, 2]] },
+    { name: 'পানি তৈরি', eqA: '2H2 + O2', eqB: '2H2O', full: '2H2 + O2 -> 2H2O', text: 'হাইড্রোজেন আর অক্সিজেন মিলে পানি। 💧',
+      at: [['H', 50, 60, 112, 86], ['H', 84, 60, 168, 86], ['H', 50, 140, 232, 156], ['H', 84, 140, 288, 156], ['O', 240, 100, 140, 62], ['O', 276, 100, 260, 132]], bA: [[0, 1], [2, 3], [4, 5]], bB: [[4, 0], [4, 1], [5, 2], [5, 3]] },
+    { name: 'চুনাপাথর গরম', eqA: 'CaCO3', eqB: 'CaO + CO2', full: 'CaCO3 -D-> CaO + CO2', text: 'চুনাপাথর গরম করলে চুন (CaO) আর CO2 গ্যাস। পাঠ ৭-এ এর নাম শিখবে: ভস্মীকরণ!',
+      at: [['Ca', 90, 110, 90, 130], ['O', 132, 110, 128, 130], ['C', 172, 110, 280, 60], ['O', 204, 84, 244, 60], ['O', 204, 136, 316, 60]], bA: [[0, 1], [1, 2], [2, 3], [2, 4]], bB: [[0, 1], [2, 3], [2, 4]] },
+    { name: 'লোহা নিষ্কাশন', eqA: 'Fe2O3 + 3C', eqB: '2Fe + 3CO', full: 'Fe2O3 + 3C -> 2Fe + 3CO', text: 'কার্বন লোহার আকরিক থেকে অক্সিজেন কেড়ে নেয়, লোহা মুক্ত হয়! (পাঠ ৯)',
+      at: [['Fe', 70, 100, 80, 100], ['Fe', 140, 100, 118, 100], ['O', 105, 62, 302, 40], ['O', 105, 138, 302, 100], ['O', 178, 100, 302, 160], ['C', 270, 40, 266, 40], ['C', 270, 100, 266, 100], ['C', 270, 160, 266, 160]], bA: [[0, 2], [0, 3], [1, 2], [1, 3], [1, 4]], bB: [[0, 1], [5, 2], [6, 3], [7, 4]] }
+  ];
+  let k = 0, after = false;
+  const done = new Set();
+  scenes.forEach((s, i) => { const b = L.h('button', null, s.name); b.onclick = () => { k = i; after = false; L.pop(); draw(); }; $('danceBtns').append(b); });
+  function bonds(list, idx, cls) {
+    const s = scenes[k];
+    return `<g class="bonds ${cls}" opacity="${(cls === 'A') !== after ? 1 : 0}">` + list.map(([a, b]) => { const p = s.at[a], q = s.at[b], o = idx; return `<line x1="${p[o]}" y1="${p[o + 1]}" x2="${q[o]}" y2="${q[o + 1]}" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>`; }).join('') + '</g>';
+  }
+  function draw() {
+    const s = scenes[k];
+    [...$('danceBtns').children].forEach((b, i) => b.classList.toggle('on', i === k));
+    $('dance').innerHTML = bonds(s.bA, 1, 'A') + bonds(s.bB, 3, 'B') + s.at.map(([e, x1, y1, x2, y2]) => `<g class="a" style="transform:translate(${after ? x2 : x1}px,${after ? y2 : y1}px)">${L.ball(e, 0, 0, 17)}</g>`).join('');
+    $('danceEq').textContent = after ? s.full : s.eqA + ' -> ?';
+    $('go').textContent = after ? '↺ আবার শুরুর অবস্থা' : '🔥 বিক্রিয়া ঘটাও';
+    const count = {};
+    s.at.forEach(([e]) => count[e] = (count[e] || 0) + 1);
+    const c = Object.entries(count).map(([e, n]) => `${e}: ${n}টি`).join(', ');
+    L.say($('danceOut'), after ? `${s.text}<br>🧮 পরমাণু গোনো: আগে ${c} · পরে ${c}. <b>একই!</b> শুধু জোড়া বদলেছে।` : `শুরুতে: <b>${s.eqA}</b>। পরমাণু: ${c}। এবার বিক্রিয়া ঘটাও!`, after ? 'good' : 'info');
+  }
+  $('go').onclick = () => {
+    after = !after;
+    const g = $('dance');
+    g.querySelectorAll('.bonds').forEach(b => b.setAttribute('opacity', 0));
+    const s = scenes[k];
+    g.querySelectorAll('g.a').forEach((a, i) => { const p = s.at[i]; a.style.transform = `translate(${after ? p[3] : p[1]}px,${after ? p[4] : p[2]}px)`; });
+    if (after) { L.good(); done.add(k); if (done.size === scenes.length) L.win('dance'); } else L.pop();
+    setTimeout(draw, 1000);
+  };
+  draw();
+})();
+
+/* ---- equation reader ---- */
+(() => {
+  const eqs = [
+    { name: 'চুনাপাথর', toks: [['CaCO3', 'ক্যালসিয়াম কার্বনেট (চুনাপাথর)। তীরের বামে, তাই <b>বিক্রিয়ক</b>: শুরুতে যা ছিল।'], ['-D->', 'তীর মানে "পরিণত হয় / তৈরি করে"। উপরের Δ মানে <b>তাপ দেওয়া হয়েছে</b>।'], ['CaO', 'ক্যালসিয়াম অক্সাইড (চুন)। তীরের ডানে, তাই <b>উৎপাদ</b>।'], ['+', '"এবং"'], ['CO2', 'কার্বন ডাই-অক্সাইড গ্যাস, আরেকটি <b>উৎপাদ</b>।']], say: 'ক্যালসিয়াম কার্বনেটকে তাপ দিলে ক্যালসিয়াম অক্সাইড এবং কার্বন ডাই-অক্সাইড তৈরি হয়।' },
+    { name: 'গ্যালেনা', toks: [['2PbS', 'সামনের 2 মানে <b>দুটি</b> PbS (লেড সালফাইড) অণু।'], ['+', '"এবং"'], ['3O2', '<b>তিনটি</b> অক্সিজেন অণু (বাতাস থেকে)।'], ['-D->', 'তাপ দিলে তৈরি হয়।'], ['2PbO', 'দুটি লেড অক্সাইড।'], ['+', '"এবং"'], ['2SO2', 'দুটি সালফার ডাই-অক্সাইড (ঝাঁঝালো, বিষাক্ত গ্যাস)।']], say: 'দুই অণু লেড সালফাইড আর তিন অণু অক্সিজেনকে তাপ দিলে দুই অণু লেড অক্সাইড আর দুই অণু সালফার ডাই-অক্সাইড তৈরি হয়।' },
+    { name: 'অধঃক্ষেপ', toks: [['NaAlO2', 'সোডিয়াম অ্যালুমিনেট (পানিতে দ্রবীভূত)।'], ['+', '"এবং"'], ['2H2O', 'দুটি পানির অণু।'], ['->', 'তৈরি করে। (এখানে তাপের চিহ্ন নেই)'], ['Al(OH)3↓', 'অ্যালুমিনিয়াম হাইড্রক্সাইড। <b>↓ মানে অধঃক্ষেপ</b>: সাদা কঠিন হয়ে পাত্রের তলায় জমে।'], ['+', '"এবং"'], ['NaOH', 'সোডিয়াম হাইড্রক্সাইড, পানিতে দ্রবীভূত থাকে।']], say: 'সোডিয়াম অ্যালুমিনেট পানির সাথে বিক্রিয়া করে অ্যালুমিনিয়াম হাইড্রক্সাইডের অধঃক্ষেপ এবং সোডিয়াম হাইড্রক্সাইড তৈরি করে।' }
+  ];
+  let k = 0;
+  const seen = new Set();
+  eqs.forEach((e, i) => { const b = L.h('button', null, e.name); b.onclick = () => { k = i; L.pop(); draw(); }; $('eqPick').append(b); });
+  function draw() {
+    [...$('eqPick').children].forEach((b, i) => b.classList.toggle('on', i === k));
+    $('reader').innerHTML = '';
+    $('sentence').hidden = true;
+    $('readOut').className = 'box'; $('readOut').textContent = 'একটি অংশে চাপ দাও।';
+    eqs[k].toks.forEach(([t, m], j) => {
+      const b = L.h('button', 'tok' + (seen.has(k + ':' + j) ? ' seen' : ''), t);
+      b.onclick = () => {
+        $('reader').querySelectorAll('.tok').forEach(x => x.classList.remove('sel'));
+        b.classList.add('sel', 'seen'); L.pop();
+        L.say($('readOut'), `<b>${L.f(t)}</b> → ${m}`, 'info');
+        seen.add(k + ':' + j);
+        if (seen.size >= 12) L.star('reader');
+      };
+      $('reader').append(b);
+    });
+  }
+  $('sentenceBtn').onclick = () => { L.say($('sentence'), '📢 ' + eqs[k].say, 'good'); L.pop(); };
+  draw();
+})();
+
+L.sort($('sortRP'), {
+  key: 'rp',
+  buckets: [['r', '⬅️ বিক্রিয়ক<br><small>(শুরুতে ছিল)</small>', '#16a34a'], ['p', 'উৎপাদ ➡️<br><small>(তৈরি হলো)</small>', '#9333ea']],
+  items: [['PbS', 'r', 'তীরের বামে।'], ['O2', 'r', 'বাতাসের অক্সিজেন, তীরের বামে।'], ['PbO', 'p', 'তীরের ডানে।'], ['SO2', 'p', 'তীরের ডানে, গ্যাস হয়ে বেরিয়ে যায়।']]
+});
+
+L.balancer($('bal'), [
+  { L: ['H2', 'O2'], R: ['H2O'], title: 'পানি', intro: 'শুরু করি সহজটা দিয়ে। বামে O 2টি, ডানে 1টি। ডানের H2O-এর ▲ চাপো।', hint: 'H2O-কে 2 করো, তারপর H গোনো। H মেলাতে H2-কেও 2 করো।', done: '2H2 + O2 -> 2H2O' },
+  { L: ['Mg', 'O2'], R: ['MgO'], title: 'ম্যাগনেসিয়াম জ্বলা', hint: 'O মেলাতে MgO-কে 2 করো। তারপর Mg-কে 2 করো।', done: '2Mg + O2 -> 2MgO। ম্যাগনেসিয়াম ফিতা জ্বলার বিক্রিয়া।' },
+  { L: ['Na', 'Cl2'], R: ['NaCl'], title: 'লবণ', hint: 'Cl মেলাতে NaCl-কে 2 করো, তারপর Na।', done: '2Na + Cl2 -> 2NaCl' },
+  { L: ['Al', 'O2'], R: ['Al2O3'], title: 'তোমার প্রশ্ন!', hint: 'O আগে: 2 আর 3 দুটো দিয়েই ভাগ যায় 6। তাই O2-কে 3, Al2O3-কে 2। এবার ডানে Al কয়টি? বামে সেটাই দাও।', done: '4Al + 3O2 -> 2Al2O3। অ্যালুমিনিয়ামের উপর অক্সাইডের পাতলা স্তর এভাবেই পড়ে।' },
+  { L: ['ZnS', 'O2'], R: ['ZnO', 'SO2'], title: 'তাপজারণ', hint: 'Zn আর S এমনিতেই মেলানো। O: ডানে প্রতি জোড়ায় 1 + 2 = 3টি। ZnS, ZnO, SO2 সবাইকে 2 করলে ডানে O 6টি। তাহলে O2 কত?', done: '2ZnS + 3O2 -> 2ZnO + 2SO2 (পাঠ ৭-এ আসবে)' },
+  { L: ['Fe2O3', 'C'], R: ['Fe', 'CO'], title: 'বইয়ের ভুল খোঁজো!', hint: 'বামে Fe 2টি, তাই ডানে 2Fe। O 3টি, তাই 3CO। তাহলে C কয়টি?', done: 'Fe2O3 + 3C -> 2Fe + 3CO। বইয়ের পৃষ্ঠা ২৪৬-এ Fe-এর সামনে 2 ছাপা হয়নি। তুমি ভুলটা ধরে ফেলেছ! 🕵️' },
+  { L: ['Fe3O4', 'CO'], R: ['Fe', 'CO2'], title: 'আরেকটা বইয়ের ভুল!', hint: 'Fe: ডানে 3Fe। O: বামে Fe3O4-এ 4টি। প্রতিটি CO একটি করে O নিয়ে CO2 হয়, তাই 4CO আর 4CO2।', done: 'Fe3O4 + 4CO -> 3Fe + 4CO2। এটাও বইয়ের ২৪৬ পৃষ্ঠায় না মিলিয়ে ছাপা।' },
+  { L: ['CaCO3'], R: ['CaO', 'CO2'], title: 'চালাকি প্রশ্ন', hint: 'আগে গুনে দেখো। কিছু বদলানোর দরকার আছে কি?', done: 'আগে থেকেই মেলানো ছিল! সবসময় আগে গুনে নেবে।' }
+], 'bal');
+
+L.steps($('alSteps'), [
+  { label: '১. গুনে দেখো', text: 'বামে: Al 1টি, O 2টি। ডানে: Al 2টি, O 3টি। কোনোটাই মেলেনি। ❌', run: () => { $('alEq').textContent = 'Al + O2 -> Al2O3'; } },
+  { label: '২. আগে O মেলাও', text: 'O বামে জোড়ায় জোড়ায় (2), ডানে তিনটি করে (3)। 2 আর 3 দুটো দিয়েই ভাগ যায় এমন ছোট সংখ্যা <b>6</b>। তাই 3O2 (3 × 2 = 6) আর 2Al2O3 (2 × 3 = 6)।', run: () => { $('alEq').textContent = 'Al + 3O2 -> 2Al2O3'; } },
+  { label: '৩. এবার Al মেলাও', text: 'ডানে 2Al2O3 মানে Al = 2 × 2 = <b>4টি</b>। তাই বামে 4Al।', run: () => { $('alEq').textContent = '4Al + 3O2 -> 2Al2O3'; } },
+  { label: '৪. শেষবার যাচাই', text: 'Al: 4 = 4 ✅ &nbsp; O: 6 = 6 ✅ &nbsp; মিলে গেছে! 🎉' }
+], 'alSteps', () => { $('alEq').textContent = 'Al + O2 -> Al2O3'; });
+
+L.quiz($('quiz'), [
+  ['কোনটি রাসায়নিক পরিবর্তন?', ['কাগজ পোড়ানো', 'বরফ গলা', 'চিনি গোলা'], 'কাগজ পুড়ে নতুন পদার্থ (ছাই, ধোঁয়া) হয়।'],
+  ['সমীকরণে তীরের বামে কী থাকে?', ['বিক্রিয়ক', 'উৎপাদ', 'শুধু তাপ'], 'বামে শুরুর পদার্থ: বিক্রিয়ক।'],
+  ['Δ চিহ্ন মানে কী?', ['তাপ দেওয়া', 'ঠান্ডা করা', 'পানি দেওয়া'], 'Δ = তাপ।'],
+  ['↓ চিহ্ন মানে কী?', ['অধঃক্ষেপ (তলায় জমে)', 'গ্যাস উড়ে যায়', 'তাপ বের হয়'], '↓ = অধঃক্ষেপ।'],
+  ['সমীকরণ মেলাতে কী বদলানো যায়?', ['শুধু সামনের সহগ', 'নিচের ছোট সংখ্যা', 'মৌলের প্রতীক'], 'ছোট সংখ্যা বদলালে পদার্থটাই বদলে যায়।'],
+  ['কেন সমীকরণ মেলাতে হয়?', ['বিক্রিয়ায় পরমাণু তৈরি বা ধ্বংস হয় না', 'দেখতে সুন্দর লাগে', 'তীর ঠিক রাখতে'], 'ভরের সংরক্ষণ সূত্র।'],
+  ['Fe2O3 + 3C -> ?Fe + 3CO-তে ? কত?', ['2', '1', '3'], 'বামে Fe2O3-এ 2টি Fe।'],
+  ['4Al + 3O2 -> 2Al2O3-এ ডানে মোট কয়টি O?', ['6', '3', '5'], '2 × 3 = 6।']
+], 'quiz');
+</script>
+</body>
+</html>

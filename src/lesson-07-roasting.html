@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ৭: ভস্মীকরণ ও তাপজারণ</title>
+<!--#common-->
+<style>
+  #thief .mv{transition:transform .7s cubic-bezier(.5,1.4,.5,1)}
+  .ores{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .ores button{min-width:96px}
+  .therm{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700}
+  .therm input{width:220px;accent-color:var(--c)}
+  .ph{height:14px;border-radius:7px;background:linear-gradient(90deg,#dc2626,#f97316,#facc15,#22c55e,#3b82f6,#7c3aed);position:relative;margin:6px 0 18px}
+  .ph i{position:absolute;top:-6px;width:4px;height:26px;background:#111;border-radius:2px;transition:left 1s}
+  .ph b{position:absolute;top:14px;font-size:.75rem;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>কার্বন চোরের ঝামেলা 🦹</h2>
+  <p>মনে আছে পাঠ ২? <b>কার্বন</b> হলো অক্সিজেন চোর: ধাতুর <b>অক্সাইড</b> থেকে অক্সিজেন ছিনিয়ে নিয়ে ধাতুকে মুক্ত করে দেয়।</p>
+  <p>কিন্তু সব আকরিক তো অক্সাইড না! কার্বন চোরকে নিচের তিনটি জিংক আকরিকের কাছে পাঠাও।</p>
+  <p class="tip">👆 যেকোনো আকরিকের ছবিতে চাপ দাও</p>
+  <svg id="thief" viewBox="0 0 360 230" aria-label="কার্বন চোর ও তিনটি আকরিক"></svg>
+  <div class="box" id="thiefOut" hidden></div>
+  <div id="thiefGot" class="row"></div>
+</section>
+
+<section>
+  <h2>দুটি জাদুর চুলা 🔥</h2>
+  <p>তাই ধাতু বের করার আগে আকরিককে <b>অক্সাইডে রূপান্তর</b> করতে হয়। এর দুটি উপায়। কার্ড উল্টে দেখো:</p>
+  <div class="cards">
+    <div class="flip"><div class="front">🔥 ভস্মীকরণ<br><small>(ক্যালসিনেশন)</small></div><div class="back"><b>বাতাস ছাড়া বা সীমিত বাতাসে</b> গলনাঙ্কের নিচে তাপ।<br>কার্বনেট আকরিক ⟶ CO2 বেরিয়ে যায়<br>পানিযুক্ত আকরিক ⟶ H2O বেরিয়ে যায়</div></div>
+    <div class="flip"><div class="front">💨🔥 তাপজারণ<br><small>(রোস্টিং)</small></div><div class="back"><b>প্রচুর বাতাসে</b> গলনাঙ্কের নিচে তাপ।<br>সালফাইড আকরিক ⟶ S বেরিয়ে যায় SO2 হয়ে, তার জায়গায় বসে O</div></div>
+  </div>
+  <div class="box tip">🧠 মনে রাখার কৌশল: <b>"কার্বনেট-পানি, ভস্মে যায়; সালফাইড বাতাস খায়।"</b></div>
+  <div class="flip"><div class="front">🤔 গলনাঙ্কের <b>নিচে</b> কেন?</div><div class="back">গলে গেলে আকরিক দলা পাকিয়ে যায়। তখন গ্যাস ভেতর থেকে বের হতে পারে না, বাতাসও ভেতরে ঢুকতে পারে না। গুঁড়া অবস্থায় থাকলে সব কণা গরম বাতাসের ছোঁয়া পায়।</div></div>
+  <div class="flip"><div class="front">🤔 "তাপজারণ" নাম কেন?</div><div class="back"><b>তাপ</b> দিয়ে <b>জারণ</b>! সালফাইডের S অক্সিজেনের সাথে যুক্ত হয়ে SO2 হয়, আর ধাতুও অক্সিজেন পায়। অক্সিজেন যুক্ত হওয়া মানেই জারণ (পাঠ ২)।</div></div>
+</section>
+
+<section>
+  <h2>চুলা চালাও! 🏭</h2>
+  <p>১) একটি আকরিক বাছো ২) বাতাস ঠিক করো ৩) তাপ ঠিক করো ৪) চালাও। পাঁচটি আকরিকই অক্সাইডে বদলাতে পারলে তুমি চুলার ওস্তাদ!</p>
+  <div class="ores" id="oreBtns"></div>
+  <svg id="furnace" viewBox="0 0 360 260" aria-label="চুলা"></svg>
+  <div class="row"><button id="air">💨 বাতাস: বন্ধ</button></div>
+  <div class="therm">🌡️ <input type="range" id="temp" min="0" max="1400" step="50" value="200" aria-label="তাপমাত্রা"> <span id="tempV"></span></div>
+  <div class="row"><button class="fill" id="go">▶ চালাও</button></div>
+  <div class="box" id="furOut">আগে একটি আকরিক বাছো।</div>
+  <div id="furGot" class="row"></div>
+  <p class="tip">তাপমাত্রাগুলো খেলার সুবিধার জন্য আনুমানিক।</p>
+</section>
+
+<section>
+  <h2>পরমাণু গুনে মিলাও ⚖️</h2>
+  <p>চুলায় যা যা হলো, তার সমীকরণ নিজে সমতা করো। পাঠ ৪-এর মতোই।</p>
+  <div id="bal"></div>
+</section>
+
+<section>
+  <h2>কে কোন দলে? 🗂️</h2>
+  <div id="sortRC"></div>
+</section>
+
+<section>
+  <h2>SO2 গেল কোথায়? ☁️</h2>
+  <p>তাপজারণে প্রচুর <b>সালফার ডাইঅক্সাইড</b> (SO2) গ্যাস বের হয়। এটি আকাশে গেলে কী হয়? দুটোই চেষ্টা করো:</p>
+  <svg id="sky" viewBox="0 0 360 230" aria-label="কারখানা ও আকাশ"></svg>
+  <div class="ph" id="ph"><i></i><b style="left:0%">0</b><b style="left:50%">7</b><b style="left:100%">14</b></div>
+  <div class="row"><button id="trap">♻️ SO2 ধরার যন্ত্র: বন্ধ</button><button class="fill" id="smoke">🏭 কারখানা চালাও</button></div>
+  <div class="box" id="skyOut">বৃষ্টির পানির pH এখন প্রায় 7 এর কাছে (মিটারে কালো দাগ)।</div>
+  <div class="flip"><div class="front">🧪 SO2 থেকে এসিড বৃষ্টি কীভাবে?</div><div class="back">SO2 বৃষ্টির পানিতে মিশে সালফিউরাস এসিড হয়:<div class="eq">SO2 + H2O -> H2SO3</div>এসিড বৃষ্টিতে গাছপালা, মাছ, দালানের ক্ষতি হয়।</div></div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <div class="box"><b>১.</b> ভস্মীকরণ আর তাপজারণের দুটি পার্থক্য বলো।<br><b>২.</b> জিংক ব্লেন্ড (ZnS) থেকে ZnO কীভাবে পাবে? সমীকরণ লেখো।<br><b>৩.</b> ক্যালামাইন (ZnCO3) থেকে ZnO কীভাবে পাবে? সমীকরণ লেখো।<br><b>৪.</b> তাপজারণের গ্যাস পরিবেশের জন্য ক্ষতিকর কেন?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden>
+    <b>১.</b> ভস্মীকরণ হয় বাতাস ছাড়া বা সীমিত বাতাসে, কার্বনেট ও পানিযুক্ত আকরিকের জন্য, বের হয় CO2 বা H2O। তাপজারণ হয় প্রচুর বাতাসে, সালফাইড আকরিকের জন্য, বের হয় SO2। দুটোতেই তাপ গলনাঙ্কের নিচে থাকে আর শেষে অক্সাইড পাওয়া যায়।<br>
+    <b>২.</b> তাপজারণ: <div class="eq">2ZnS + 3O2 -D-> 2ZnO + 2SO2</div>
+    <b>৩.</b> ভস্মীকরণ: <div class="eq">ZnCO3 -D-> ZnO + CO2</div>
+    <b>৪.</b> SO2 বৃষ্টির পানিতে মিশে H2SO3 এসিড তৈরি করে, যা এসিড বৃষ্টি ঘটায়। তাই SO2 ধরে সালফিউরিক এসিড বানানো ভালো (পাঠ ১২)।
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l7', title: 'পাঠ ৭: ভস্মীকরণ ও তাপজারণ', color: '#ea580c', next: 'lesson-08-reduction.html' });
+const $ = L.$;
+
+/* ---- carbon thief ---- */
+(() => {
+  const svg = $('thief');
+  const X = { o: 60, c: 180, s: 300 };
+  const tried = new Set();
+  let busy = false;
+  function draw() {
+    svg.innerHTML =
+      `<g class="tap" data-k="o"><rect x="10" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 45, 62, 18)}<g class="mv" id="oO">${L.ball('O', 80, 62, 14)}</g><text x="60" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnO</text></g>`
+      + `<g class="tap" data-k="c"><rect x="130" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 155, 62, 16)}${L.ball('C', 187, 62, 12)}${L.ball('O', 210, 44, 10)}${L.ball('O', 212, 64, 10)}${L.ball('O', 205, 84, 10)}<text x="180" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnCO3</text></g>`
+      + `<g class="tap" data-k="s"><rect x="250" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 283, 62, 18)}${L.ball('S', 318, 62, 15)}<text x="300" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnS</text></g>`
+      + `<g class="mv" id="thf" style="transform:translate(180px,185px)"><circle r="20" fill="#1f2937"/><rect x="-16" y="-8" width="32" height="9" rx="4" fill="#111"/><circle cx="-7" cy="-4" r="3" fill="#fff"/><circle cx="7" cy="-4" r="3" fill="#fff"/><text y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">C</text></g>`;
+    $('thiefGot').innerHTML = [['o', 'ZnO'], ['c', 'ZnCO3'], ['s', 'ZnS']].map(([k, n]) => `<span class="pill ${tried.has(k) ? 'done' : ''}">${tried.has(k) ? '✅' : '⬜'} ${n}</span>`).join('');
+  }
+  svg.addEventListener('click', e => {
+    const g = e.target.closest('[data-k]');
+    if (!g || busy) return;
+    busy = true;
+    const k = g.dataset.k;
+    draw();
+    const t = $('thf');
+    L.pop();
+    requestAnimationFrame(() => { t.style.transform = `translate(${X[k]}px,150px)`; });
+    setTimeout(() => {
+      if (k === 'o') {
+        $('oO').style.transform = 'translate(-20px,80px)';
+        L.good();
+        L.say($('thiefOut'), '✅ কার্বন সহজেই অক্সিজেন ছিনিয়ে নিল! পড়ে রইল চকচকে <b>জিংক ধাতু</b>।<div class="eq">ZnO + C -> Zn + CO</div>', 'good');
+      } else if (k === 'c') {
+        L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
+        L.say($('thiefOut'), '😵 এখানে Zn-এর সাথে পুরো <b>CO3</b> দল জোড়া লেগে আছে, সোজা Zn-O জোড়া নেই। আগে গরম করে CO2 তাড়াতে হবে, তাহলে থাকবে ZnO। এটাই <b>ভস্মীকরণ</b>।', 'warn');
+      } else {
+        L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
+        L.say($('thiefOut'), '😵 এখানে তো <b>অক্সিজেনই নেই</b>! আছে সালফার (S)। চোর কী চুরি করবে? আগে বাতাসে গরম করে S-কে তাড়িয়ে O বসাতে হবে। এটাই <b>তাপজারণ</b>।', 'warn');
+      }
+      tried.add(k);
+      setTimeout(() => {
+        draw(); busy = false;
+        if (tried.size === 3 && !svg.dataset.won) { svg.dataset.won = 1; L.win('thief'); L.say($('thiefOut'), '🎉 বুঝে গেছ! কার্বন চোর শুধু <b>অক্সাইড</b> থেকে চুরি করতে পারে। তাই আগে কার্বনেট আর সালফাইডকে অক্সাইড বানাতে হয়।', 'good'); }
+      }, 1800);
+    }, 750);
+  });
+  draw();
+})();
+
+/* ---- furnace simulator ---- */
+(() => {
+  const ORES = {
+    cal: { n: 'ক্যালামাইন', f: 'ZnCO3', t: 'c', need: 300, max: 1000, gas: 'CO2', prod: 'ZnO', c1: '#d6d3d1', c2: '#ffffff', eq: 'ZnCO3 -D-> ZnO + CO2' },
+    lime: { n: 'চুনাপাথর', f: 'CaCO3', t: 'c', need: 850, max: 1300, gas: 'CO2', prod: 'CaO (চুন)', c1: '#a8a29e', c2: '#ffffff', eq: 'CaCO3 -D-> CaO + CO2' },
+    lim: { n: 'লিমোনাইট', f: 'Fe2O3·3H2O', t: 'c', need: 300, max: 1000, gas: 'H2O', prod: 'Fe2O3', c1: '#ca8a04', c2: '#991b1b', eq: 'Fe2O3·3H2O -D-> Fe2O3 + 3H2O' },
+    gal: { n: 'গ্যালেনা', f: 'PbS', t: 'r', need: 600, max: 1000, gas: 'SO2', prod: 'PbO', c1: '#475569', c2: '#facc15', eq: '2PbS + 3O2 -D-> 2PbO + 2SO2' },
+    zb: { n: 'জিংক ব্লেন্ড', f: 'ZnS', t: 'r', need: 700, max: 1100, gas: 'SO2', prod: 'ZnO', c1: '#78350f', c2: '#ffffff', eq: '2ZnS + 3O2 -D-> 2ZnO + 2SO2' }
+  };
+  const svg = $('furnace'), done = new Set();
+  let ore = null, air = false, temp = 200, prog = 0, mode = 'idle', gas = [], melt = 0, frame = 0;
+  Object.entries(ORES).forEach(([k, o]) => {
+    const b = L.h('button', 'chip', `${o.n}<br><b>${o.f}</b>`);
+    b.onclick = () => { if (mode === 'run') return; ore = k; prog = 0; melt = 0; mode = 'idle'; gas = []; [...$('oreBtns').children].forEach(x => x.classList.toggle('sel', x === b)); L.pop(); L.say($('furOut'), `${o.n} (${o.f}) চুলায় দেওয়া হলো। এবার বাতাস আর তাপ ঠিক করো, তারপর ▶ চালাও।`, 'info'); };
+    $('oreBtns').append(b);
+  });
+  const setT = () => { temp = +$('temp').value; $('tempV').textContent = temp + '°C'; };
+  $('temp').oninput = setT; setT();
+  $('air').onclick = () => { if (mode === 'run') return; air = !air; $('air').textContent = '💨 বাতাস: ' + (air ? 'চালু (প্রচুর)' : 'বন্ধ'); $('air').classList.toggle('on', air); L.pop(); };
+  const drawGot = () => { $('furGot').innerHTML = Object.entries(ORES).map(([k, o]) => `<span class="pill ${done.has(k) ? 'done' : ''}">${done.has(k) ? '✅' : '⬜'} ${o.f}</span>`).join(''); };
+  drawGot();
+
+  function finish() {
+    const o = ORES[ore];
+    if (temp >= o.max) {
+      mode = 'melt';
+      L.bad(); L.say($('furOut'), `😖 অতিরিক্ত তাপ! আকরিক <b>গলে দলা পাকিয়ে গেল</b>। এখন ভেতর থেকে গ্যাস বের হতে পারে না, বাতাসও ঢুকতে পারে না। তাপ <b>গলনাঙ্কের নিচে</b> রাখো।`, 'bad');
+      return;
+    }
+    if (temp < o.need) { mode = 'idle'; L.bad(); L.say($('furOut'), '🥶 তাপ খুব কম। কিছুই বদলাল না। তাপ বাড়াও (তবে গলিয়ে ফেলো না)।', 'warn'); return; }
+    if (o.t === 'r' && !air) { mode = 'idle'; L.bad(); L.say($('furOut'), `🤔 তাপ ঠিক আছে, কিন্তু কিছুই হলো না! ${o.f}-তে অক্সিজেন নেই, অক্সিজেন আসবে কোথা থেকে? <b>বাতাস চালু</b> করো।`, 'warn'); return; }
+    mode = 'ok';
+    let msg = `🎉 পেলাম <b>${o.prod}</b>! বেরিয়ে গেল <b>${o.gas}</b>।<div class="eq">${o.eq}</div>` + (o.t === 'c' ? 'এটা <b>ভস্মীকরণ</b>।' : 'এটা <b>তাপজারণ</b>।');
+    if (o.t === 'c' && air) { msg += '<br>💡 কাজ হলো, কিন্তু ভস্মীকরণে বাড়তি বাতাস লাগে না। বাতাস <b>বন্ধ</b> রেখে আবার করলে তারা পাবে।'; L.say($('furOut'), msg, 'warn'); L.good(); return; }
+    L.say($('furOut'), msg, 'good');
+    if (!done.has(ore)) { done.add(ore); drawGot(); L.good(); L.star('f-' + ore); }
+    if (done.size === 5 && !svg.dataset.won) { svg.dataset.won = 1; L.win('furnace'); L.say($('furOut'), msg + '<br><br>🏆 পাঁচটিই পারলে! তুমি চুলার ওস্তাদ!', 'good'); }
+  }
+  $('go').onclick = () => {
+    if (!ore) { L.bad(); L.say($('furOut'), 'আগে উপরে একটি আকরিক বাছো।', 'warn'); return; }
+    if (mode === 'run') return;
+    prog = 0; melt = 0; gas = []; mode = 'run'; L.pop();
+    L.say($('furOut'), 'চুলা জ্বলছে... 🔥', 'info');
+    setTimeout(finish, 2600);
+  };
+
+  function step() {
+    frame++;
+    const o = ore && ORES[ore];
+    const hot = temp / 1400;
+    const working = mode === 'run' && o && temp >= o.need && !(o.t === 'r' && !air);
+    if (mode === 'run' && o) { if (temp >= o.max) melt = Math.min(1, melt + .012); else if (working) prog = Math.min(1, prog + .008); }
+    if (working && temp < o.max && frame % 6 === 0) gas.push({ x: 170 + Math.random() * 20, y: 140 });
+    gas.forEach(g => { g.y -= 1.4; g.x += Math.sin(g.y * .1) * .5; });
+    gas = gas.filter(g => g.y > -10);
+    let s = `<rect x="80" y="60" width="200" height="190" rx="10" fill="#7c2d12"/><rect x="155" y="6" width="50" height="58" fill="#7c2d12"/>`;
+    for (let r = 0; r < 9; r++) for (let c = 0; c < 5; c++) if (c < 4 || r % 2 === 0) s += `<rect x="${82 + c * 40 + (r % 2) * 20}" y="${62 + r * 21}" width="36" height="17" rx="2" fill="#9a3412" opacity=".7"/>`;
+    s += `<rect x="105" y="85" width="150" height="140" rx="8" fill="${L.mix('#1c1917', '#7f1d1d', hot)}"/>`;
+    if (air) s += `<path d="M10 175 H100" stroke="#38bdf8" stroke-width="10"/>` + [0, 1, 2].map(i => `<text x="${20 + ((frame * 1.5 + i * 30) % 80)}" y="168" font-size="11" fill="#0369a1" font-weight="700">O2</text>`).join('');
+    const fl = 6 + hot * 26;
+    for (let i = 0; i < 6; i++) s += `<path d="M${125 + i * 22} 222 q8 ${-fl - Math.sin(frame * .3 + i) * 4} 16 0 z" fill="${hot > .6 ? '#fde047' : '#fb923c'}" opacity=".9"/>`;
+    s += `<path d="M135 150 L225 150 L215 195 L145 195 Z" fill="#e7e5e4" stroke="#a8a29e" stroke-width="3"/>`;
+    if (o) {
+      if (melt > 0) s += `<ellipse cx="180" cy="${184 - melt * 4}" rx="${34 - melt * 4}" ry="${8 + melt * 4}" fill="${o.c1}" stroke="#0005"/>`;
+      else for (let i = 0; i < 22; i++) s += `<circle cx="${148 + (i * 29 % 64)}" cy="${188 - (i * 7 % 26)}" r="5" fill="${L.mix(o.c1, o.c2, prog)}" stroke="#0003"/>`;
+      s += `<text x="180" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${prog >= 1 ? o.prod : o.f}</text>`;
+    }
+    gas.forEach(g => { s += `<text x="${g.x}" y="${g.y}" font-size="11" font-weight="700" fill="${o && o.gas === 'SO2' ? '#fde047' : '#e0f2fe'}" text-anchor="middle">${o ? o.gas : ''}</text>`; });
+    svg.innerHTML = s;
+  }
+  (function loop() { if (L.visible(svg)) step(); requestAnimationFrame(loop); })();
+})();
+
+L.balancer($('bal'), [
+  { L: ['ZnCO3'], R: ['ZnO', 'CO2'], title: 'ক্যালামাইন', intro: 'আগে গুনে দেখো, হয়তো কিছুই বদলাতে হবে না!', hint: 'দুই পাশে Zn, C, O গুনে দেখো। সব সমান? তাহলে সব 1।', done: 'ZnCO3 -D-> ZnO + CO2। আগে থেকেই সমতা ছিল!' },
+  { L: ['CaCO3'], R: ['CaO', 'CO2'], title: 'চুনাপাথর', hint: 'এটাও আগে থেকে সমতা।', done: 'CaCO3 -D-> CaO + CO2' },
+  { L: ['Fe2O3·3H2O'], R: ['Fe2O3', 'H2O'], title: 'লিমোনাইট', hint: 'বামে H কয়টি? 3×2 = 6। ডানে H2O-তে H 2টি। তাহলে H2O কয়টি লাগবে?', done: 'Fe2O3·3H2O -D-> Fe2O3 + 3H2O' },
+  { L: ['PbS', 'O2'], R: ['PbO', 'SO2'], title: 'গ্যালেনা', hint: 'Pb আর S এমনিতেই 1:1। O গুনো: ডানে PbO-তে 1 আর SO2-তে 2, মোট 3। কিন্তু বামে O2 আসে জোড়ায় জোড়ায়। তাই সব দ্বিগুণ করো: 2PbS, 2PbO, 2SO2, তারপর O2 কয়টি?', done: '2PbS + 3O2 -D-> 2PbO + 2SO2' },
+  { L: ['ZnS', 'O2'], R: ['ZnO', 'SO2'], title: 'জিংক ব্লেন্ড', hint: 'গ্যালেনার মতোই! শুধু Pb-এর জায়গায় Zn।', done: '2ZnS + 3O2 -D-> 2ZnO + 2SO2' }
+], 'bal');
+
+L.sort($('sortRC'), {
+  key: 'sort',
+  buckets: [['c', '🔥 ভস্মীকরণ', '#ea580c'], ['r', '💨🔥 তাপজারণ', '#0369a1'], ['b', '🤝 দুটোতেই', '#16a34a']],
+  items: [
+    ['কার্বনেট আকরিক (ZnCO3)', 'c', 'কার্বনেট থেকে CO2 তাড়ানো হয়।'],
+    ['পানিযুক্ত আকরিক (লিমোনাইট)', 'c', 'পানি বাষ্প হয়ে বেরিয়ে যায়।'],
+    ['সালফাইড আকরিক (PbS)', 'r', 'S তাড়িয়ে O বসাতে বাতাস লাগে।'],
+    ['বাতাস ছাড়া বা সীমিত বাতাসে', 'c', 'ভস্মীকরণে বাড়তি বাতাস লাগে না।'],
+    ['প্রচুর বাতাসে', 'r', 'অক্সিজেন লাগে S-কে SO2 বানাতে।'],
+    ['বের হয় CO2 বা H2O', 'c', 'যেমন ZnCO3 -> ZnO + CO2'],
+    ['বের হয় SO2', 'r', 'যেমন 2ZnS + 3O2 -> 2ZnO + 2SO2'],
+    ['গলনাঙ্কের নিচে তাপ', 'b', 'দুটোতেই আকরিক গুঁড়া অবস্থায় থাকে।', 'গলে গেলে কি ভালো?'],
+    ['শেষে অক্সাইড পাওয়া যায়', 'b', 'দুটো পদ্ধতিরই লক্ষ্য অক্সাইড বানানো।']
+  ]
+});
+
+/* ---- SO2 sky ---- */
+(() => {
+  const svg = $('sky');
+  let trap = false, run = 0, cloud = 0, drops = [], tank = 0, seen = new Set(), frame = 0, ph = 6.5;
+  $('trap').onclick = () => { trap = !trap; $('trap').textContent = '♻️ SO2 ধরার যন্ত্র: ' + (trap ? 'চালু' : 'বন্ধ'); $('trap').classList.toggle('on', trap); L.pop(); };
+  $('smoke').onclick = () => {
+    if (run > 0) return;
+    run = 240; L.pop();
+    L.say($('skyOut'), 'কারখানা চলছে...', 'info');
+  };
+  function step() {
+    frame++;
+    if (run > 0) {
+      run--;
+      if (trap) tank = Math.min(1, tank + .006); else cloud = Math.min(1, cloud + .006);
+      if (run === 0) {
+        if (trap) { seen.add('trap'); L.good(); L.say($('skyOut'), '🎉 SO2 ধরে কারখানায় পাঠানো হলো, সেখান থেকে বানানো হবে <b>সালফিউরিক এসিড</b> (H2SO4)। আকাশ পরিষ্কার, বৃষ্টি স্বাভাবিক!', 'good'); }
+        else { seen.add('free'); L.bad(); L.say($('skyOut'), '😟 SO2 আকাশে গিয়ে বৃষ্টির পানিতে মিশল। হলো <b>এসিড বৃষ্টি</b> (pH কমে প্রায় 4)। গাছের পাতা পুড়ে গেল! এবার ধরার যন্ত্র চালু করে আবার চালাও।', 'bad'); }
+        if (seen.size === 2 && !svg.dataset.won) { svg.dataset.won = 1; L.win('sky'); }
+      }
+    }
+    if (trap && run > 0) cloud = Math.max(0, cloud - .01);
+    if (cloud > .3 && frame % 3 === 0) drops.push({ x: 150 + Math.random() * 200, y: 60 });
+    drops.forEach(d => { d.y += 4; });
+    drops = drops.filter(d => d.y < 210);
+    const want = 6.5 - cloud * 2.5;
+    ph += (want - ph) * .05;
+    $('ph').querySelector('i').style.left = (ph / 14 * 100) + '%';
+    const smokeOn = run > 0;
+    let s = `<rect width="360" height="230" fill="${L.mix('#bae6fd', '#94a3b8', cloud)}"/><rect y="200" width="360" height="30" fill="#86efac"/>`;
+    s += `<rect x="20" y="120" width="80" height="80" fill="#78716c"/><rect x="70" y="60" width="18" height="60" fill="#57534e"/><text x="60" y="170" text-anchor="middle" font-size="22">🏭</text>`;
+    if (smokeOn && !trap) for (let i = 0; i < 6; i++) { const t = ((frame * 1.2 + i * 25) % 150) / 150; s += `<circle cx="${79 + t * 160}" cy="${55 - t * 25}" r="${6 + t * 10}" fill="#facc15" opacity="${.7 - t * .5}"/>`; }
+    if (smokeOn && !trap) s += `<text x="120" y="40" font-size="12" font-weight="700" fill="#854d0e">SO2</text>`;
+    if (trap) s += `<path d="M88 75 H120 V150" stroke="#16a34a" stroke-width="7" fill="none"/><rect x="108" y="150" width="30" height="50" rx="4" fill="#fff" stroke="#16a34a" stroke-width="2"/><rect x="110" y="${198 - tank * 46}" width="26" height="${tank * 46}" fill="#4ade80"/><text x="123" y="145" text-anchor="middle" font-size="10" font-weight="700">H2SO4</text>`;
+    s += `<ellipse cx="250" cy="45" rx="${70 + cloud * 20}" ry="22" fill="${L.mix('#ffffff', '#475569', cloud)}"/>`;
+    drops.forEach(d => { s += `<line x1="${d.x}" y1="${d.y}" x2="${d.x - 2}" y2="${d.y + 8}" stroke="${L.mix('#3b82f6', '#dc2626', cloud)}" stroke-width="2"/>`; });
+    s += `<text x="230" y="205" font-size="34">${cloud > .6 ? '🥀' : '🌳'}</text><text x="290" y="205" font-size="34">${cloud > .6 ? '🥀' : '🌳'}</text>`;
+    svg.innerHTML = s;
+  }
+  (function loop() { if (L.visible(svg)) step(); requestAnimationFrame(loop); })();
+})();
+
+L.quiz($('quiz'), [
+  ['কার্বন সরাসরি কোন আকরিক থেকে ধাতু মুক্ত করতে পারে?', ['অক্সাইড', 'সালফাইড', 'কার্বনেট'], 'কার্বন অক্সিজেন চোর, তাই অক্সাইড লাগবে।'],
+  ['ভস্মীকরণ হয়...', ['বাতাস ছাড়া বা সীমিত বাতাসে', 'প্রচুর বাতাসে', 'পানির নিচে'], 'বাড়তি বাতাস লাগে তাপজারণে।'],
+  ['সালফাইড আকরিককে অক্সাইড বানানোর পদ্ধতি?', ['তাপজারণ', 'ভস্মীকরণ', 'ঘনীকরণ'], 'প্রচুর বাতাসে S, SO2 হয়ে বেরিয়ে যায়।'],
+  ['ZnCO3 -D-> ZnO + ? এ ? কোনটি?', ['CO2', 'SO2', 'H2O'], 'কার্বনেট থেকে CO2 বের হয়।'],
+  ['2PbS + 3O2 -D-> 2PbO + 2? এ ? কোনটি?', ['SO2', 'CO2', 'O2'], 'সালফাইডের S, বাতাসের O-এর সাথে SO2 হয়।'],
+  ['লিমোনাইট (Fe2O3·3H2O) গরম করলে কী বের হয়?', ['পানি (H2O)', 'CO2', 'SO2'], 'পানিযুক্ত আকরিক থেকে পানি বাষ্প হয়ে যায়।'],
+  ['দুটো পদ্ধতিতেই তাপ রাখা হয়...', ['গলনাঙ্কের নিচে', 'গলনাঙ্কের উপরে', 'ঘরের তাপমাত্রায়'], 'গলে গেলে দলা পাকায়, গ্যাস বের হতে পারে না।'],
+  ['তাপজারণের কোন গ্যাস এসিড বৃষ্টি ঘটায়?', ['SO2', 'O2', 'N2'], 'SO2 + H2O -> H2SO3']
+], 'quiz');
+</script>
+</body>
+</html>

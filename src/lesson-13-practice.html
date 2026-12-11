@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১৩: পরীক্ষার প্রস্তুতি</title>
+<!--#common-->
+<style>
+  .dash{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+  .dash a{display:block;text-align:center;padding:10px 4px;border-radius:14px;background:#eef2ff;text-decoration:none;color:#111;font-weight:700;font-size:.85rem;border:2px solid #c7d2fe}
+  .dash a b{display:block;font-size:1.1rem}
+  .dash a.ok{background:#dcfce7;border-color:#86efac}
+  .cq{border:2px dashed #c7d2fe;border-radius:14px;padding:10px;margin:10px 0}
+  .cq .row button{min-width:44px}
+  .fc{min-height:150px;font-size:1.15rem}
+  .tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}
+  .tbl td,.tbl th{border:1px solid #c7d2fe;padding:4px;text-align:center}
+  #retort .tap{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>তোমার যাত্রা 🗺️</h2>
+  <p>অভিনন্দন, এখানে পৌঁছে গেছ! নিচে প্রতিটি পাঠে কতগুলো ⭐ পেয়েছ দেখো। কম তারার পাঠে ফিরে গিয়ে আরেকবার খেলতে পারো।</p>
+  <div class="dash" id="dash"></div>
+  <div class="box tip">📝 এই পাঠে আছে বইয়ের <b>নমুনা প্রশ্ন</b> (পৃ. ২৫৮–২৬০), পৃ. ২৪৭-এর <b>দলীয় কাজের টেবিল</b>, আর দ্রুত রিভিশনের <b>ফ্ল্যাশকার্ড</b>।</div>
+</section>
+
+<section>
+  <h2>বহুনির্বাচনি প্রশ্ন (বই) 🅰️🅱️</h2>
+  <div id="mcq"></div>
+</section>
+
+<section>
+  <h2>দলীয় কাজ: কোন আকরিক, কোন উপায়? 🧩 (পৃ. ২৪৭)</h2>
+  <p>প্রতিটি আকরিককে ঠিক নিষ্কাশন পদ্ধতির ঘরে রাখো। ঠিক হলে <b>বিক্রিয়া আর মন্তব্য</b> দেখাবে। সেগুলো খাতায় টেবিলে লিখে ফেলো!</p>
+  <div id="table"></div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ১ 🏺</h2>
+  <p class="tip">👆 উদ্দীপকের ছবির প্রতিটি অংশে চাপ দাও</p>
+  <svg id="retort" viewBox="0 0 360 170" aria-label="জিংক রিটর্ট"></svg>
+  <div class="box" id="retOut">ছবি: জিংক অক্সাইড ও কোকের মিশ্রণ রিটর্টে গরম করা হচ্ছে, বের হওয়া বাষ্প প্রোলং-এ (ছোট শীতক) ঠান্ডা হচ্ছে।</div>
+  <div class="cq">
+    <p><b>ক.</b> ক্যালামাইনের রাসায়নিক সংকেত লেখো।</p><div class="row"><button data-reveal="c1a">উত্তর</button></div><div class="box good" id="c1a" hidden>ZnCO3</div>
+    <p><b>খ.</b> তাপজারণের ব্যাখ্যা দাও।</p><div class="row"><button data-reveal="c1b">উত্তর</button></div><div class="box good" id="c1b" hidden>সালফাইড আকরিককে প্রচুর বাতাসে, গলনাঙ্কের নিচের তাপমাত্রায় উত্তপ্ত করে অক্সাইডে পরিণত করাকে তাপজারণ বলে। সালফার SO2 হয়ে বেরিয়ে যায়, যেমন:<div class="eq">2ZnS + 3O2 -D-> 2ZnO + 2SO2</div>কার্বন শুধু অক্সাইড থেকে ধাতু মুক্ত করতে পারে, তাই এই ধাপ দরকার।</div>
+    <p><b>গ.</b> রিটর্টে সংঘটিত মূল বিক্রিয়াটি ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c1c">উত্তর</button></div><div class="box good" id="c1c" hidden>রিটর্টে কোকের কার্বন ZnO থেকে অক্সিজেন কেড়ে নেয় (কার্বন বিজারণ):<div class="eq">ZnO + C -D-> Zn + CO</div>এখানে ZnO বিজারিত হয়ে Zn হয়, কার্বন জারিত হয়ে CO হয়। উচ্চ তাপে জিংক বাষ্প হয়ে বের হয় এবং প্রোলং-এ (শীতক) ঠান্ডা হয়ে জমা হয়।</div>
+    <p><b>ঘ.</b> উদ্দীপকের ধাতু কেবল তড়িৎ বিশ্লেষণে নিষ্কাশন না করে তিন ধাপে করার কারণ মূল্যায়ন করো।</p><div class="row"><button data-reveal="c1d">উত্তর</button></div><div class="box good" id="c1d" hidden>সক্রিয়তা সিরিজে জিংক <b>কার্বনের নিচে</b>, তাই সস্তা কার্বন দিয়েই একে মুক্ত করা যায়। তড়িৎ বিশ্লেষণে প্রচুর বিদ্যুৎ লাগে, খরচ অনেক বেশি; এটা দরকার হয় শুধু কার্বনের উপরের ধাতুর (Na, Mg, Al) বেলায়।<br>তিন ধাপ: <b>১)</b> ঘনীকরণ (খনিজমল সরানো) <b>২)</b> তাপজারণ (ZnS) বা ভস্মীকরণ (ZnCO3) করে ZnO বানানো <b>৩)</b> কার্বন দিয়ে বিজারণ।<div class="eq">ZnCO3 -D-> ZnO + CO2</div><div class="eq">ZnO + C -D-> Zn + CO</div>তাই তিন ধাপের পদ্ধতিই কম খরচে, যুক্তিসংগত।</div>
+  </div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ২ ⛏️</h2>
+  <div class="box">একটি খনিতে <b>বক্সাইট</b> ও <b>ক্যালামাইন</b> মিশ্রিত কিছু খনিজ পাওয়া গেল। একদল রসায়নবিদ দুটি ভিন্ন পদ্ধতিতে ধাতু দুটি নিষ্কাশন করলেন।</div>
+  <div class="cq">
+    <p><b>ক.</b> খনিজ কাকে বলে?</p><div class="row"><button data-reveal="c2a">উত্তর</button></div><div class="box good" id="c2a" hidden>মাটির উপরিভাগে বা তলদেশে যেসব পদার্থ থেকে আমরা প্রয়োজনীয় দ্রব্য (বিভিন্ন ধাতু বা অধাতু) সংগ্রহ করি, তাদের খনিজ বলে।</div>
+    <p><b>খ.</b> "সকল খনিজই আকরিক নয়": ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c2b">উত্তর</button></div><div class="box good" id="c2b" hidden>যে খনিজ থেকে লাভজনকভাবে ধাতু নিষ্কাশন করা যায়, শুধু সেটাই আকরিক। কাদামাটিতে Al আছে, তাই এটি Al-এর খনিজ, কিন্তু লাভজনকভাবে Al পাওয়া যায় না, তাই আকরিক নয়। বক্সাইট থেকে লাভজনকভাবে Al পাওয়া যায়, তাই বক্সাইট খনিজও, আকরিকও।</div>
+    <p><b>গ.</b> দ্বিতীয় আকরিকটির বিয়োজনে প্রাপ্ত অক্সাইড দুটির প্রকৃতি ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c2c">উত্তর</button></div><div class="box good" id="c2c" hidden>দ্বিতীয় আকরিক ক্যালামাইন। তাপে বিয়োজিত হয়:<div class="eq">ZnCO3 -D-> ZnO + CO2</div><b>ZnO</b>: <b>উভধর্মী</b> অক্সাইড, এসিড ও ক্ষার দুটোর সাথেই বিক্রিয়া করে লবণ ও পানি দেয়:<div class="eq">ZnO + 2HCl -> ZnCl2 + H2O</div><div class="eq">ZnO + 2NaOH -> Na2ZnO2 + H2O</div><b>CO2</b>: <b>অম্লধর্মী</b> অক্সাইড, পানিতে কার্বনিক এসিড দেয় আর ক্ষারের সাথে বিক্রিয়া করে:<div class="eq">CO2 + H2O -> H2CO3</div><div class="eq">CO2 + 2NaOH -> Na2CO3 + H2O</div></div>
+    <p><b>ঘ.</b> ভিন্ন পদ্ধতিতে ধাতু দুটি নিষ্কাশনের কারণ যুক্তিসহ লেখো।</p><div class="row"><button data-reveal="c2d">উত্তর</button></div><div class="box good" id="c2d" hidden>কারণ দুটি ধাতুর সক্রিয়তা ভিন্ন। <b>Al</b> সক্রিয়তা সিরিজে কার্বনের <b>উপরে</b>, কার্বন Al2O3 থেকে অক্সিজেন কাড়তে পারে না। তাই ক্রায়োলাইটে দ্রবীভূত গলিত Al2O3-এর <b>তড়িৎ বিশ্লেষণ</b> করতে হয়:<div class="eq">2Al2O3 -> 4Al + 3O2</div><b>Zn</b> কার্বনের <b>নিচে</b>, তাই ভস্মীকরণ করে ZnO বানিয়ে সস্তা <b>কার্বন বিজারণে</b> Zn পাওয়া যায়:<div class="eq">ZnO + C -D-> Zn + CO</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>সৃজনশীল প্রশ্ন ৩ 💛</h2>
+  <div class="box">পর্যায় সারণির গ্রুপ-16 এর একটি মৌলকে বায়ুতে পোড়ালে একটি অক্সাইড <b>A</b> পাওয়া যায়। অক্সাইডটি ঝাঁঝালো গন্ধযুক্ত অত্যন্ত বিষাক্ত গ্যাস। লা-শাতেলিয়ার নীতি প্রয়োগ করে শিল্পক্ষেত্রে A থেকে একটি এসিড <b>B</b> তৈরি করা যায়।</div>
+  <div class="flip"><div class="front">🕵️ আগে রহস্য ভাঙো: মৌল, A আর B কী?</div><div class="back">গ্রুপ-16 + হলুদ খনিজ অধাতু = <b>সালফার (S)</b>। ঝাঁঝালো বিষাক্ত অক্সাইড A = <b>SO2</b>। শিল্পে তৈরি এসিড B = <b>H2SO4</b> (স্পর্শ পদ্ধতি)।</div></div>
+  <div class="cq">
+    <p><b>ক.</b> আকরিক কাকে বলে?</p><div class="row"><button data-reveal="c3a">উত্তর</button></div><div class="box good" id="c3a" hidden>যে খনিজ থেকে লাভজনকভাবে ধাতু বা অধাতু নিষ্কাশন করা যায়, তাকে আকরিক বলে।</div>
+    <p><b>খ.</b> A অক্সাইড অম্লধর্মী: ব্যাখ্যা করো।</p><div class="row"><button data-reveal="c3b">উত্তর</button></div><div class="box good" id="c3b" hidden>A = SO2। এটি পানিতে দ্রবীভূত হয়ে সালফিউরাস এসিড তৈরি করে এবং ক্ষারের সাথে বিক্রিয়া করে লবণ ও পানি দেয়। তাই এটি অম্লধর্মী অক্সাইড।<div class="eq">SO2 + H2O -> H2SO3</div><div class="eq">SO2 + 2NaOH -> Na2SO3 + H2O</div></div>
+    <p><b>গ.</b> উদ্দীপকের B এসিডটি তৈরির প্রক্রিয়া বর্ণনা করো।</p><div class="row"><button data-reveal="c3c">উত্তর</button></div><div class="box good" id="c3c" hidden>স্পর্শ পদ্ধতি:<br>ধাপ ১: চুল্লিতে সালফার ও শুষ্ক বায়ু: <span class="eq" style="display:inline-block">S + O2 -> SO2</span><br>ধাপ ২: 450–550°C তাপমাত্রায় ভ্যানাডিয়াম পেন্টা-অক্সাইড প্রভাবকে: <span class="eq" style="display:inline-block">2SO2 + O2 -> 2SO3</span><br>ধাপ ৩: SO3 সরাসরি পানিতে দিলে ঘন কুয়াশা হয়, তাই গাঢ় H2SO4-এ শোষণ করে অলিয়াম: <span class="eq" style="display:inline-block">H2SO4 + SO3 -> H2S2O7</span><br>ধাপ ৪: অলিয়ামে পানি: <span class="eq" style="display:inline-block">H2S2O7 + H2O -> 2H2SO4</span></div>
+    <p><b>ঘ.</b> B এসিডটির গাঢ়ত্বের ওপর জারণ ধর্ম নির্ভর করে: যুক্তি দিয়ে প্রমাণ করো।</p><div class="row"><button data-reveal="c3d">উত্তর</button></div><div class="box good" id="c3d" hidden><b>লঘু H2SO4</b>-এ অনেক পানি, এর জারণ ধর্ম নেই। কপারের সাথে লঘু এসিডের কোনো বিক্রিয়া হয় না (Cu, H-এর নিচে)।<br><b>গাঢ় H2SO4</b>-এ পানি কম, এটি কপারকে জারিত করে CuSO4 বানায় এবং নিজে বিজারিত হয়ে SO2 দেয়:<div class="eq">2H2SO4 (গাঢ়) + Cu -> CuSO4 + SO2 + 2H2O</div>গাঢ় এসিড KI থেকে আয়োডিনও মুক্ত করে:<div class="eq">2KI + 2H2SO4 -> K2SO4 + I2 + SO2 + 2H2O</div>একই এসিড, শুধু গাঢ়ত্ব ভিন্ন, অথচ জারণ ধর্ম একটিতে আছে, অন্যটিতে নেই। তাই জারণ ধর্ম গাঢ়ত্বের উপর নির্ভর করে।</div>
+  </div>
+</section>
+
+<section>
+  <h2>সংক্ষিপ্ত প্রশ্ন ✏️</h2>
+  <div class="flip"><div class="front">১. ম্যাগনেসিয়াম ধাতুকে কার্বন বিজারণে নিষ্কাশন করা যায় না কেন?</div><div class="back">সক্রিয়তা সিরিজে Mg কার্বনের <b>উপরে</b>। Mg অক্সিজেনকে কার্বনের চেয়ে বেশি শক্তভাবে ধরে রাখে, তাই কার্বন MgO থেকে অক্সিজেন কেড়ে নিতে পারে না। এজন্য তড়িৎ বিশ্লেষণ লাগে।</div></div>
+  <div class="flip"><div class="front">২. SO2-কে অম্লধর্মী অক্সাইড বলা হয় কেন?</div><div class="back">পানিতে দ্রবীভূত হয়ে এসিড (H2SO3) দেয় এবং ক্ষারের সাথে বিক্রিয়া করে লবণ ও পানি দেয়।<div class="eq">SO2 + H2O -> H2SO3</div></div></div>
+  <div class="flip"><div class="front">৩. অ্যালুমিনিয়াম নিষ্কাশনে ক্রায়োলাইট ব্যবহার করা হয় কেন?</div><div class="back">Al2O3-এর গলনাঙ্ক 2050°C, এত তাপ ধরে রাখতে অনেক খরচ। ক্রায়োলাইটে দ্রবীভূত করলে মিশ্রণ প্রায় 800–1000°C-এ গলে, তাই কম বিদ্যুতে তড়িৎ বিশ্লেষণ করা যায়। মিশ্রণ বিদ্যুৎও ভালো পরিবহন করে।</div></div>
+</section>
+
+<section>
+  <h2>ফ্ল্যাশকার্ড রিভিশন 🃏</h2>
+  <p>কার্ডে চাপ দিয়ে উল্টাও। জানলে ✅, না জানলে 🔁 চাপো। 🔁 কার্ডগুলো আবার ফিরে আসবে!</p>
+  <div class="flip fc" id="card"><div class="front" id="cf"></div><div class="back" id="cb"></div></div>
+  <div class="row"><button id="again">🔁 আবার দেখাও</button><button class="fill" id="know">✅ জানি</button></div>
+  <div class="meter"><i id="fcBar" style="width:0%"></i></div>
+  <div class="box" id="fcOut" hidden></div>
+</section>
+
+<section>
+  <h2>🏆 তুমি পেরেছ!</h2>
+  <div class="box good huge" style="text-align:center">🎓🎉</div>
+  <p>পুরো অধ্যায় শেষ! মনে রাখার মূল কথাগুলো:</p>
+  <div class="cards">
+    <div class="flip"><div class="front">⚛️ পরমাণু ও আয়ন</div><div class="back">ইলেকট্রন দিলে ধনাত্মক আয়ন, নিলে ঋণাত্মক আয়ন। <b>জা-হা, বি-পে</b>।</div></div>
+    <div class="flip"><div class="front">⚖️ সমীকরণ</div><div class="back">দুই পাশে প্রতিটি পরমাণুর সংখ্যা সমান। 4Al + 3O2 -> 2Al2O3</div></div>
+    <div class="flip"><div class="front">🏭 নিষ্কাশন</div><div class="back">চূর্ণন ⟶ ঘনীকরণ ⟶ অক্সাইড বানানো ⟶ বিজারণ ⟶ বিশুদ্ধিকরণ</div></div>
+    <div class="flip"><div class="front">🪜 সক্রিয়তা</div><div class="back">কে না কাঁদে মা? আলো জ্বেলে ফেরে পাখি, কুহু হায়! আগে পাতা অঙ্কুর।</div></div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l13', title: 'পাঠ ১৩: পরীক্ষার প্রস্তুতি', color: '#4f46e5', next: 'index.html' });
+const $ = L.$;
+
+/* ---- dashboard ---- */
+(() => {
+  const LS = [['l1', 'lesson-01-atom-ion.html', 'পরমাণু ও আয়ন'], ['l2', 'lesson-02-redox.html', 'জারণ-বিজারণ'], ['l3', 'lesson-03-formula.html', 'সংকেত'], ['l4', 'lesson-04-equation.html', 'সমীকরণ'], ['l5', 'lesson-05-minerals.html', 'খনিজ'], ['l6', 'lesson-06-concentration.html', 'ঘনীকরণ'], ['l7', 'lesson-07-roasting.html', 'তাপজারণ'], ['l8', 'lesson-08-reduction.html', 'বিজারণ'], ['l9', 'lesson-09-refining-iron.html', 'লোহা'], ['l10', 'lesson-10-alloys.html', 'সংকর'], ['l11', 'lesson-11-corrosion.html', 'ক্ষয়'], ['l12', 'lesson-12-sulfur.html', 'সালফার']];
+  $('dash').innerHTML = LS.map(([id, href, n], i) => {
+    let got = [];
+    try { got = JSON.parse(localStorage.getItem('chem10:' + id) || '[]'); } catch (e) {}
+    const done = got.includes('done');
+    return `<a href="${href}" class="${done ? 'ok' : ''}"><b>${done ? '✅' : '⭐ ' + got.length}</b>${['১','২','৩','৪','৫','৬','৭','৮','৯','১০','১১','১২'][i]}. ${n}</a>`;
+  }).join('');
+})();
+
+L.quiz($('mcq'), [
+  ['১. টেবিলের কোন রেকর্ডটি সাধারণত ধাতুর বৈশিষ্ট্য প্রকাশ করে? (গলনাঙ্ক, স্ফুটনাঙ্ক, ঘনত্ব)', ['1539, 2887, 7.86', '−219, 183, 0.002', '−113, 45, 0.79', '117, 888, 1.96'], 'ধাতুর গলনাঙ্ক, স্ফুটনাঙ্ক আর ঘনত্ব সাধারণত বেশি। এটা লোহার মান! (উত্তর: ক)'],
+  ['২. (চারটি টেস্টটিউবের উদ্দীপক) কোন টেস্টটিউবের পেরেকটিতে সবচেয়ে বেশি মরিচা ধরবে?', ['চতুর্থ', 'প্রথম', 'দ্বিতীয়', 'তৃতীয়'], 'চতুর্থটিতে পানি আর অক্সিজেন দুটোই আছে। (উত্তর: ঘ)'],
+  ['৩. পরীক্ষাটির ভিত্তিতে সিদ্ধান্ত: (i) মরিচা ধরার জন্য অক্সিজেন আবশ্যক (ii) লবণ প্রভাবক হিসেবে কাজ করছে (iii) কেবল অক্সিজেন উপস্থিত থাকলেই মরিচা ধরে না। কোনটি সঠিক?', ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'], 'পরীক্ষায় কোনো লবণ নেই, তাই (ii) ভুল। টিউব ১-এ শুধু বায়ু, মরিচা নেই, তাই (iii) ঠিক। (উত্তর: গ)'],
+  ['৪. গিনি সোনার কোন নমুনাটি সর্বোচ্চ দৃঢ়?', ['18 ক্যারেট', '21 ক্যারেট', '22 ক্যারেট', '24 ক্যারেট'], 'সবচেয়ে বেশি কপার মেশানো, তাই সবচেয়ে শক্ত। (উত্তর: ক)'],
+  ['৭. নিচের কোনটি খনিজমল?', ['SiO2', 'Al2O3', 'ZnS', 'PbS'], 'SiO2 = বালি। (উত্তর: গ)'],
+  ['৮. সিনেবার কোন ধাতুর আকরিক?', ['মার্কারি', 'কপার', 'জিংক', 'লেড'], 'সিনেবার = HgS। (উত্তর: ক)'],
+  ['৯. Al2O3-এর গলনাঙ্ক কত?', ['2050°C', '2000°C', '1000°C', '950°C'], 'তাই ক্রায়োলাইট লাগে। (উত্তর: ক)'],
+  ['১০. নিচের কোনটির সক্রিয়তা বেশি?', ['Zn', 'Cu', 'Fe', 'Pb'], 'K Na Ca Mg Al Zn Fe Pb ... (উত্তর: খ)'],
+  ['১১. তাম্রমলে থাকে: (i) CuCO3 (ii) CuSO4 (iii) Cu(OH)2। কোনটি সঠিক?', ['i ও iii', 'i ও ii', 'ii ও iii', 'i, ii ও iii'], 'তামার উপরের সবুজ আস্তরণ (তাম্রমল) হলো ক্ষারকীয় কপার কার্বনেট, CuCO3·Cu(OH)2। (উত্তর: খ)']
+], 'mcq');
+
+L.sort($('table'), {
+  key: 'table',
+  buckets: [['cc', '🔥⚫ ভস্মীকরণ + কার্বন', '#ea580c'], ['rc', '💨⚫ তাপজারণ + কার্বন', '#0369a1'], ['sr', '🌡️ স্ববিজারণ', '#d97706'], ['bf', '🏭 বাত্যাচুল্লি', '#7c2d12'], ['el', '⚡ তড়িৎ বিশ্লেষণ', '#db2777']],
+  items: [
+    ['সিন্নাবার HgS', 'sr', 'Hg কম সক্রিয়, শুধু তাপেই হয়।<div class="eq">2HgS + 3O2 -> 2HgO + 2SO2</div><div class="eq">2HgO + HgS -> 3Hg + SO2</div>'],
+    ['জিংক ব্লেন্ড ZnS', 'rc', 'সালফাইড, তাই আগে তাপজারণ। Zn কার্বনের নিচে।<div class="eq">2ZnS + 3O2 -> 2ZnO + 2SO2</div><div class="eq">ZnO + C -> Zn + CO</div>'],
+    ['ক্যালামাইন ZnCO3', 'cc', 'কার্বনেট, তাই আগে ভস্মীকরণ।<div class="eq">ZnCO3 -> ZnO + CO2</div><div class="eq">ZnO + C -> Zn + CO</div>'],
+    ['গ্যালেনা PbS', 'rc', 'সালফাইড, তাপজারণ। Pb কার্বনের নিচে।<div class="eq">2PbS + 3O2 -> 2PbO + 2SO2</div><div class="eq">PbO + C -> Pb + CO</div>'],
+    ['ম্যাগনেটাইট Fe3O4', 'bf', 'অক্সাইড, সরাসরি বাত্যাচুল্লিতে CO দিয়ে বিজারণ।<div class="eq">Fe3O4 + 4CO -> 3Fe + 4CO2</div>'],
+    ['হেমাটাইট Fe2O3', 'bf', 'বাত্যাচুল্লিতে কার্বন/CO দিয়ে বিজারণ। চুনাপাথর বালি সরায়।<div class="eq">Fe2O3 + 3C -> 2Fe + 3CO</div>'],
+    ['লিমোনাইট Fe2O3·3H2O', 'bf', 'আগে ভস্মীকরণে পানি তাড়াও, তারপর বাত্যাচুল্লি।<div class="eq">Fe2O3·3H2O -> Fe2O3 + 3H2O</div>', 'লোহার আকরিক কোন চুল্লিতে যায়?'],
+    ['চালকোসাইট Cu2S', 'sr', 'আংশিক তাপজারণের পর Cu2O আর বাকি Cu2S নিজেরাই বিক্রিয়া করে কপার দেয়।<div class="eq">2Cu2S + 3O2 -> 2Cu2O + 2SO2</div><div class="eq">2Cu2O + Cu2S -> 6Cu + SO2</div>'],
+    ['কপার পাইরাইট CuFeS2', 'sr', 'তাপজারণে লোহা আলাদা হয়ে ধাতুমল হয়, থাকে Cu2S; তারপর Cu2S-এর মতোই স্ববিজারণ। (উচ্চতর জানার জন্য: 2CuFeS2 + 4O2 -> Cu2S + 2FeO + 3SO2)', 'Cu কম সক্রিয় ধাতু'],
+    ['বক্সাইট Al2O3·2H2O', 'el', 'Al কার্বনের উপরে। NaOH দিয়ে ঘনীকরণ, তারপর ক্রায়োলাইটে তড়িৎ বিশ্লেষণ।<div class="eq">2Al2O3 -> 4Al + 3O2</div>'],
+    ['সাগরের পানি NaCl', 'el', 'পানি শুকিয়ে NaCl, তারপর গলিত NaCl-এর তড়িৎ বিশ্লেষণ (CaCl2 মিশিয়ে কম তাপে)।<div class="eq">2NaCl -> 2Na + Cl2</div>'],
+    ['চুনাপাথর CaCO3', 'el', 'Ca খুব সক্রিয়। CaCO3 থেকে CaCl2 বানিয়ে গলিত CaCl2-এর তড়িৎ বিশ্লেষণ।<div class="eq">CaCl2 -> Ca + Cl2</div>', 'Ca কার্বনের উপরে না নিচে?']
+  ]
+});
+
+/* ---- CQ1 retort picture ---- */
+(() => {
+  const svg = $('retort'), seen = new Set();
+  const info = {
+    r: '<b>রিটর্ট</b>: মাটির তৈরি পাত্র, এর ভেতরে ZnO ও কোকের মিশ্রণ রাখা হয়।',
+    m: '<b>ZnO + কোক</b>: কোক (কার্বন) বিজারক।<div class="eq">ZnO + C -D-> Zn + CO</div>',
+    f: '<b>চুল্লির আগুন</b>: খুব উঁচু তাপমাত্রা লাগে, কারণ Zn কার্বনের খুব কাছে।',
+    c: '<b>শীতক / প্রোলং</b>: জিংক বাষ্প হয়ে এখানে আসে, ঠান্ডা হয়ে তরল/কঠিন জিংক জমে।'
+  };
+  svg.innerHTML = `<rect x="20" y="20" width="320" height="120" rx="20" fill="#7c2d12"/><path d="M40 40 Q180 0 320 40" fill="none" stroke="#9a3412" stroke-width="10"/>`
+    + `<g class="tap" data-k="f"><text x="90" y="130" font-size="20">🔥🔥</text><text x="240" y="130" font-size="20">🔥🔥</text></g>`
+    + `<g class="tap" data-k="r"><path d="M70 70 H250 L290 80 V96 L250 104 H70 Z" fill="#d6d3d1" stroke="#57534e" stroke-width="3"/><text x="150" y="66" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">রিটর্ট</text></g>`
+    + `<g class="tap" data-k="m">${Array.from({ length: 14 }, (_, i) => `<circle cx="${85 + i * 11}" cy="${92 + (i % 2) * 5}" r="4.5" fill="${i % 2 ? '#111827' : '#f8fafc'}" stroke="#555"/>`).join('')}</g>`
+    + `<g class="tap" data-k="c"><path d="M290 88 L340 96 L350 120" stroke="#475569" stroke-width="10" fill="none"/><text x="330" y="150" text-anchor="middle" font-size="11" font-weight="700">প্রোলং (শীতক)</text></g>`;
+  svg.addEventListener('click', e => { const g = e.target.closest('[data-k]'); if (!g) return; L.pop(); seen.add(g.dataset.k); L.say($('retOut'), info[g.dataset.k], 'info'); if (seen.size === 4) L.star('retort'); });
+})();
+
+/* ---- flashcards ---- */
+(() => {
+  const CARDS = [
+    ['পরমাণু ইলেকট্রন দিলে কী হয়?', 'ধনাত্মক আয়ন। এটা জারণ (জা-হা)।'],
+    ['ইলেকট্রন নেওয়া = ?', 'বিজারণ (বি-পে)।'],
+    ['4Al + 3O2 -> ?', '2Al2O3'],
+    ['খনিজমল কী?', 'আকরিকের সাথে মেশানো অপদ্রব্য (বালি-মাটি), যেমন SiO2।'],
+    ['সালফাইড আকরিকের ঘনীকরণ?', 'ফেনা ভাসমান পদ্ধতি।'],
+    ['ভস্মীকরণ কোন আকরিকের জন্য?', 'কার্বনেট ও পানিযুক্ত আকরিক; বাতাস ছাড়া বা সীমিত বাতাসে।'],
+    ['তাপজারণ কোন আকরিকের জন্য?', 'সালফাইড আকরিক; প্রচুর বাতাসে।'],
+    ['সক্রিয়তা সিরিজে কার্বন কোথায়?', 'Al আর Zn-এর মাঝে।'],
+    ['Al নিষ্কাশনের ক্যাথোড বিক্রিয়া?', '4Al^3+ + 12e- -> 4Al'],
+    ['ক্রায়োলাইট কেন?', 'Al2O3-এর গলনাঙ্ক 2050°C থেকে কমিয়ে প্রায় 800–1000°C-এ কাজ করতে।'],
+    ['বিগালক + খনিজমল = ?', 'ধাতুমল। যেমন CaO + SiO2 -> CaSiO3'],
+    ['তড়িৎ বিশোধনে অবিশুদ্ধ কপার কোথায়?', 'অ্যানোড (+)।'],
+    ['পিতল = ?', 'কপার 65% + জিংক 35%।'],
+    ['মরিচা পড়তে কী লাগে?', 'অক্সিজেন ও পানি দুটোই।'],
+    ['গ্যালভানাইজিং কী?', 'লোহার উপর জিংকের প্রলেপ; জিংক বেশি সক্রিয়, নিজে ক্ষয় হয়ে লোহা বাঁচায়।'],
+    ['ফ্রাশ পদ্ধতির তিন পাইপ?', 'বাইরে সুপার হিটেড ওয়াটার, ভেতরে 20–22 atm বাতাস, মাঝ দিয়ে গলিত সালফার ওঠে।'],
+    ['স্পর্শ পদ্ধতির প্রভাবক ও তাপমাত্রা?', 'V2O5, 450–550°C।'],
+    ['অলিয়াম কী?', 'ধূমায়মান সালফিউরিক এসিড, H2S2O7।'],
+    ['গাঢ় H2SO4 চিনিকে কালো করে কেন?', 'নিরুদন ধর্ম: পানি শুষে কার্বন রেখে দেয়।'],
+    ['এসিড ও পানি মেশানোর নিয়ম?', 'আগে পানি, পরে এসিড; ধীরে ধীরে।']
+  ];
+  let deck = L.shuffle([...CARDS.keys()]), known = new Set(), cur = null;
+  const card = $('card');
+  function next() {
+    card.classList.remove('flipped');
+    if (!deck.length) { L.win('cards'); L.say($('fcOut'), `🎉 সব ${CARDS.length}টি কার্ড জানা! দারুণ রিভিশন হলো।`, 'good'); $('cf').innerHTML = '🏆 শেষ!'; $('cb').innerHTML = 'আবার খেলতে পাতাটা রিফ্রেশ করো।'; return; }
+    cur = deck.shift();
+    setTimeout(() => { $('cf').innerHTML = CARDS[cur][0] + '<br><small>👆 উল্টাও</small>'; $('cb').innerHTML = CARDS[cur][1]; L.fmtTree(card); }, 200);
+    $('fcBar').style.width = (known.size / CARDS.length * 100) + '%';
+  }
+  $('know').onclick = () => { if (cur == null) return; known.add(cur); L.good(); cur = null; next(); };
+  $('again').onclick = () => { if (cur == null) return; deck.push(cur); L.pop(); cur = null; next(); };
+  next();
+})();
+
+document.addEventListener('page', () => { if (document.querySelector('main > section.on:last-of-type')) L.confetti(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ২: জারণ ও বিজারণ</title>
+<!--#common-->
+<style>
+  .scene{display:grid;grid-template-columns:90px 1fr 90px;align-items:center;gap:6px;margin:10px 0}
+  .atomb{width:90px;height:90px;border-radius:50%;font-size:1.3rem;font-weight:800;background:radial-gradient(circle at 35% 30%,#fff,#fbcfe8);border-color:#f472b6;color:#831843}
+  .atomb.right{background:radial-gradient(circle at 35% 30%,#fff,#bbf7d0);border-color:#16a34a}
+  .lane{position:relative;height:30px;border-bottom:3px dashed #fda4af}
+  .lane .e{position:absolute;top:0;width:26px;height:26px;border-radius:50%;background:#2563eb;color:#fff;font-size:.8rem;display:grid;place-items:center;animation:go 1.6s linear infinite}
+  .lane.rev .e{animation-direction:reverse}
+  @keyframes go{from{left:0}to{left:calc(100% - 26px)}}
+  #mgo g.el{transition:transform .7s cubic-bezier(.5,1.6,.5,1)}
+  #cycle .e{transition:transform .6s, opacity .6s}
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <h2>একটাই খেলা: ইলেকট্রন দেওয়া-নেওয়া 🎮</h2>
+  <p>পাঠ ১-এ শিখেছ: পরমাণু <b class="blue">ইলেকট্রন (−)</b> হারালে (+) আয়ন হয়, পেলে (−) আয়ন হয়।</p>
+  <p>এই অধ্যায়ের প্রায় সব বিক্রিয়ার পেছনে এই দেওয়া-নেওয়াই আছে। নিচের কার্ডগুলো উল্টে দেখো:</p>
+  <div class="cards">
+    <div class="flip"><div class="front"><span class="emo">🔩</span>লোহায় মরিচা</div><div class="back"><span class="emo">🟤</span>লোহা ইলেকট্রন <b>হারায়</b>, তারপর বাতাসের অক্সিজেনের সাথে মেশে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">⛏️</span>আকরিক থেকে ধাতু</div><div class="back"><span class="emo">✨</span>আকরিকে ধাতু থাকে আয়ন হয়ে। ইলেকট্রন <b>ফিরে পেলে</b> চকচকে ধাতু হয়।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🔥</span>গ্যাসের চুলা জ্বলা</div><div class="back"><span class="emo">💨</span>জ্বালানি অক্সিজেনের সাথে যুক্ত হয়ে CO2 ও পানি তৈরি করে।</div></div>
+    <div class="flip"><div class="front"><span class="emo">🔋</span>ব্যাটারি</div><div class="back"><span class="emo">⚡</span>এক পাশ ইলেকট্রন ছাড়ে, অন্য পাশ নেয়। মাঝের তারে ইলেকট্রন চলে, তাই বিদ্যুৎ।</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>জাদুর নিয়ম ✨</h2>
+  <div class="mn">🔴 হারালে <u>জারণ</u> &nbsp;·&nbsp; 🔵 পেলে <u>বিজারণ</u></div>
+  <p class="tip">মনে রাখার কৌশল: <b>"জা-হা, বি-পে"</b> (জারণ = হারানো, বিজারণ = পাওয়া)</p>
+  <p>এবার নিজে করে দেখো। ম্যাগনেসিয়ামের (Mg) বাইরের স্তরে <b>2টি</b> ইলেকট্রন, অক্সিজেনের (O) বাইরে <b>6টি</b>। অক্সিজেনের দরকার আরও 2টি।</p>
+  <p class="tip">👆 Mg-এর নীল ইলেকট্রন <b>টেনে</b> O-এর ফাঁকা ঘরে নিয়ে যাও (চাপ দিলেও যাবে)</p>
+  <svg id="mgo" viewBox="0 0 400 230" aria-label="ম্যাগনেসিয়াম থেকে অক্সিজেনে ইলেকট্রন যাওয়া"></svg>
+  <div id="mgoLog"></div>
+  <div id="mgoDone" hidden>
+    <div class="eq">Mg -> Mg^2+ + 2e- <small>🔴 Mg ইলেকট্রন হারাল = <b>জারণ</b></small></div>
+    <div class="eq">O + 2e- -> O^2- <small>🔵 O ইলেকট্রন পেল = <b>বিজারণ</b></small></div>
+    <div class="box good">Mg^2+ (+) আর O^2- (−) একে অপরকে টেনে তৈরি করে <b>MgO</b> (ম্যাগনেসিয়াম অক্সাইড)। ম্যাগনেসিয়াম ফিতা পোড়ালে যে উজ্জ্বল সাদা আলো আর সাদা ছাই হয়, সেটাই এটা! 🎇</div>
+  </div>
+</section>
+
+<section>
+  <h2>একজন হারায়, আরেকজন পায় 🤝</h2>
+  <p>ইলেকট্রন হাওয়ায় মিলিয়ে যায় না। কেউ হারালে অন্য কেউ সেটা পায়। তাই <b>জারণ আর বিজারণ সবসময় একসাথে ঘটে</b>। একে বলে <b>জারণ-বিজারণ বিক্রিয়া</b>।</p>
+  <p class="tip">👀 নীল ইলেকট্রন কোন দিকে যাচ্ছে দেখো। তারপর যে <b>জারিত হলো</b> (ইলেকট্রন হারাল) তাকে চাপ দাও।</p>
+  <p class="big" id="sceneNo"></p>
+  <div class="scene" id="scene"></div>
+  <div id="sceneOut"></div>
+  <div class="row"><button class="fill" id="sceneNext" hidden>পরের দৃশ্য →</button></div>
+</section>
+
+<section>
+  <h2>সমীকরণ দেখে চেনো 🔍</h2>
+  <div class="box warn"><b>ট্রিক:</b> e⁻ যদি তীরের <b>ডানে</b> থাকে = ইলেকট্রন বের হলো = <b class="red">জারণ</b>।<br>e⁻ যদি তীরের <b>বামে</b> থাকে = ইলেকট্রন ঢুকল = <b class="blue">বিজারণ</b>।</div>
+  <div id="sortHalf"></div>
+</section>
+
+<section>
+  <h2>পুরোনো সংজ্ঞা: অক্সিজেন চুরি 🕵️</h2>
+  <p>আগে বিজ্ঞানীরা জারণ-বিজারণ বুঝতেন অক্সিজেন দিয়ে। ধাতু নিষ্কাশনে এটা খুব কাজে লাগে।</p>
+  <p class="tip">👆 জিংক অক্সাইড (ZnO) থেকে লাল <b>O</b> টেনে কার্বনের (C) কাছে নিয়ে যাও</p>
+  <svg id="steal" viewBox="0 0 400 190" aria-label="ZnO থেকে কার্বন অক্সিজেন নিয়ে নিচ্ছে"></svg>
+  <div id="stealOut"></div>
+  <table>
+    <tr><th></th><th>অক্সিজেন দিয়ে</th><th>ইলেকট্রন দিয়ে</th></tr>
+    <tr><th class="red">জারণ</th><td>অক্সিজেন <b>যোগ</b></td><td>ইলেকট্রন <b>হারানো</b></td></tr>
+    <tr><th class="blue">বিজারণ</th><td>অক্সিজেন <b>সরানো</b></td><td>ইলেকট্রন <b>পাওয়া</b></td></tr>
+  </table>
+  <div class="flip"><div class="front">"বিজারক" কাকে বলে?</div><div class="back">যে পদার্থ <b>অন্যকে বিজারিত করে</b> (নিজে জারিত হয়)। উপরের খেলায় কার্বন (C) হলো বিজারক। বইয়ে "কোনো বিজারক যোগ না করে" কথাটা পাবে।</div></div>
+</section>
+
+<section>
+  <h2>ধাতুর জীবনচক্র ♻️</h2>
+  <p>আকরিকে লোহা থাকে <b>Fe^3+ আয়ন</b> হয়ে। ধাতু বানাতে হলে ইলেকট্রন ফিরিয়ে দিতে হবে।</p>
+  <p class="tip">👆 নিচের বোতাম দিয়ে লোহাকে ধাতু বানাও, তারপর আবার মরিচা ধরাও</p>
+  <svg id="cycle" viewBox="0 0 360 230" aria-label="লোহা আয়ন ও ধাতুর মধ্যে পরিবর্তন"></svg>
+  <p class="big" id="cycleName"></p>
+  <div class="row"><button class="fill" id="giveE">➕ একটি e⁻ দাও</button><button id="rust">💧 বাতাস-পানিতে রাখো</button></div>
+  <div id="cycleOut" class="box">শুরুতে: আকরিকের মধ্যে Fe^3+ আয়ন।</div>
+  <div class="box info">📌 তাই এই অধ্যায়ে বারবার শুনবে: <b>ধাতু নিষ্কাশন = বিজারণ</b>, আর <b>মরিচা পড়া (ক্ষয়) = জারণ</b>।</div>
+</section>
+
+<section>
+  <h2>যাচাই করো ✅</h2>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <p>বই না দেখে মুখে বলো:</p>
+  <div class="box"><b>১.</b> একটি পরমাণু ইলেকট্রন দিয়ে দিলে সেটা জারণ না বিজারণ?<br><b>২.</b> ZnO + C -> Zn + CO বিক্রিয়ায় কে জারিত, কে বিজারিত?<br><b>৩.</b> আকরিক থেকে ধাতু পাওয়াকে "বিজারণ" বলে কেন?</div>
+  <div class="row"><button data-reveal="ans">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="ans" hidden><b>১.</b> জারণ (হারালে জারণ)।<br><b>২.</b> C অক্সিজেন পেল, তাই জারিত। ZnO অক্সিজেন হারাল, তাই বিজারিত।<br><b>৩.</b> আকরিকে ধাতু থাকে ধনাত্মক আয়ন হয়ে। ইলেকট্রন ফিরে পেলে তবেই ধাতু হয়। ইলেকট্রন পাওয়া = বিজারণ।</div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l2', title: 'পাঠ ২: জারণ ও বিজারণ', color: '#e11d48', next: 'lesson-03-formula.html' });
+const $ = L.$;
+
+/* ---- Mg gives 2 electrons to O ---- */
+(() => {
+  const svg = $('mgo'), rad = d => d * Math.PI / 180;
+  const MG = [95, 115], O = [305, 115];
+  const slots = [0, 45, 90, 135, 180, 225, 270, 315].map(a => [O[0] + 52 * Math.cos(rad(a)), O[1] + 52 * Math.sin(rad(a))]);
+  const free = [slots[4], slots[5]];
+  let n = 0;
+  let s = '';
+  [[MG, 26, 2], [MG, 44, 8], [O, 28, 2]].forEach(([c, r, k]) => {
+    s += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="none" stroke="#ddd" stroke-dasharray="3 3"/>`;
+    for (let i = 0; i < k; i++) s += `<circle cx="${c[0] + r * Math.cos(2 * Math.PI * i / k)}" cy="${c[1] + r * Math.sin(2 * Math.PI * i / k)}" r="5" fill="#93c5fd"/>`;
+  });
+  s += `<circle id="mgRing" cx="${MG[0]}" cy="${MG[1]}" r="66" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${O[0]}" cy="${O[1]}" r="52" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 4"/>`;
+  [0, 1, 2, 3, 6, 7].forEach(i => { s += `<circle cx="${slots[i][0]}" cy="${slots[i][1]}" r="8" fill="#2563eb"/>`; });
+  free.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#fff" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2" class="glow"/>`; });
+  s += `<circle cx="${MG[0]}" cy="${MG[1]}" r="17" fill="#4ade80"/><text id="mgT" x="${MG[0]}" y="${MG[1] + 6}" text-anchor="middle" font-weight="800" font-size="16">Mg</text>`;
+  s += `<circle cx="${O[0]}" cy="${O[1]}" r="17" fill="#ef4444"/><text id="oT" x="${O[0]}" y="${O[1] + 6}" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">O</text>`;
+  s += `<text x="${MG[0]}" y="215" text-anchor="middle" font-size="14">ম্যাগনেসিয়াম</text><text x="${O[0]}" y="215" text-anchor="middle" font-size="14">অক্সিজেন</text>`;
+  const start = [[MG[0] + 66 * Math.cos(rad(-25)), MG[1] + 66 * Math.sin(rad(-25))], [MG[0] + 66 * Math.cos(rad(25)), MG[1] + 66 * Math.sin(rad(25))]];
+  start.forEach((p, i) => { s += `<g class="el tap" data-i="${i}" style="transform:translate(${p[0]}px,${p[1]}px)"><circle r="20" fill="transparent"/><circle r="9" fill="#2563eb" stroke="#e11d48" stroke-width="3"/></g>`; });
+  svg.innerHTML = s;
+  const log = $('mgoLog');
+  const names = { mg: ['Mg', 'Mg^+', 'Mg^2+'], o: ['O', 'O^-', 'O^2-'] };
+  function send(g) {
+    if (g.dataset.sent) return;
+    g.dataset.sent = 1;
+    const p = free[n];
+    g.style.transform = `translate(${p[0]}px,${p[1]}px)`;
+    g.style.cursor = 'default';
+    n++;
+    $('mgT').textContent = names.mg[n];
+    $('oT').textContent = names.o[n];
+    L.good();
+    log.append(L.h('div', 'box', `<span class="red">🔴 Mg একটি ইলেকট্রন <b>হারাল</b> → জারণ</span><br><span class="blue">🔵 O একটি ইলেকট্রন <b>পেল</b> → বিজারণ</span>`));
+    if (n === 2) {
+      $('mgRing').style.opacity = 0;
+      setTimeout(() => { $('mgoDone').hidden = false; L.win('mgo'); }, 700);
+    }
+  }
+  svg.querySelectorAll('.el').forEach((g, i) => {
+    L.drag(g, svg, {
+      start() { g.style.transition = 'none'; },
+      move(p) { if (!g.dataset.sent) g.style.transform = `translate(${p.x}px,${p.y}px)`; },
+      end(p, tap) {
+        g.style.transition = '';
+        if (g.dataset.sent) return;
+        if (tap || p.x > 220) send(g);
+        else { g.style.transform = `translate(${start[i][0]}px,${start[i][1]}px)`; L.bad(); }
+      }
+    });
+  });
+})();
+
+/* ---- who is oxidised? ---- */
+(() => {
+  const scenes = [
+    { a: 'Na', b: 'Cl', from: 'a', eq: 'Na + Cl -> Na^+ + Cl^-', note: 'খাবার লবণ তৈরি হলো।' },
+    { a: 'Cu^2+', b: 'Zn', from: 'b', eq: 'Zn + Cu^2+ -> Zn^2+ + Cu', note: 'তুঁতের (CuSO4) নীল দ্রবণে জিংক রাখলে তামা জমে। পাঠ ৮-এ খেলবে!' },
+    { a: 'Fe', b: 'O2', from: 'a', eq: 'লোহা ইলেকট্রন দিয়ে Fe^2+ হয়', note: 'এভাবেই মরিচা শুরু হয়।' },
+    { a: 'O', b: 'Mg', from: 'b', eq: 'Mg + O -> Mg^2+ + O^2-', note: 'একটু আগে তুমি নিজেই এটা করেছ!' }
+  ];
+  let k = 0;
+  function load() {
+    const sc = scenes[k];
+    $('sceneNo').textContent = `দৃশ্য ${k + 1} / ${scenes.length}`;
+    $('sceneOut').innerHTML = '';
+    $('sceneNext').hidden = true;
+    const box = $('scene');
+    box.innerHTML = `<button class="atomb" data-s="a">${sc.a}</button><div class="lane ${sc.from === 'b' ? 'rev' : ''}"><span class="e">e⁻</span></div><button class="atomb" data-s="b">${sc.b}</button>`;
+    box.querySelectorAll('.atomb').forEach(b => b.onclick = () => {
+      if ($('sceneNext').hidden === false) return;
+      if (b.dataset.s === sc.from) {
+        b.classList.add('right');
+        const other = sc.from === 'a' ? sc.b : sc.a;
+        L.say($('sceneOut'), `✅ ঠিক! <b>${b.textContent}</b> ইলেকট্রন হারাল, তাই জারিত হলো 🔴।<br>আর <b>${other}</b> ইলেকট্রন পেল, তাই বিজারিত হলো 🔵।<div class="eq">${sc.eq}</div>${sc.note}`, 'good');
+        L.good();
+        if (k === scenes.length - 1) L.win('scenes');
+        else $('sceneNext').hidden = false;
+      } else {
+        L.bad(); L.shake(b);
+        L.say($('sceneOut'), '❌ নীল ইলেকট্রনটা এর <b>দিকে আসছে</b>, তাই এ ইলেকট্রন পাচ্ছে। যে ইলেকট্রন ছেড়ে দিচ্ছে তাকে খোঁজো।', 'bad');
+      }
+    });
+  }
+  $('sceneNext').onclick = () => { k++; L.pop(); load(); };
+  load();
+})();
+
+L.sort($('sortHalf'), {
+  key: 'half',
+  buckets: [['ox', '🔴 জারণ<br><small>(ইলেকট্রন হারাল)</small>', '#e11d48'], ['red', '🔵 বিজারণ<br><small>(ইলেকট্রন পেল)</small>', '#2563eb']],
+  items: [
+    ['Na -> Na^+ + e-', 'ox', 'e⁻ ডানে, Na ইলেকট্রন হারাল।'],
+    ['Cl + e- -> Cl^-', 'red', 'e⁻ বামে, Cl ইলেকট্রন পেল।'],
+    ['Al -> Al^3+ + 3e-', 'ox', 'Al তিনটি ইলেকট্রন হারাল।'],
+    ['Cu^2+ + 2e- -> Cu', 'red', 'এভাবেই দ্রবণ থেকে তামা জমা হয় (পাঠ ৯)।'],
+    ['Fe -> Fe^2+ + 2e-', 'ox', 'মরিচার প্রথম ধাপ এটাই!'],
+    ['O + 2e- -> O^2-', 'red', 'অক্সিজেন ইলেকট্রন পেল।'],
+    ['Al^3+ + 3e- -> Al', 'red', 'অ্যালুমিনিয়াম ধাতু ঠিক এভাবেই তৈরি হয় (পাঠ ৮)!'],
+    ['2O^2- -> O2 + 4e-', 'ox', 'অক্সাইড আয়ন ইলেকট্রন ছেড়ে অক্সিজেন গ্যাস হলো।']
+  ]
+});
+
+/* ---- oxygen theft: ZnO + C ---- */
+(() => {
+  const svg = $('steal');
+  svg.innerHTML = `<line id="bond1" x1="90" y1="90" x2="135" y2="90" stroke="#94a3b8" stroke-width="7"/><line id="bond2" x1="255" y1="90" x2="300" y2="90" stroke="#94a3b8" stroke-width="7" opacity="0"/>
+    ${L.ball('Zn', 90, 90, 24, 'id="zn"')}${L.ball('C', 300, 90, 22)}
+    <g id="ox" class="tap" style="transform:translate(135px,90px);transition:transform .6s">${L.ball('O', 0, 0, 20)}<circle r="30" fill="transparent"/></g>
+    <text id="lblL" x="110" y="150" text-anchor="middle" font-size="15" font-weight="700">ZnO (জিংক অক্সাইড)</text>
+    <text id="lblR" x="300" y="150" text-anchor="middle" font-size="15" font-weight="700">C (কার্বন)</text>
+    <text id="spark" x="90" y="52" text-anchor="middle" font-size="24" opacity="0">✨</text>`;
+  const ox = $('ox');
+  let done = false;
+  function finish() {
+    done = true;
+    ox.style.transition = 'transform .6s';
+    ox.style.transform = 'translate(255px,90px)';
+    $('bond1').setAttribute('opacity', 0);
+    $('bond2').setAttribute('opacity', 1);
+    $('lblL').textContent = 'Zn (জিংক ধাতু!)';
+    $('lblR').textContent = 'CO (কার্বন মনোক্সাইড)';
+    $('spark').setAttribute('opacity', 1);
+    L.say($('stealOut'), `<div class="eq">ZnO + C -D-> Zn + CO</div>🔵 ZnO অক্সিজেন <b>হারাল</b> → <b>বিজারিত</b> হলো (আর আমরা পেলাম জিংক ধাতু!)<br>🔴 C অক্সিজেন <b>পেল</b> → <b>জারিত</b> হলো<br><small>Δ চিহ্ন মানে তাপ দেওয়া হয়েছে।</small>`, 'good');
+    L.win('steal');
+  }
+  L.drag(ox, svg, {
+    start() { ox.style.transition = 'none'; },
+    move(p) { if (!done) ox.style.transform = `translate(${p.x}px,${p.y}px)`; },
+    end(p, tap) {
+      if (done) return;
+      if (tap || Math.hypot(p.x - 300, p.y - 90) < 70) finish();
+      else { ox.style.transition = 'transform .6s'; ox.style.transform = 'translate(135px,90px)'; L.bad(); }
+    }
+  });
+})();
+
+/* ---- metal life cycle ---- */
+(() => {
+  const svg = $('cycle');
+  let q = 3, busy = false, cycles = 0;
+  function draw() {
+    const metal = q === 0;
+    svg.innerHTML = `<defs><radialGradient id="shine"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></radialGradient><radialGradient id="rustG"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#9a3412"/></radialGradient></defs>
+      <circle cx="180" cy="110" r="${metal ? 62 : 52}" fill="url(#${metal ? 'shine' : 'rustG'})" stroke="#0003" stroke-width="2" style="transition:r .5s"/>
+      <text x="180" y="120" text-anchor="middle" font-size="30" font-weight="800">${metal ? 'Fe' : 'Fe^' + q + '+'}</text>
+      ${metal ? '<text x="232" y="62" font-size="26">✨</text><text x="110" y="168" font-size="20">✨</text>' : ''}
+      <text x="180" y="210" text-anchor="middle" font-size="14">${metal ? 'চকচকে লোহা ধাতু 🔩' : 'লোহার আয়ন (আকরিক / মরিচায় থাকে)'}</text>
+      <g class="e" id="fly" style="opacity:0"><circle r="11" fill="#2563eb"/><text y="4" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">e-</text></g>`;
+    $('cycleName').textContent = metal ? 'Fe (ধাতু)' : `Fe^${q}+ (আয়ন)`;
+    $('giveE').disabled = metal || busy;
+    $('rust').disabled = !metal || busy;
+  }
+  function fly(fromX, fromY, toX, toY, cb) {
+    const g = $('fly');
+    g.style.transition = 'none';
+    g.style.transform = `translate(${fromX}px,${fromY}px)`;
+    g.style.opacity = 1;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      g.style.transition = '';
+      g.style.transform = `translate(${toX}px,${toY}px)`;
+      setTimeout(cb, 600);
+    }));
+  }
+  $('giveE').onclick = () => {
+    if (busy || q === 0) return;
+    busy = true; draw();
+    fly(30, 30, 180, 110, () => {
+      q--; busy = false; L.pop(); draw();
+      if (q === 0) {
+        L.good();
+        L.say($('cycleOut'), '🔵 তিনটি ইলেকট্রন পেয়ে Fe^3+ হলো Fe ধাতু। <b>বিজারণ!</b> কারখানায় আকরিক থেকে লোহা এভাবেই পাওয়া যায়।<div class="eq">Fe^3+ + 3e- -> Fe</div>', 'good');
+      } else L.say($('cycleOut'), `আরও ${q}টি ইলেকট্রন লাগবে...`, 'info');
+    });
+  };
+  $('rust').onclick = () => {
+    if (busy || q !== 0) return;
+    busy = true; draw();
+    let k = 0;
+    const out = () => fly(180, 110, 330 - k * 20, 25, () => {
+      k++; q = k;
+      if (k < 3) { L.pop(); draw(); out(); }
+      else {
+        busy = false; cycles++; draw(); L.bad();
+        L.say($('cycleOut'), '🔴 বাতাস আর পানিতে লোহা তিনটি ইলেকট্রন <b>হারাল</b>, আবার Fe^3+ হয়ে গেল। <b>জারণ!</b> এটাই মরিচা। ধাতু যেন আবার আকরিকের মতো হয়ে গেল।<div class="eq">Fe -> Fe^3+ + 3e-</div>', 'bad');
+        if (cycles === 1) L.win('cycle');
+      }
+    });
+    out();
+  };
+  draw();
+})();
+
+L.quiz($('quiz'), [
+  ['জারণ মানে কী?', ['ইলেকট্রন হারানো', 'ইলেকট্রন পাওয়া', 'প্রোটন হারানো'], 'হারালে জারণ। (জা-হা)'],
+  ['বিজারণ মানে কী?', ['ইলেকট্রন পাওয়া', 'ইলেকট্রন হারানো', 'নিউট্রন পাওয়া'], 'পেলে বিজারণ। (বি-পে)'],
+  ['Al -> Al^3+ + 3e- কোন ধরনের?', ['জারণ', 'বিজারণ', 'কোনোটিই নয়'], 'e⁻ তীরের ডানে, মানে Al ইলেকট্রন ছেড়ে দিল।', 'e⁻ তীরের কোন পাশে?'],
+  ['Cu^2+ + 2e- -> Cu কোন ধরনের?', ['বিজারণ', 'জারণ', 'কোনোটিই নয়'], 'e⁻ বামে, Cu^2+ ইলেকট্রন পেয়ে তামা ধাতু হলো।'],
+  ['ZnO + C -> Zn + CO বিক্রিয়ায় কে বিজারিত হলো?', ['ZnO', 'C', 'CO'], 'ZnO অক্সিজেন হারাল, তাই বিজারিত। C হলো বিজারক।', 'কে অক্সিজেন হারাল?'],
+  ['আকরিক থেকে ধাতু পাওয়া মূলত কোন প্রক্রিয়া?', ['বিজারণ', 'জারণ', 'শুধু গলানো'], 'আকরিকের ধাতব আয়ন ইলেকট্রন ফিরে পেয়ে ধাতু হয়।'],
+  ['কোনটি সত্য?', ['জারণ ও বিজারণ একসাথে ঘটে', 'জারণ একা একা ঘটতে পারে', 'ইলেকট্রন হারিয়ে যায়'], 'একজন যে ইলেকট্রন ছাড়ে, অন্যজন সেটা নেয়।'],
+  ['লোহায় মরিচা পড়া কোনটি?', ['জারণ', 'বিজারণ', 'ভৌত পরিবর্তন'], 'লোহা ইলেকট্রন হারিয়ে Fe^2+ ও Fe^3+ হয়।']
+], 'quiz');
+</script>
+</body>
+</html>

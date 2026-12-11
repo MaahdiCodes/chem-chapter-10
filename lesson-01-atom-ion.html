@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: পরমাণু ও আয়ন</title>
+<meta name="claude:search" content="Playful Bangla interactive lessons for class 9-10 chemistry, chapter 10: minerals, metals and non-metals. Students tap and drag pictures, run furnaces and electrolysis cells, balance equations and win stars. Colorful game-like science lessons with quizzes and flashcards.">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali","Nirmala UI","Hind Siliguri",Vrinda,sans-serif;background:#f4f2fb;color:#1f1b2d;line-height:1.7;font-size:17px}
+  main{max-width:640px;margin:0 auto;padding:14px}
+  h1{font-size:1.25rem;margin:4px 0 8px}
+  h2{font-size:1.2rem;margin:0 0 8px;color:#5b2a86}
+  .bar{height:8px;background:#ddd6ee;border-radius:9px;overflow:hidden;margin-bottom:12px}
+  .bar i{display:block;height:100%;background:#7c3aad;transition:width .3s}
+  section{display:none;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0000000f}
+  section.on{display:block}
+  button{font:inherit;border:2px solid #7c3aad;background:#fff;color:#5b2a86;border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
+  button.fill{background:#7c3aad;color:#fff}
+  button:disabled{opacity:.35;cursor:default}
+  .nav{display:flex;justify-content:space-between;margin-top:14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
+  .box{background:#f1ebfa;border-radius:12px;padding:10px 14px;margin:10px 0}
+  .good{background:#e3f6e8;border-left:5px solid #228b45}
+  .bad{background:#fdeaea;border-left:5px solid #c0392b}
+  .p{color:#c0392b;font-weight:700}.e{color:#1565c0;font-weight:700}.n{color:#666;font-weight:700}
+  svg{display:block;width:100%;max-width:360px;margin:0 auto}
+  input[type=range]{flex:1;min-width:140px;accent-color:#c0392b}
+  .big{font-size:1.5rem;font-weight:700;text-align:center}
+  #piece{margin:20px auto;background:#8a8f98;transition:all .35s;border-radius:6px}
+  .opt{display:block;width:100%;text-align:left;margin:6px 0}
+  .opt.right{background:#e3f6e8;border-color:#228b45;color:#14532d}
+  .opt.wrong{background:#fdeaea;border-color:#c0392b;color:#7f1d1d}
+  .tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .part.hi .dot{stroke:#f5b301;stroke-width:5}
+  .tip{text-align:center;color:#5b2a86;font-size:.95rem;margin:4px 0}
+  #stage{height:150px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none}
+  #stage #piece{margin:0}
+  #mover{cursor:grab;touch-action:none;transition:transform .9s ease-in-out}
+  #mover.drag{transition:none;cursor:grabbing}
+</style>
+</head>
+<body>
+<main>
+<h1><a href="index.html" style="text-decoration:none" aria-label="সব পাঠ">🏠</a> পাঠ ১: পরমাণু ও আয়ন</h1>
+<div class="bar"><i id="prog"></i></div>
+
+<section>
+  <h2>লোহাকে ভাঙতে ভাঙতে কোথায় পৌঁছাব?</h2>
+  <p>ধরো, তোমার হাতে এক টুকরা লোহা। এটাকে অর্ধেক করলে, তারপর আবার অর্ধেক... শেষে কী পাবে? <b>আগে মনে মনে অনুমান করো</b>, তারপর ছবিতে চাপ দাও।</p>
+  <p class="tip">👆 টুকরাটিতে চাপ দিলে অর্ধেক হবে</p>
+  <div id="stage"><div id="piece" style="width:140px;height:110px"></div></div>
+  <p class="big" id="cutText">এক টুকরা লোহা</p>
+  <div class="row"><button class="fill" id="cut">✂️ অর্ধেক করো</button><button id="cutReset">আবার শুরু</button></div>
+  <div class="box" id="cutNote" hidden>সবচেয়ে ছোট যে কণায় এখনও <b>লোহার পরিচয়</b> থাকে, তা হলো লোহার <b>পরমাণু (Atom)</b>। পরমাণু এত ছোট যে খালি চোখে দেখা যায় না।</div>
+</section>
+
+<section>
+  <h2>পরমাণুর ভেতরে কী আছে?</h2>
+  <p>এটি একটি হিলিয়াম পরমাণু। এর ভেতরে তিন রকম কণা আছে।</p>
+  <p class="tip">👆 ছবির যেকোনো কণায় চাপ দাও</p>
+  <svg id="helium" viewBox="0 0 300 240" aria-label="হিলিয়াম পরমাণু: কেন্দ্রে দুটি প্রোটন ও দুটি নিউট্রন, বাইরে দুটি ইলেকট্রন">
+    <circle cx="150" cy="120" r="90" fill="none" stroke="#bbb" stroke-dasharray="5 5"/>
+    <g class="part tap" data-part="p"><circle class="dot" cx="135" cy="106" r="18" fill="#c0392b"/><text x="135" y="113" fill="#fff" text-anchor="middle" font-size="20">+</text></g>
+    <g class="part tap" data-part="n"><circle class="dot" cx="168" cy="105" r="18" fill="#999"/></g>
+    <g class="part tap" data-part="n"><circle class="dot" cx="133" cy="138" r="18" fill="#999"/></g>
+    <g class="part tap" data-part="p"><circle class="dot" cx="166" cy="137" r="18" fill="#c0392b"/><text x="166" y="144" fill="#fff" text-anchor="middle" font-size="20">+</text></g>
+    <g class="part tap orbit" data-part="e"><circle r="22" fill="transparent"/><circle class="dot" r="12" fill="#1565c0"/><text y="6" fill="#fff" text-anchor="middle" font-size="18">−</text></g>
+    <g class="part tap orbit" data-part="e"><circle r="22" fill="transparent"/><circle class="dot" r="12" fill="#1565c0"/><text y="6" fill="#fff" text-anchor="middle" font-size="18">−</text></g>
+  </svg>
+  <div class="row"><button id="spin">⏸ ঘোরা থামাও</button></div>
+  <div class="box" id="partInfo">একটি কণায় চাপ দাও।</div>
+  <p class="tip" id="found">চিনেছ: 0 / 3 রকম কণা</p>
+  <div class="box"><b>মনে রাখো:</b> পরমাণুতে <span class="p">প্রোটন</span> যতটি, <span class="e">ইলেকট্রন</span>ও ততটি। তাই (+) আর (−) কাটাকাটি হয়ে মোট চার্জ <b>শূন্য</b>।</div>
+</section>
+
+<section>
+  <h2>নিজে পরমাণু বানাও</h2>
+  <div class="box" id="mission"></div>
+  <p class="tip">👆 নীল ইলেকট্রনে চাপ দিলে সরে যাবে, <b>+</b> ঘরে চাপ দিলে যোগ হবে</p>
+  <svg id="atom" viewBox="0 0 400 400" aria-label="তোমার বানানো পরমাণু"></svg>
+  <p class="big" id="name"></p>
+  <p style="text-align:center;margin:0" id="calc"></p>
+  <div class="row"><span class="p">প্রোটন</span><button id="pm" aria-label="প্রোটন কমাও">−</button><input type="range" id="pr" min="1" max="20" value="1" aria-label="প্রোটন সংখ্যা"><button id="pp" aria-label="প্রোটন বাড়াও">+</button><b id="pv"></b></div>
+  <div class="row"><span class="e">ইলেকট্রন</span><button id="em">− একটি সরাও</button><button id="ep">+ একটি দাও</button><b id="ev"></b></div>
+  <div class="box" id="hint"></div>
+</section>
+
+<section>
+  <h2>পরমাণু ইলেকট্রন দেয় বা নেয় কেন?</h2>
+  <p>ইলেকট্রন কেন্দ্রের বাইরে কয়েকটি স্তরে (shell) থাকে। বেশিরভাগ পরমাণু চায় তার <b>সবচেয়ে বাইরের স্তর ভর্তি</b> থাকুক (প্রথম স্তরে 2টি, পরের স্তরে সাধারণত 8টি)।</p>
+  <p>সোডিয়ামের বাইরে আছে <b>1টি</b>, ক্লোরিনের বাইরে <b>7টি</b>। কী করলে দুজনেই খুশি হবে? ভাবো, তারপর করে দেখো।</p>
+  <p class="tip">👆 লাল দাগ দেওয়া ইলেকট্রনটি <b>আঙুল দিয়ে টেনে</b> ক্লোরিনে নিয়ে যাও। পরমাণুর মাঝখানে চাপ দিলে হিসাব দেখাবে।</p>
+  <svg id="pair" viewBox="0 0 400 200" aria-label="সোডিয়াম থেকে ক্লোরিনে ইলেকট্রন যাওয়া"></svg>
+  <div class="box" id="atomInfo" hidden></div>
+  <div class="row"><button class="fill" id="give">ইলেকট্রনটি দিয়ে দাও</button></div>
+  <div class="box good" id="giveNote" hidden>
+    সোডিয়াম 1টি ইলেকট্রন <b>হারাল</b> → প্রোটন বেশি → <b>Na⁺</b> (ধনাত্মক আয়ন, <b>ক্যাটায়ন</b>)<br>
+    ক্লোরিন 1টি ইলেকট্রন <b>পেল</b> → ইলেকট্রন বেশি → <b>Cl⁻</b> (ঋণাত্মক আয়ন, <b>অ্যানায়ন</b>)<br>
+    বিপরীত চার্জ একে অপরকে টানে, তাই তৈরি হয় <b>NaCl</b>, মানে আমাদের খাবার লবণ!
+  </div>
+</section>
+
+<section>
+  <h2>যাচাই করো</h2>
+  <p>ভুল হলে সমস্যা নেই। কেন ভুল হলো পড়ে আবার চেষ্টা করো।</p>
+  <div id="quiz"></div>
+  <p class="big" id="score"></p>
+</section>
+
+<section>
+  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
+  <p>বই বা স্ক্রিন না দেখে মুখে বুঝিয়ে বলো:</p>
+  <div class="box"><b>১.</b> পরমাণু আর আয়নের পার্থক্য কী?<br><b>২.</b> Al পরমাণু থেকে Al³⁺ কীভাবে হয়?</div>
+  <div class="row"><button id="show">উত্তর মিলিয়ে দেখো</button></div>
+  <div class="box good" id="model" hidden>
+    <b>১.</b> পরমাণুতে প্রোটন ও ইলেকট্রন সমান, তাই চার্জ নেই। পরমাণু ইলেকট্রন হারালে বা পেলে চার্জযুক্ত হয়, তখন তাকে আয়ন বলে।<br>
+    <b>২.</b> Al-এ 13টি প্রোটন ও 13টি ইলেকট্রন। 3টি ইলেকট্রন ছেড়ে দিলে থাকে 10টি, তাই চার্জ +3।
+  </div>
+  <div class="box">📖 <b>অধ্যায় ১০-এ কোথায় লাগবে:</b> অ্যালুমিনিয়াম নিষ্কাশনের সময় Al³⁺ আর O²⁻ আয়ন আলাদা দিকে যায়। এখন তুমি জানো এই চিহ্নগুলোর মানে!</div>
+  <p><b>পরের পাঠ:</b> জারণ ও বিজারণ।</p>
+</section>
+
+<div class="nav"><button id="prev">← আগে</button><span id="count"></span><button class="fill" id="next">পরে →</button></div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* page navigation */
+const pages = [...document.querySelectorAll('section')];
+let page = 0;
+function showPage(i){
+  page = Math.max(0, Math.min(pages.length-1, i));
+  pages.forEach((s,k)=>s.classList.toggle('on', k===page));
+  $('prog').style.width = ((page+1)/pages.length*100)+'%';
+  $('count').textContent = (page+1)+' / '+pages.length;
+  $('prev').disabled = page===0;
+  $('next').textContent = page===pages.length-1 ? '✅ শেষ! পরের পাঠ →' : 'পরে →';
+  window.scrollTo(0,0);
+}
+$('prev').onclick = ()=>showPage(page-1);
+$('next').onclick = ()=>{
+  if (page < pages.length-1) return showPage(page+1);
+  try { const k='chem10:l1', got=new Set(JSON.parse(localStorage.getItem(k)||'[]')); got.add('done'); localStorage.setItem(k, JSON.stringify([...got])); } catch(e) {}
+  location.href = 'lesson-02-redox.html';
+};
+
+/* 1: cutting */
+const cuts = ['এক টুকরা লোহা','ছোট টুকরা','আরও ছোট টুকরা','বালুর দানার মতো','ধুলার মতো (লক্ষ লক্ষ বার ছোট করছি...)','অণুবীক্ষণ যন্ত্রেও আর দেখা যাচ্ছে না','⚛️ একটি লোহার পরমাণু (Fe)'];
+let cut = 0;
+function drawCut(){
+  const el = $('piece'), end = cut===cuts.length-1;
+  const w = end ? 60 : Math.max(8, 140*Math.pow(.62,cut));
+  el.style.width = w+'px';
+  el.style.height = (end ? 60 : w*.78)+'px';
+  el.style.borderRadius = end ? '50%' : '6px';
+  el.style.background = end ? 'radial-gradient(circle,#c0392b 0 25%,#d9d2ee 28%)' : '#8a8f98';
+  $('cutText').textContent = cuts[cut];
+  $('cutNote').hidden = !end;
+  $('cut').disabled = end;
+}
+$('cut').onclick = ()=>{cut++;drawCut()};
+$('stage').onclick = ()=>{ if(cut<cuts.length-1){cut++;drawCut()} };
+$('cutReset').onclick = ()=>{cut=0;drawCut()};
+
+/* 2: particles */
+const parts = {
+  p:'<span class="p">প্রোটন</span>: থাকে কেন্দ্রে (নিউক্লিয়াসে)। চার্জ ধনাত্মক (+1)। প্রোটন সংখ্যা দিয়েই ঠিক হয় মৌলটি কী।',
+  n:'<span class="n">নিউট্রন</span>: থাকে কেন্দ্রে। কোনো চার্জ নেই (0)।',
+  e:'<span class="e">ইলেকট্রন</span>: কেন্দ্রের বাইরে ঘোরে। চার্জ ঋণাত্মক (−1)। খুব হালকা। বাইরে থাকে বলে এটিই দেওয়া-নেওয়া হয়।'
+};
+const seen = new Set();
+const particles = [...document.querySelectorAll('#helium .part')];
+particles.forEach(g=>g.onclick=()=>{
+  const k = g.dataset.part;
+  particles.forEach(x=>x.classList.toggle('hi', x.dataset.part===k));
+  $('partInfo').innerHTML = parts[k]+'<br>এই হিলিয়াম পরমাণুতে আছে <b>2টি</b>।';
+  seen.add(k);
+  $('found').textContent = `চিনেছ: ${seen.size} / 3 রকম কণা` + (seen.size===3 ? ' 🎉' : '');
+});
+let angle = Math.PI, spinning = true;
+const orbit = [...document.querySelectorAll('#helium .orbit')];
+function placeOrbit(){
+  orbit.forEach((g,i)=>{
+    const a = angle + i*Math.PI;
+    g.setAttribute('transform', `translate(${150+90*Math.cos(a)},${120+90*Math.sin(a)})`);
+  });
+}
+function tick(){ if(spinning){ angle += .008; placeOrbit(); } requestAnimationFrame(tick); }
+$('spin').onclick = ()=>{ spinning=!spinning; $('spin').textContent = spinning ? '⏸ ঘোরা থামাও' : '▶ ঘোরাও'; };
+placeOrbit(); tick();
+
+/* 3: atom builder */
+const names = 'হাইড্রোজেন H,হিলিয়াম He,লিথিয়াম Li,বেরিলিয়াম Be,বোরন B,কার্বন C,নাইট্রোজেন N,অক্সিজেন O,ফ্লোরিন F,নিয়ন Ne,সোডিয়াম Na,ম্যাগনেসিয়াম Mg,অ্যালুমিনিয়াম Al,সিলিকন Si,ফসফরাস P,সালফার S,ক্লোরিন Cl,আর্গন Ar,পটাশিয়াম K,ক্যালসিয়াম Ca'.split(',').map(s=>s.split(' '));
+const neutrons = [0,2,4,5,6,6,7,8,10,10,12,12,14,14,16,16,18,22,20,20];
+const usual = {1:[1,-1],3:[1],4:[2],7:[-3],8:[-2],9:[-1],11:[1],12:[2],13:[3],15:[-3],16:[-2],17:[-1],19:[1],20:[2]};
+const missions = [
+  {t:'একটি <b>হাইড্রোজেন পরমাণু</b> বানাও।',p:1,e:1},
+  {t:'একটি <b>সোডিয়াম (Na) পরমাণু</b> বানাও। সোডিয়ামের প্রোটন 11টি।',p:11,e:11},
+  {t:'এবার সোডিয়াম থেকে <b>Na⁺ আয়ন</b> বানাও।',p:11,e:10},
+  {t:'<b>অক্সাইড আয়ন O²⁻</b> বানাও। অক্সিজেনের প্রোটন 8টি।',p:8,e:10},
+  {t:'<b>Al³⁺ আয়ন</b> বানাও। অ্যালুমিনিয়ামের প্রোটন 13টি।',p:13,e:10}
+];
+let P = 1, E = 0, done = 0;
+const sup = q => q===0 ? '' : (Math.abs(q)>1 ? String(Math.abs(q)).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('') : '') + (q>0?'⁺':'⁻');
+function shells(n){
+  const out = [];
+  for(const cap of [2,8,8,2]){ if(n<=0) break; out.push(Math.min(cap,n)); n-=cap; }
+  return out;
+}
+function drawAtom(){
+  const caps = [2,8,8,2];
+  const slot = n => { // position of the n-th electron (counted from 0)
+    let i = 0;
+    while(n>=caps[i]){ n-=caps[i]; i++; }
+    const r = 70+i*36, a = 2*Math.PI*n/caps[i] - Math.PI/2 + i*.3;
+    return {i, r, x:200+r*Math.cos(a), y:200+r*Math.sin(a)};
+  };
+  let s = '';
+  const rings = shells(Math.min(20,E+1)).length;
+  for(let i=0;i<rings;i++) s += `<circle cx="200" cy="200" r="${70+i*36}" fill="none" stroke="#bbb" stroke-dasharray="4 4"/>`;
+  for(let n=0;n<E;n++){
+    const q = slot(n);
+    s += `<g class="tap" data-act="remove"><circle cx="${q.x}" cy="${q.y}" r="18" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="10" fill="#1565c0"/></g>`;
+  }
+  if(E<20){
+    const q = slot(E);
+    s += `<g class="tap" data-act="add"><circle cx="${q.x}" cy="${q.y}" r="14" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 3"/><text x="${q.x}" y="${q.y+7}" text-anchor="middle" font-size="20" fill="#1565c0">+</text></g>`;
+  }
+  s += `<g class="tap" data-act="core"><circle cx="200" cy="200" r="46" fill="#f6d5d1"/><text x="200" y="195" text-anchor="middle" font-size="20" fill="#c0392b" font-weight="700">${P} p⁺</text><text x="200" y="220" text-anchor="middle" font-size="17" fill="#555">${neutrons[P-1]} n</text></g>`;
+  $('atom').innerHTML = s;
+}
+$('atom').onclick = ev=>{
+  const g = ev.target.closest('[data-act]');
+  if(!g) return;
+  const act = g.dataset.act;
+  if(act==='core'){
+    $('hint').innerHTML = `এটি কেন্দ্র (নিউক্লিয়াস): <span class="p">${P}টি প্রোটন</span> ও <span class="n">${neutrons[P-1]}টি নিউট্রন</span>। প্রোটন বদলালে মৌলটাই বদলে যায়। নিচের বোতাম দিয়ে চেষ্টা করো।`;
+    return;
+  }
+  E += act==='add' ? 1 : -1;
+  render();
+};
+function render(){
+  const q = P-E, [bn,sym] = names[P-1];
+  drawAtom();
+  $('pv').textContent = P; $('ev').textContent = E; $('pr').value = P;
+  $('name').textContent = sym + sup(q) + ' — ' + bn + (q===0 ? ' পরমাণু' : ' আয়ন');
+  $('calc').innerHTML = `চার্জ = <span class="p">${P}</span> − <span class="e">${E}</span> = <b>${q>0?'+':''}${q}</b> &nbsp;|&nbsp; স্তর: ${shells(E).join(', ')||'কিছু নেই'}`;
+  let h;
+  if(q===0) h = 'প্রোটন = ইলেকট্রন, তাই এটি <b>নিরপেক্ষ পরমাণু</b>।';
+  else {
+    h = q>0 ? 'ইলেকট্রন কম, তাই <b>ধনাত্মক আয়ন (ক্যাটায়ন)</b>।' : 'ইলেকট্রন বেশি, তাই <b>ঋণাত্মক আয়ন (অ্যানায়ন)</b>।';
+    if(!(usual[P]||[]).includes(q)) h += '<br><small>তবে বাস্তবে এই আয়নটি সাধারণত তৈরি হয় না।</small>';
+  }
+  $('hint').innerHTML = h;
+  const m = missions[done];
+  if(m && P===m.p && E===m.e){
+    done++;
+    $('mission').className = 'box good';
+    $('mission').innerHTML = done<missions.length
+      ? `✅ ঠিক হয়েছে!<br><b>মিশন ${done+1}/${missions.length}:</b> ${missions[done].t}`
+      : '🎉 সব মিশন শেষ! লক্ষ্য করো: আয়ন বানাতে তুমি শুধু <b>ইলেকট্রন</b> বদলেছ, প্রোটন নয়।';
+  }
+}
+function setP(v){ P = Math.max(1,Math.min(20,v)); render(); }
+$('pr').oninput = e=>setP(+e.target.value);
+$('pm').onclick = ()=>setP(P-1);
+$('pp').onclick = ()=>setP(P+1);
+$('em').onclick = ()=>{E=Math.max(0,E-1);render()};
+$('ep').onclick = ()=>{E=Math.min(20,E+1);render()};
+$('mission').innerHTML = `<b>মিশন 1/${missions.length}:</b> ${missions[0].t}`;
+
+/* 4: electron transfer */
+let given = false;
+(function drawPair(){
+  const dot = (cx,r,k,of) => `<circle cx="${cx+r*Math.cos(2*Math.PI*k/of)}" cy="${100+r*Math.sin(2*Math.PI*k/of)}" r="6" fill="#1565c0"/>`;
+  const atom = (cx,id,sym,fill,outer) => {
+    let s = '';
+    [34,52,72].forEach(r=>s+=`<circle cx="${cx}" cy="100" r="${r}" fill="none" stroke="#bbb" stroke-dasharray="4 4"/>`);
+    for(let k=0;k<2;k++) s+=dot(cx,34,k,2);
+    for(let k=0;k<8;k++) s+=dot(cx,52,k,8);
+    outer.forEach(k=>s+=dot(cx,72,k,8));
+    return s+`<g class="tap" data-atom="${id}"><circle cx="${cx}" cy="100" r="24" fill="${fill}"/><text id="${id}" x="${cx}" y="106" text-anchor="middle" font-size="18" font-weight="700">${sym}</text></g>`;
+  };
+  $('pair').innerHTML = atom(95,'na','Na','#f3c969',[])
+    + atom(305,'cl','Cl','#9fd08a',[0,1,2,3,5,6,7])   // slot 4 (facing Na) is empty
+    + '<circle cx="233" cy="100" r="9" fill="none" stroke="#e53935" stroke-dasharray="3 3"/>'
+    + '<g id="mover" style="transform:translate(167px,100px)"><circle r="22" fill="transparent"/><circle r="8" fill="#1565c0" stroke="#e53935" stroke-width="3"/></g>';
+})();
+const moveTo = (x,y) => $('mover').style.transform = `translate(${x}px,${y}px)`;
+let shown = null;
+function info(){
+  if(!shown) return;
+  const [name,p,e,sh,q] = shown==='na'
+    ? ['সোডিয়াম',11, given?10:11, given?'2, 8':'2, 8, 1', given?'+1':'0']
+    : ['ক্লোরিন',17, given?18:17, given?'2, 8, 8':'2, 8, 7', given?'−1':'0'];
+  $('atomInfo').hidden = false;
+  $('atomInfo').innerHTML = `<b>${name}</b>: <span class="p">প্রোটন ${p}</span>, <span class="e">ইলেকট্রন ${e}</span><br>স্তর: ${sh} &nbsp;|&nbsp; চার্জ: <b>${q}</b>`;
+}
+function setGiven(v){
+  given = v;
+  moveTo(v?233:167, 100);
+  $('na').textContent = v ? 'Na⁺' : 'Na';
+  $('cl').textContent = v ? 'Cl⁻' : 'Cl';
+  $('giveNote').hidden = !v;
+  $('give').textContent = v ? 'আবার দেখো' : 'ইলেকট্রনটি দিয়ে দাও';
+  info();
+}
+$('give').onclick = ()=>setGiven(!given);
+$('pair').addEventListener('click', ev=>{
+  const g = ev.target.closest('[data-atom]');
+  if(g){ shown = g.dataset.atom; info(); }
+});
+let dragFrom = null;
+const point = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform($('pair').getScreenCTM().inverse());
+$('mover').onpointerdown = ev=>{
+  dragFrom = point(ev);
+  $('mover').setPointerCapture(ev.pointerId);
+  $('mover').classList.add('drag');
+};
+$('mover').onpointermove = ev=>{ if(dragFrom){ const q = point(ev); moveTo(q.x,q.y); } };
+$('mover').onpointerup = ev=>{
+  if(!dragFrom) return;
+  const q = point(ev), tapped = Math.hypot(q.x-dragFrom.x, q.y-dragFrom.y) < 6;
+  dragFrom = null;
+  $('mover').classList.remove('drag');
+  setGiven(tapped ? !given : q.x>200);
+};
+$('mover').onpointercancel = ()=>{ dragFrom = null; $('mover').classList.remove('drag'); setGiven(given); };
+
+/* 5: quiz — first option is the correct one; order is shuffled on screen */
+const quiz = [
+  ['পরমাণুর কেন্দ্রে কী থাকে?',['প্রোটন ও নিউট্রন','প্রোটন ও ইলেকট্রন','শুধু ইলেকট্রন'],'কেন্দ্রে প্রোটন ও নিউট্রন, ইলেকট্রন বাইরে।'],
+  ['ইলেকট্রনের চার্জ কী?',['ঋণাত্মক (−)','ধনাত্মক (+)','চার্জ নেই'],'ইলেকট্রন (−), প্রোটন (+), নিউট্রনের চার্জ নেই।'],
+  ['পরমাণুর মোট চার্জ শূন্য কেন?',['প্রোটন ও ইলেকট্রন সমান বলে','নিউট্রন বেশি বলে','ইলেকট্রন নেই বলে'],'সমান সংখ্যক (+) ও (−) কাটাকাটি হয়।'],
+  ['Na একটি ইলেকট্রন ছেড়ে দিলে কী হয়?',['Na⁺','Na⁻','Mg'],'ঋণাত্মক চার্জ একটি কমল, তাই +1। প্রোটন বদলায়নি, তাই মৌল সোডিয়ামই থাকে।'],
+  ['কোনটি অ্যানায়ন?',['O²⁻','Al³⁺','Ne'],'অ্যানায়ন মানে ঋণাত্মক আয়ন।'],
+  ['Al³⁺ আয়নে ইলেকট্রন কয়টি? (প্রোটন 13টি)',['10','13','16'],'+3 মানে প্রোটনের চেয়ে 3টি ইলেকট্রন কম: 13 − 3 = 10।']
+];
+let right = 0;
+quiz.forEach(([q,opts,why],i)=>{
+  const d = document.createElement('div');
+  d.innerHTML = `<p><b>${i+1}. ${q}</b></p>`;
+  const info = document.createElement('div'); info.hidden = true;
+  let tries = 0, solved = false;
+  opts.map((t,k)=>({t,k,r:Math.random()})).sort((a,b)=>a.r-b.r).forEach(o=>{
+    const b = document.createElement('button');
+    b.className = 'opt'; b.textContent = o.t;
+    b.onclick = ()=>{
+      if(solved) return;
+      tries++;
+      const ok = o.k===0;
+      b.classList.add(ok?'right':'wrong');
+      info.hidden = false;
+      info.className = 'box '+(ok?'good':'bad');
+      info.textContent = (ok?'✅ ':'❌ আবার ভাবো। ')+why;
+      if(ok){
+        solved = true;
+        if(tries===1) right++;
+        $('score').textContent = `প্রথম চেষ্টায় ঠিক: ${right} / ${quiz.length}`;
+      }
+    };
+    d.appendChild(b);
+  });
+  d.appendChild(info);
+  $('quiz').appendChild(d);
+});
+
+$('show').onclick = ()=>$('model').hidden = false;
+
+drawCut(); render(); showPage(0);
+</script>
+</body>
+</html>
