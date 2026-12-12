@@ -76,7 +76,7 @@
   <div class="tiles p" id="cTiles"></div>
   <div class="tiles n" id="aTiles"></div>
   <div class="row"><button id="aAdd"></button><button id="aDel">−</button></div>
-  <svg id="scale" viewBox="0 0 320 70" aria-label="চার্জের হিসাব"></svg>
+  <div class="lab-stage"><svg id="scale" viewBox="0 0 320 74" aria-label="চার্জের হিসাব"></svg></div>
   <p class="huge" id="formula"></p>
   <div class="box" id="buildOut" hidden></div>
   <div class="row"><button class="fill" id="nextMission" hidden>পরের মিশন →</button></div>
@@ -85,7 +85,7 @@
 <section>
   <h2>শর্টকাট: আড়াআড়ি গুণ ✖️</h2>
   <p>দাঁড়িপাল্লার কাজটা দ্রুত করার কৌশল: এক আয়নের চার্জের সংখ্যা <b>আড়াআড়ি</b> গিয়ে অন্যটির নিচে বসে।</p>
-  <svg id="cc" viewBox="0 0 340 170" aria-label="আড়াআড়ি গুণ"></svg>
+  <div class="lab-stage"><svg id="cc" viewBox="0 0 350 185" aria-label="আড়াআড়ি গুণ"></svg></div>
   <div class="row"><button class="fill" id="ccPlay">✨ জাদু দেখাও</button><button id="ccNext">অন্য উদাহরণ →</button></div>
   <div class="box" id="ccOut">একটি উদাহরণে "জাদু দেখাও" চাপো।</div>
 </section>
@@ -111,7 +111,7 @@
 
 </main>
 <script>
-L.init({ id: 'l3', title: 'পাঠ ৩: প্রতীক, আয়ন ও সংকেত', color: '#0891b2', next: 'lesson-04-equation.html' });
+L.init({ id: 'l3', tag: 'ভিত্তি পাঠ ৩ / ৪', title: 'পাঠ ৩: প্রতীক, আয়ন ও সংকেত', color: '#0891b2', next: 'lesson-04-equation.html' });
 const $ = L.$;
 
 L.match($('m1'), { key: 'm1', pairs: [['হাইড্রোজেন', 'H'], ['অক্সিজেন', 'O'], ['কার্বন', 'C'], ['সালফার', 'S'], ['অ্যালুমিনিয়াম', 'Al'], ['ম্যাগনেসিয়াম', 'Mg'], ['ক্যালসিয়াম', 'Ca'], ['জিংক', 'Zn'], ['সিলিকন', 'Si'], ['ক্লোরিন', 'Cl']] });
@@ -196,37 +196,51 @@ const IONS = {
   draw();
 })();
 
-/* ---- criss-cross ---- */
+/* ---- criss-cross (Choreographed Arc Flight + Sparkle Burst) ---- */
 (() => {
   const ex = [['Al', 3, 'O', 2, 'Al2O3'], ['Ca', 2, 'Cl', 1, 'CaCl2'], ['Fe', 3, 'O', 2, 'Fe2O3'], ['Na', 1, 'O', 2, 'Na2O'], ['Mg', 2, 'O', 2, 'MgO']];
-  let i = 0, played = new Set();
+  let i = 0, busy = false, played = new Set();
+  const ch = M.choreo();
   function draw() {
+    ch.clear(); busy = false;
+    $('ccPlay').disabled = false;
     const [A, a, B, b] = ex[i];
-    $('cc').innerHTML = `<text x="90" y="90" text-anchor="middle" font-size="46" font-weight="800" fill="#be123c">${A}</text>
-      <text id="nA" x="${A.length > 1 ? 130 : 118}" y="60" font-size="26" font-weight="800" fill="#be123c" opacity="${a === 1 ? .35 : 1}">${a}</text><text x="${A.length > 1 ? 146 : 134}" y="60" font-size="22" fill="#be123c" id="sA">+</text>
-      <text x="240" y="90" text-anchor="middle" font-size="46" font-weight="800" fill="#1d4ed8">${B}</text>
-      <text id="nB" x="${B.length > 1 ? 280 : 268}" y="60" font-size="26" font-weight="800" fill="#1d4ed8" opacity="${b === 1 ? .35 : 1}">${b}</text><text x="${B.length > 1 ? 296 : 284}" y="60" font-size="22" fill="#1d4ed8" id="sB">−</text>
-      <path id="arrows" d="M140 70 L250 120 M270 70 L110 120" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5" fill="none" opacity="0"/>
-      <text id="res" x="170" y="160" text-anchor="middle" font-size="22" font-weight="800" opacity="0"></text>`;
-    L.say($('ccOut'), `${A}^${a > 1 ? a : ''}+ আর ${B}^${b > 1 ? b : ''}- : "জাদু দেখাও" চাপো।`, 'info');
+    const ax = A.length > 1 ? 132 : 118, bx = B.length > 1 ? 286 : 272;
+    $('cc').innerHTML = `<g id="ccTrail"></g>
+      <text x="92" y="96" text-anchor="middle" font-size="46" font-weight="800" fill="#be123c">${A}</text>
+      <text id="sA" x="${ax + 16}" y="62" font-size="22" fill="#be123c" style="transition:opacity .4s">+</text>
+      <text x="246" y="96" text-anchor="middle" font-size="46" font-weight="800" fill="#1d4ed8">${B}</text>
+      <text id="sB" x="${bx + 16}" y="62" font-size="22" fill="#1d4ed8" style="transition:opacity .4s">−</text>
+      <path id="arrows" d="M ${ax} 70 Q 195 106 ${bx - 10} 114 M ${bx} 70 Q 185 118 ${ax - 4} 114" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="6 5" fill="none" opacity="0" class="flow-dash" style="transition:opacity .35s"/>
+      <g id="nA" style="transform:translate(${ax}px,62px)"><text font-size="26" font-weight="800" fill="#be123c" opacity="${a === 1 ? .4 : 1}">${a}</text></g>
+      <g id="nB" style="transform:translate(${bx}px,62px)"><text font-size="26" font-weight="800" fill="#1d4ed8" opacity="${b === 1 ? .4 : 1}">${b}</text></g>
+      <text id="res" x="175" y="168" text-anchor="middle" font-size="22" font-weight="800" fill="#0f766e" opacity="0" style="transition:opacity .45s"></text>`;
+    L.say($('ccOut'), `${A}^${a > 1 ? a : ''}+ আর ${B}^${b > 1 ? b : ''}- : "✨ জাদু দেখাও" চাপো।`, 'info');
   }
   $('ccPlay').onclick = () => {
+    if (busy) return;
+    busy = true; $('ccPlay').disabled = true;
     const [A, a, B, b, res] = ex[i];
-    const nA = $('nA'), nB = $('nB');
+    const ax = A.length > 1 ? 132 : 118, bx = B.length > 1 ? 286 : 272;
+    const toAx = B.length > 1 ? 290 : 268, toBx = A.length > 1 ? 134 : 114;
     $('arrows').setAttribute('opacity', 1);
-    const ax = +nA.getAttribute('x'), bx = +nB.getAttribute('x');
-    nA.style.transform = `translate(${(B.length > 1 ? 288 : 262) - ax}px,45px)`;
-    nB.style.transform = `translate(${(A.length > 1 ? 136 : 112) - bx}px,45px)`;
     ['sA', 'sB'].forEach(k => $(k).style.opacity = 0);
-    L.good();
-    setTimeout(() => {
-      const r = $('res');
-      r.textContent = res === 'MgO' ? 'Mg2O2 → ছোট করে MgO' : res;
-      r.setAttribute('opacity', 1);
-      L.say($('ccOut'), res === 'MgO' ? '⚠️ সাবধান! দুটো সংখ্যাই 2 হলে <b>ছোট করে</b> লিখতে হয়: Mg2O2 নয়, <b>MgO</b>।' : `🎉 ${A}-এর চার্জ ${a} গেল ${B}-এর নিচে, ${B}-এর চার্জ ${b} গেল ${A}-এর নিচে। 1 হলে লিখি না। ফল: <b>${res}</b>`, 'good');
-      played.add(i);
-      if (played.size === ex.length) L.win('cc');
-    }, 1000);
+    L.tone([440, 587], 'sine', 0.08, 0.08);
+    ch.track(M.flyArc($('nA'), { x: ax, y: 62 }, { x: toAx, y: 112 }, { duration: 820, arc: 32, trail: $('ccTrail'), color: '#fb7185', endColor: '#f59e0b' }));
+    ch.track(M.flyArc($('nB'), { x: bx, y: 62 }, { x: toBx, y: 112 }, {
+      duration: 820, arc: -26, trail: $('ccTrail'), color: '#60a5fa', endColor: '#f59e0b',
+      onDone() {
+        M.burst($('ccTrail'), toAx, 108, { count: 7, dist: 20 });
+        M.burst($('ccTrail'), toBx, 108, { count: 7, dist: 20 });
+        L.good();
+        const r = $('res');
+        r.textContent = res === 'MgO' ? 'Mg2O2 → ছোট করে MgO' : '🎉 ফল: ' + res;
+        r.setAttribute('opacity', 1);
+        L.say($('ccOut'), res === 'MgO' ? '⚠️ সাবধান! দুটো সংখ্যাই ২ হলে <b>ছোট করে</b> লিখতে হয়: Mg2O2 নয়, <b>MgO</b>।' : `🎉 ${A}-এর চার্জ ${L.BN(a)} গেল ${B}-এর নিচে, ${B}-এর চার্জ ${L.BN(b)} গেল ${A}-এর নিচে। ১ হলে লিখি না। ফল: <b>${res}</b>`, 'good');
+        played.add(i); busy = false;
+        if (played.size === ex.length) L.win('cc', 'আড়াআড়ি সংকেত জাদুকর!');
+      }
+    }));
   };
   $('ccNext').onclick = () => { i = (i + 1) % ex.length; L.pop(); draw(); };
   draw();

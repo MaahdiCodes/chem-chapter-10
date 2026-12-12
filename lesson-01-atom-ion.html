@@ -6,371 +6,2085 @@
 <title>পাঠ ১: পরমাণু ও আয়ন</title>
 <meta name="claude:search" content="Playful Bangla interactive lessons for class 9-10 chemistry, chapter 10: minerals, metals and non-metals. Students tap and drag pictures, run furnaces and electrolysis cells, balance equations and win stars. Colorful game-like science lessons with quizzes and flashcards.">
 <style>
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Noto Sans Bengali","Nirmala UI","Hind Siliguri",Vrinda,sans-serif;background:#f4f2fb;color:#1f1b2d;line-height:1.7;font-size:17px}
-  main{max-width:640px;margin:0 auto;padding:14px}
-  h1{font-size:1.25rem;margin:4px 0 8px}
-  h2{font-size:1.2rem;margin:0 0 8px;color:#5b2a86}
-  .bar{height:8px;background:#ddd6ee;border-radius:9px;overflow:hidden;margin-bottom:12px}
-  .bar i{display:block;height:100%;background:#7c3aad;transition:width .3s}
-  section{display:none;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px #0000000f}
-  section.on{display:block}
-  button{font:inherit;border:2px solid #7c3aad;background:#fff;color:#5b2a86;border-radius:12px;padding:8px 16px;cursor:pointer;min-height:44px}
-  button.fill{background:#7c3aad;color:#fff}
-  button:disabled{opacity:.35;cursor:default}
-  .nav{display:flex;justify-content:space-between;margin-top:14px}
-  .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin:8px 0}
-  .box{background:#f1ebfa;border-radius:12px;padding:10px 14px;margin:10px 0}
-  .good{background:#e3f6e8;border-left:5px solid #228b45}
-  .bad{background:#fdeaea;border-left:5px solid #c0392b}
-  .p{color:#c0392b;font-weight:700}.e{color:#1565c0;font-weight:700}.n{color:#666;font-weight:700}
-  svg{display:block;width:100%;max-width:360px;margin:0 auto}
-  input[type=range]{flex:1;min-width:140px;accent-color:#c0392b}
-  .big{font-size:1.5rem;font-weight:700;text-align:center}
-  #piece{margin:20px auto;background:#8a8f98;transition:all .35s;border-radius:6px}
-  .opt{display:block;width:100%;text-align:left;margin:6px 0}
-  .opt.right{background:#e3f6e8;border-color:#228b45;color:#14532d}
-  .opt.wrong{background:#fdeaea;border-color:#c0392b;color:#7f1d1d}
-  .tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
-  .part.hi .dot{stroke:#f5b301;stroke-width:5}
-  .tip{text-align:center;color:#5b2a86;font-size:.95rem;margin:4px 0}
-  #stage{height:150px;cursor:pointer;display:flex;align-items:center;justify-content:center;user-select:none}
-  #stage #piece{margin:0}
-  #mover{cursor:grab;touch-action:none;transition:transform .9s ease-in-out}
-  #mover.drag{transition:none;cursor:grabbing}
+/* Shared Design System — Playful Tactile Science Lab Notebook (NCTB Bangla STEM) */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+:root {
+  --c: #6d28d9;
+  --c-dark: #4c1d95;
+  --c-soft: #f3e8ff;
+  --c-ring: #c4b5fd;
+  --bg: #fbf8f3;
+  --card: #ffffff;
+  --ink: #1e1b2e;
+  --muted: #64607a;
+  --line: #e9e4f0;
+  --good: #15803d;
+  --good-bg: #ecfdf5;
+  --good-bd: #34d399;
+  --bad: #b91c1c;
+  --bad-bg: #fef2f2;
+  --bad-bd: #f87171;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+  --warn-bd: #fbbf24;
+  --info: #0369a1;
+  --info-bg: #f0f9ff;
+  --info-bd: #38bdf8;
+  --radius: 24px;
+  --shadow: 0 10px 30px -10px rgba(45, 27, 88, 0.14), 0 2px 6px rgba(45, 27, 88, 0.05);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Sans Bengali", "Nirmala UI", "Hind Siliguri", system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.78;
+  font-size: 17px;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 6% 4%, rgba(251, 207, 232, 0.55) 0, transparent 34%),
+    radial-gradient(circle at 94% 12%, rgba(191, 219, 254, 0.55) 0, transparent 36%),
+    radial-gradient(circle at 50% 96%, rgba(187, 247, 208, 0.45) 0, transparent 42%),
+    radial-gradient(rgba(109, 40, 217, 0.055) 1.25px, transparent 1.25px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 14px 14px 104px;
+}
+
+/* ---------- Display Font Pairing (Modern UI + Comfortable Reading) ---------- */
+h1, h2, h3, .step-badge, .stars, .cheat-pill, .nav-mid, .dot-btn, .toast, button.fill, .go-btn, .badge-new, .stage-pill, .bl {
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+}
+
+/* ---------- Top Sticky Header ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 8px 10px;
+  box-shadow: 0 4px 14px rgba(30, 27, 46, 0.06);
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+}
+
+.icon-btn, .home, .mute {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.15rem;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--line);
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.15s;
+}
+.icon-btn:hover, .home:hover, .mute:hover { border-color: var(--c); background: var(--c-soft); }
+.icon-btn:active, .home:active, .mute:active { transform: translateY(2px); box-shadow: none; }
+
+.top h1 {
+  font-size: 1.04rem;
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.top h1 small {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--c);
+}
+
+.stars {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border: 1.5px solid #f59e0b;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 0 #d97706;
+}
+.stars.bump { animation: bump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes bump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.26) rotate(-6deg); }
+  100% { transform: scale(1); }
+}
+
+.cheat-pill {
+  border: 1.5px solid #c4b5fd;
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-radius: 13px;
+  padding: 0 11px;
+  height: 40px;
+  min-height: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 0 #ddd6fe;
+  white-space: nowrap;
+}
+.cheat-pill:hover { background: #ede9fe; }
+.cheat-pill:active { transform: translateY(2px); box-shadow: none; }
+
+/* ---------- Step Progress Bar & Interactive Dots ---------- */
+.stepper { margin: 12px 2px 14px; }
+.bar {
+  height: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981, #3b82f6, var(--c));
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dots {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  margin-top: 8px;
+}
+.dot-btn {
+  flex: 1;
+  min-height: 0;
+  height: 27px;
+  padding: 0 2px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.dot-btn:hover { border-color: var(--c); color: var(--c); background: #fff; }
+.dot-btn.seen { background: #f0fdf4; border-color: #86efac; color: #166534; }
+.dot-btn.cur {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(30, 27, 46, 0.18);
+  transform: translateY(-1px);
+}
+
+/* ---------- Lesson Section Card ---------- */
+main > section {
+  display: none;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 22px 24px;
+  box-shadow: var(--shadow);
+  border: 1.5px solid rgba(109, 40, 217, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+main > section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--c), #ec4899, #f59e0b);
+}
+main > section.on {
+  display: block;
+  animation: cardIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes cardIn {
+  from { transform: translateY(12px) scale(0.985); opacity: 0; }
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--c);
+  background: var(--c-soft);
+  padding: 3px 11px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+
+h2 { font-size: 1.35rem; font-weight: 700; margin: 0 0 10px; color: var(--ink); line-height: 1.32; }
+h3 { font-size: 1.08rem; font-weight: 700; margin: 18px 0 8px; color: var(--c); }
+p { margin: 8px 0; }
+
+/* ---------- Chunky Tactile Buttons ---------- */
+button {
+  font: inherit;
+  font-weight: 600;
+  border: 2px solid var(--c);
+  background: #fff;
+  color: var(--c);
+  border-radius: 15px;
+  padding: 7px 15px;
+  cursor: pointer;
+  min-height: 44px;
+  box-shadow: 0 3px 0 var(--c-ring);
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+button:hover:not(:disabled) { background: var(--c-soft); }
+button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0 0 transparent; }
+button.fill {
+  background: var(--c);
+  color: #fff;
+  border-color: var(--c-dark);
+  box-shadow: 0 4px 0 var(--c-dark);
+}
+button.fill:hover:not(:disabled) { filter: brightness(1.06); background: var(--c); }
+button.fill:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--c-dark); }
+button.on { background: var(--c); color: #fff; border-color: var(--c-dark); }
+button:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+
+/* ---------- Floating Bottom Navigation ---------- */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px max(14px, calc(50% - 346px));
+  background: rgba(255, 255, 255, 0.93);
+  backdrop-filter: blur(12px);
+  border-top: 1.5px solid var(--line);
+  box-shadow: 0 -6px 20px rgba(30, 27, 46, 0.06);
+  z-index: 25;
+}
+.nav-mid {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--muted);
+  background: var(--c-soft);
+  padding: 4px 14px;
+  border-radius: 99px;
+}
+
+/* ---------- Callouts, Coach Boxes & Equations ---------- */
+.row { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; align-items: center; margin: 12px 0; }
+
+.box {
+  border-radius: 16px;
+  padding: 12px 15px;
+  margin: 12px 0;
+  background: #f8f6fc;
+  border: 1.5px solid #e9e2f8;
+}
+.good { background: var(--good-bg); border-color: var(--good-bd); border-left: 6px solid var(--good); color: #14532d; }
+.bad  { background: var(--bad-bg);  border-color: var(--bad-bd);  border-left: 6px solid var(--bad);  color: #7f1d1d; }
+.warn { background: var(--warn-bg); border-color: var(--warn-bd); border-left: 6px solid #d97706; color: #78350f; }
+.info { background: var(--info-bg); border-color: var(--info-bd); border-left: 6px solid var(--info); color: #0c4a6e; }
+
+.coach {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--c-soft), #fffbeb);
+  border: 1.5px solid var(--c-ring);
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.coach-face {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--c);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  box-shadow: 0 3px 8px rgba(30, 27, 46, 0.1);
+}
+.coach-body { flex: 1; font-size: 0.96rem; }
+
+.tip {
+  text-align: center;
+  color: var(--c);
+  font-size: 0.93rem;
+  font-weight: 600;
+  background: var(--c-soft);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin: 10px 0;
+}
+.big { font-size: 1.32rem; font-weight: 700; text-align: center; margin: 8px 0; }
+.huge { font-size: 2rem; font-weight: 800; text-align: center; margin: 8px 0; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+
+.eq {
+  font-family: "Fredoka", "Noto Sans Bengali", sans-serif;
+  font-size: 1.15rem;
+  text-align: center;
+  background: linear-gradient(135deg, #fffbeb, #fef3c7);
+  border: 2px dashed #f59e0b;
+  border-radius: 16px;
+  padding: 8px 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.eq small { display: block; white-space: normal; font-size: 0.86rem; font-family: "Noto Sans Bengali", sans-serif; color: #78350f; margin-top: 2px; }
+
+.red { color: #dc2626; font-weight: 700; }
+.blue { color: #2563eb; font-weight: 700; }
+.green { color: #16a34a; font-weight: 700; }
+.gray { color: #52525b; font-weight: 700; }
+
+.mn {
+  font-size: 1.15rem;
+  text-align: center;
+  font-weight: 700;
+  background: linear-gradient(90deg, #fde68a, #fbcfe8, #bfdbfe);
+  border-radius: 16px;
+  padding: 10px 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Lab Stage & SVG Motion Utilities ---------- */
+.lab-stage {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f8f5ff 100%);
+  border: 2px solid #e9e2f8;
+  border-radius: 20px;
+  padding: 12px;
+  margin: 12px 0;
+  position: relative;
+}
+.stage-pill {
+  display: inline-block;
+  margin: 0 auto 6px;
+  padding: 4px 14px;
+  border-radius: 99px;
+  background: var(--c-soft);
+  border: 1.5px solid var(--c-ring);
+  color: var(--c-dark);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.stage-pill.done { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+
+svg {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  font-family: "Fredoka", "Noto Sans Bengali", "Hind Siliguri", sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.glow { animation: glow 1.4s ease-in-out infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 8px #f59e0b) brightness(1.12); } }
+.shake { animation: shake 0.38s; }
+@keyframes shake {
+  20% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  80% { transform: translateX(-4px); }
+}
+@keyframes dashFlow { to { stroke-dashoffset: -24; } }
+@keyframes pulseHalo { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; filter: drop-shadow(0 0 8px #f59e0b); } }
+@keyframes popIn { 0% { transform: scale(0.5); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+@keyframes spinRev { to { transform: rotate(-360deg); } }
+.flow-dash { animation: dashFlow 0.9s linear infinite; }
+.halo-on { animation: pulseHalo 1.8s ease-in-out infinite; }
+.pop-in { animation: popIn 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.float-y { animation: floatY 2.4s ease-in-out infinite; }
+
+/* ---------- Drag & Drop Chips, Buckets, Ordering & Matching ---------- */
+.pool {
+  text-align: center;
+  padding: 10px;
+  min-height: 56px;
+  background: #faf5ff;
+  border-radius: 18px;
+  border: 2px dashed #c4b5fd;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: #fff;
+  border: 2px solid #c4b5fd;
+  border-radius: 14px;
+  padding: 6px 13px;
+  margin: 5px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  font-weight: 600;
+  color: var(--ink);
+  min-height: 0;
+  line-height: 1.45;
+  box-shadow: 0 3px 0 #ddd6fe;
+  transition: transform 0.14s, box-shadow 0.14s, border-color 0.15s;
+}
+.chip:hover:not(.ok) { transform: translateY(-2px); border-color: var(--c); background: #fff; }
+.chip.sel { border-color: #f59e0b; background: #fffbeb; box-shadow: 0 0 0 4px #fde68a; }
+.chip.dragging { z-index: 40; cursor: grabbing; box-shadow: 0 12px 24px rgba(30, 27, 46, 0.22); transition: none; }
+.chip.ok { border-color: #16a34a; background: #dcfce7; color: #14532d; cursor: default; box-shadow: 0 2px 0 #86efac; }
+
+.buckets { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.bucket {
+  border: 2.5px solid var(--bc);
+  border-radius: 18px;
+  padding: 9px;
+  min-height: 104px;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.05);
+  transition: transform 0.15s, background 0.15s;
+}
+.bucket:hover { transform: translateY(-2px); background: #fdfcff; }
+.bl { font-weight: 700; text-align: center; color: var(--bc); line-height: 1.3; padding-bottom: 5px; margin-bottom: 6px; border-bottom: 1.5px dashed rgba(0, 0, 0, 0.1); }
+.bin { text-align: center; min-height: 40px; }
+.seq { min-height: 52px; text-align: center; padding: 6px; border-radius: 16px; background: #f0fdf4; border: 2px dashed #86efac; margin-bottom: 8px; }
+.num { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #fff; font-size: 0.84rem; margin-right: 4px; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match .col { display: flex; flex-direction: column; }
+.match .chip { display: flex; text-align: center; cursor: pointer; touch-action: auto; margin: 4px 0; }
+
+/* ---------- Smart Quiz ---------- */
+.quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #ffedd5, #fed7aa);
+  color: #9a3412;
+  font-weight: 700;
+  font-size: 0.9rem;
+  border: 1.5px solid #fb923c;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.streak.on { opacity: 1; transform: scale(1); }
+
+.q { background: #faf9fd; border: 1.5px solid var(--line); border-radius: 18px; padding: 14px; margin: 12px 0; }
+.q-num { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--c); color: #fff; font-size: 0.86rem; margin-right: 6px; }
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  margin: 7px 0;
+  border-color: #d8d0ec;
+  color: var(--ink);
+  box-shadow: 0 3px 0 #e6e0f5;
+}
+.opt-tag { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--c-soft); color: var(--c); font-weight: 700; font-size: 0.85rem; display: grid; place-items: center; }
+.opt.right { background: #dcfce7; border-color: #16a34a; color: #14532d; box-shadow: 0 3px 0 #86efac; }
+.opt.right .opt-tag { background: #16a34a; color: #fff; }
+.opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; box-shadow: 0 3px 0 #fca5a5; }
+.opt.wrong .opt-tag { background: #dc2626; color: #fff; }
+
+/* ---------- Flip Cards ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
+.flip {
+  cursor: pointer;
+  border-radius: 18px;
+  padding: 13px;
+  margin: 6px 0;
+  background: linear-gradient(135deg, #f8f5ff, #ffffff);
+  border: 2px solid #ddd6fe;
+  box-shadow: 0 4px 0 #e9e2f8;
+  text-align: center;
+  user-select: none;
+  transition: transform 0.15s;
+}
+.flip:hover { transform: translateY(-2px); }
+.flip .back { display: none; }
+.flip.flipped { background: linear-gradient(135deg, #fef9c3, #ffffff); border-color: #fbbf24; box-shadow: 0 4px 0 #fde68a; }
+.flip.flipped .front { display: none; }
+.flip.flipped .back { display: block; animation: flipin 0.3s ease; }
+@keyframes flipin { from { transform: rotateY(85deg); opacity: 0.4; } }
+.flip .front::after { content: " 👆"; opacity: 0.7; }
+.emo { font-size: 2.2rem; display: block; line-height: 1.2; }
+
+/* ---------- Atoms, Equation Balancer, Bars, Tables ---------- */
+.at {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-style: normal;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.72rem;
+  margin: 1.5px;
+  box-shadow: inset -3px -3px 0 #0002;
+  border: 1px solid #0002;
+  vertical-align: middle;
+}
+.eqb { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 8px; font-size: 1.25rem; margin: 10px 0; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+.term { display: inline-flex; align-items: center; gap: 4px; background: #f8fafc; border: 1.5px solid var(--line); border-radius: 14px; padding: 4px 8px; }
+.sp { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.sp button { min-height: 26px; padding: 0 9px; font-size: 0.78rem; border-radius: 8px; line-height: 1; box-shadow: 0 2px 0 var(--c-ring); }
+.co { font-size: 1.35rem; color: #dc2626; min-width: 24px; text-align: center; line-height: 1.2; }
+.co.one { color: #cbd5e1; }
+.fm { font-weight: 700; }
+.tally { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 6px; align-items: center; }
+.tally .side { background: #fdf2f8; border-radius: 12px; padding: 4px 6px; min-height: 36px; line-height: 1; border: 1px solid #fbcfe8; }
+.tally .side.r { background: #eff6ff; border-color: #bfdbfe; }
+.tally .mark { font-size: 1.2rem; }
+
+input[type=range] { accent-color: var(--c); width: 100%; min-height: 36px; cursor: pointer; }
+.meter { height: 15px; border-radius: 99px; background: #ece8f5; overflow: hidden; border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); background: linear-gradient(90deg, #10b981, #3b82f6, var(--c)); }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.95rem; border-radius: 14px; overflow: hidden; margin: 10px 0; }
+td, th { border: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+th { background: var(--c-soft); color: var(--c-dark); }
+.done-btn { display: block; margin: 20px auto 0; font-size: 1.08rem; padding: 12px 24px; }
+
+.bars { display: flex; flex-direction: column; gap: 4px; }
+.barrow { display: grid; grid-template-columns: 7.4em 1fr 3.8em; align-items: center; gap: 8px; width: 100%; border: 1.5px solid transparent; background: #faf9fd; color: inherit; padding: 5px 8px; min-height: 38px; text-align: left; border-radius: 12px; box-shadow: none; }
+.barrow:hover { border-color: var(--c-ring); background: #fff; }
+.barrow.sel { background: #fef3c7; border-color: #fbbf24; }
+.track { height: 20px; background: #ece8f5; border-radius: 6px; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--c), #ec4899); border-radius: 0 6px 6px 0; transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+.barrow b { text-align: right; }
+.pill { display: inline-block; border-radius: 99px; padding: 2px 11px; margin: 3px; font-size: 0.9rem; background: #f1f5f9; border: 1px solid var(--line); }
+.pill.done { background: #dcfce7; border-color: #86efac; color: #166534; }
+
+/* ---------- Pocket Basics Drawer ---------- */
+.drawer-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.drawer-bg.open { display: flex; animation: fadeIn 0.2s; }
+@keyframes fadeIn { from { opacity: 0; } }
+.drawer {
+  width: 100%;
+  max-width: 680px;
+  max-height: 82vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  padding: 18px 20px 26px;
+  box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.25);
+  animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.drawer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.mini-card { border-radius: 16px; padding: 12px; background: #faf9fd; border: 1.5px solid var(--line); font-size: 0.92rem; }
+.mini-card h4 { margin: 0 0 6px; color: var(--c); font-size: 0.98rem; font-family: "Hind Siliguri", "Noto Sans Bengali", sans-serif; }
+.ion-pill { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 0.86rem; padding: 2px 8px; margin: 2px; border-radius: 99px; }
+.ion-pill.p { background: #ffe4e6; color: #be123c; }
+.ion-pill.n { background: #dbeafe; color: #1d4ed8; }
+
+/* ---------- Star Toast & Confetti ---------- */
+.toast {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  background: linear-gradient(135deg, #fef3c7, #fde047);
+  color: #78350f;
+  border: 2px solid #f59e0b;
+  padding: 8px 18px;
+  border-radius: 99px;
+  font-weight: 700;
+  box-shadow: 0 10px 25px rgba(217, 119, 6, 0.3);
+  z-index: 80;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.confetti { position: fixed; top: -28px; z-index: 90; pointer-events: none; font-size: 20px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(112vh) rotate(720deg); } }
+
+@media (max-width: 520px) {
+  main { padding: 10px 10px 98px; }
+  main > section { padding: 18px 14px 20px; }
+  .cheat-pill span { display: none; }
+  h2 { font-size: 1.22rem; }
+  .dot-btn { font-size: 0.7rem; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+<script>
+/* Shared Choreographed Motion & SVG Physics Library (window.M) */
+const M = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+
+  /* Spawn a fading SVG sparkle dot inside a layer */
+  function spark(layer, x, y, { r = 4.5, color = '#60a5fa', dur = 560 } = {}) {
+    if (!layer) return;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', color);
+    c.setAttribute('opacity', '0.88');
+    c.style.transition = `opacity ${dur}ms ease-out, r ${dur}ms ease-out`;
+    layer.appendChild(c);
+    requestAnimationFrame(() => {
+      c.setAttribute('opacity', '0');
+      c.setAttribute('r', '1');
+    });
+    setTimeout(() => c.remove(), dur + 40);
+  }
+
+  /* Radial celebratory sparkle burst at (x, y) in SVG coordinates */
+  function burst(layer, x, y, { count = 10, dist = 28, colors = ['#f59e0b', '#38bdf8', '#ec4899', '#22c55e'] } = {}) {
+    if (!layer) return;
+    for (let i = 0; i < count; i++) {
+      const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const d = dist * (0.65 + Math.random() * 0.55);
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', x);
+      c.setAttribute('cy', y);
+      c.setAttribute('r', 3 + Math.random() * 2.5);
+      c.setAttribute('fill', colors[i % colors.length]);
+      c.style.transition = 'transform .55s cubic-bezier(.22,1,.36,1), opacity .55s ease-out';
+      layer.appendChild(c);
+      requestAnimationFrame(() => {
+        c.style.transform = `translate(${Math.cos(a) * d}px, ${Math.sin(a) * d}px) scale(0.2)`;
+        c.style.opacity = '0';
+      });
+      setTimeout(() => c.remove(), 620);
+    }
+  }
+
+  /* Rising bubble / gas wisp / flame ember particle */
+  function rise(layer, x, y, { dy = -55, dx = 0, r = 5, color = '#93c5fd', dur = 950, stroke = '#fff8' } = {}) {
+    if (!layer) return;
+    const c = document.createElementNS(NS, 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', r);
+    c.setAttribute('fill', color);
+    if (stroke) { c.setAttribute('stroke', stroke); c.setAttribute('stroke-width', '1.2'); }
+    c.style.transition = `transform ${dur}ms ease-out, opacity ${dur}ms ease-out`;
+    layer.appendChild(c);
+    requestAnimationFrame(() => {
+      c.style.transform = `translate(${dx}px, ${dy}px) scale(0.75)`;
+      c.style.opacity = '0';
+    });
+    setTimeout(() => c.remove(), dur + 50);
+  }
+
+  /* Smooth parabolic quadratic Bezier flight with optional sparkle trail */
+  function flyArc(node, from, to, {
+    duration = 720,
+    arc = 58,
+    trail = null,
+    color = '#38bdf8',
+    endColor = '#f59e0b',
+    slow = false,
+    onStep = null,
+    onDone = null
+  } = {}) {
+    const dur = duration * (slow ? 1.85 : 1);
+    const ctrlX = (from.x + to.x) / 2;
+    const ctrlY = Math.min(from.y, to.y) - arc;
+    const t0 = performance.now();
+    let lastSpark = 0, raf = 0, stopped = false;
+
+    function frame(now) {
+      if (stopped) return;
+      const u = Math.min(1, (now - t0) / dur);
+      const t = ease(u);
+      const x = (1 - t) * (1 - t) * from.x + 2 * (1 - t) * t * ctrlX + t * t * to.x;
+      const y = (1 - t) * (1 - t) * from.y + 2 * (1 - t) * t * ctrlY + t * t * to.y;
+      if (node) node.style.transform = `translate(${x}px,${y}px)`;
+      if (onStep) onStep(x, y, u);
+      if (trail && now - lastSpark > 42) {
+        spark(trail, x, y, { color: u > 0.65 ? endColor : color });
+        lastSpark = now;
+      }
+      if (u < 1) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        onDone && onDone();
+      }
+    }
+    raf = requestAnimationFrame(frame);
+    return () => { stopped = true; cancelAnimationFrame(raf); };
+  }
+
+  /* Elastic pop-scale pulse on an SVG or DOM element */
+  function pulse(el, scale = 1.2, ms = 320) {
+    if (!el) return;
+    const prev = el.style.transition;
+    el.style.transition = `transform ${Math.round(ms * 0.55)}ms cubic-bezier(.34,1.56,.64,1)`;
+    el.style.transform = `scale(${scale})`;
+    setTimeout(() => {
+      el.style.transform = 'scale(1)';
+      setTimeout(() => { el.style.transition = prev; }, ms);
+    }, Math.round(ms * 0.55));
+  }
+
+  /* Cancellable multi-beat choreography scheduler (with optional slow-mo getter) */
+  function choreo(isSlow = () => false) {
+    let timers = [], cancels = [];
+    return {
+      at(ms, fn) {
+        const mult = typeof isSlow === 'function' ? (isSlow() ? 1.85 : 1) : (isSlow ? 1.85 : 1);
+        timers.push(setTimeout(fn, ms * mult));
+      },
+      track(cancelFn) { if (typeof cancelFn === 'function') cancels.push(cancelFn); },
+      clear() {
+        timers.forEach(clearTimeout); timers = [];
+        cancels.forEach(fn => fn()); cancels = [];
+      }
+    };
+  }
+
+  return { spark, burst, rise, flyArc, pulse, choreo, ease };
+})();
+
+/* Shared interactive engine for Chemistry Chapter 10 lessons. Inlined by build.mjs. */
+const L = (() => {
+  const $ = id => document.getElementById(id);
+  const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const BN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+
+  /* ---------- chemistry text: "Al2O3" -> Al₂O₃, "Fe^3+" -> Fe³⁺, "->" -> ⟶, "-D->" -> heat arrow ---------- */
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const SUP = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻' };
+  function f(s) {
+    return s
+      .replace(/\^(\d*[+-])/g, (_, x) => [...x].map(c => SUP[c]).join(''))
+      .replace(/([A-Za-z)])(\d+)/g, (_, a, d) => a + [...d].map(c => SUB[c]).join(''))
+      .replace(/-D->/g, '—Δ⟶').replace(/->/g, '⟶')
+      .replace(/(^|[\s\d+(])e-(?=$|[\s),.;\]])/g, '$1e⁻');
+  }
+  function fmtText(t) {
+    const p = t.parentNode;
+    if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || (p.closest && p.closest('.raw'))) return;
+    const v = f(t.nodeValue);
+    if (v !== t.nodeValue) t.nodeValue = v;
+  }
+  function fmtTree(n) {
+    if (n.nodeType === 3) return fmtText(n);
+    if (n.nodeType !== 1) return;
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT);
+    const list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach(fmtText);
+  }
+
+  /* ---------- formula parser: "Al(OH)3" -> {Al:1,O:3,H:3}; "Fe2O3·3H2O" supported ---------- */
+  function group(s) {
+    const st = [{}];
+    let i = 0;
+    const num = () => { let n = ''; while (/\d/.test(s[i] || '')) n += s[i++]; return +(n || 1); };
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === '(') { st.push({}); i++; }
+      else if (ch === ')') { i++; const m = num(), top = st.pop(); for (const k in top) st.at(-1)[k] = (st.at(-1)[k] || 0) + top[k] * m; }
+      else if (/[A-Z]/.test(ch)) { let sym = ch; i++; while (/[a-z]/.test(s[i] || '')) sym += s[i++]; const m = num(); st.at(-1)[sym] = (st.at(-1)[sym] || 0) + m; }
+      else i++;
+    }
+    return st[0];
+  }
+  function atoms(formula) {
+    const t = {};
+    formula.split(/[·.]/).forEach((part, k) => {
+      let m = 1;
+      const lead = part.match(/^(\d+)(.*)$/);
+      if (k > 0 && lead) { m = +lead[1]; part = lead[2]; }
+      const g = group(part);
+      for (const e in g) t[e] = (t[e] || 0) + g[e] * m;
+    });
+    return t;
+  }
+
+  /* ---------- atom colours & color mixing ---------- */
+  const COL = { H: '#f1f5f9', O: '#ef4444', C: '#374151', N: '#3b82f6', S: '#facc15', Al: '#94a3b8', Fe: '#b45309', Cu: '#ea580c', Zn: '#64748b', Mg: '#4ade80', Na: '#a855f7', Cl: '#a3e635', Ca: '#f472b6', Pb: '#475569', Hg: '#22d3ee', Si: '#d6a14b', K: '#8b5cf6', Ag: '#cbd5e1', Au: '#facc15', Sn: '#a8a29e', Cr: '#14b8a6', Ni: '#86efac', Mn: '#f0abfc', Ti: '#e2e8f0', I: '#7c3aed', V: '#0ea5e9' };
+  const ink = s => ['H', 'S', 'Cl', 'Mg', 'Ag', 'Au', 'Ni', 'Ti', 'Mn', 'Si', 'Cu', 'Ca'].includes(s) ? '#1f2937' : '#fff';
+  const col = s => COL[s] || '#a78bfa';
+  const at = s => `<i class="at" style="background:${col(s)};color:${ink(s)}">${s}</i>`;
+  const ball = (s, x, y, r = 16, extra = '') => `<g ${extra}><circle cx="${x}" cy="${y}" r="${r}" fill="${col(s)}" stroke="#0004" stroke-width="1.5"/><circle cx="${x - r * .35}" cy="${y - r * .35}" r="${r * .25}" fill="#fff6"/><text x="${x}" y="${y + r * .36}" text-anchor="middle" font-size="${r * (s.length > 1 ? .82 : 1)}" font-weight="700" fill="${ink(s)}">${s}</text></g>`;
+  function mix(a, b, t) {
+    const p = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(t, 0, 1)).toString(16).padStart(2, '0')).join('');
+  }
+
+  /* ---------- sound ---------- */
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  let ac, muted = false;
+  try { muted = localStorage.getItem('chem10:mute') === '1'; } catch (e) {}
+  function tone(notes, type = 'sine', len = .11, vol = .11) {
+    if (muted) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t0 = ac.currentTime;
+      notes.forEach((fr, i) => {
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = type; o.frequency.value = fr;
+        g.gain.setValueAtTime(vol, t0 + i * len);
+        g.gain.exponentialRampToValueAtTime(.001, t0 + (i + 1) * len);
+        o.connect(g).connect(ac.destination);
+        o.start(t0 + i * len); o.stop(t0 + (i + 1) * len + .02);
+      });
+    } catch (e) {}
+  }
+  const good = () => tone([523, 659, 784], 'triangle', .09, .11);
+  const bad = () => tone([205, 152], 'sawtooth', .1, .045);
+  const pop = () => tone([780], 'triangle', .045, .08);
+  const fanfare = () => tone([523, 659, 784, 1047], 'triangle', .12, .13);
+
+  /* ---------- stars, celebration toast, confetti ---------- */
+  let id, maxStars = 0, got = new Set(), seenPages = new Set(), pages = [], dotBtns = [], page = 0, toastEl;
+  const count = () => [...got].filter(k => k !== 'done').length;
+
+  function drawStars() {
+    const s = $('L-stars');
+    if (s) s.textContent = maxStars ? `⭐ ${BN(count())} / ${BN(maxStars)}` : `⭐ ${BN(count())}`;
+  }
+  function showToast(msg) {
+    if (!toastEl) { toastEl = h('div', 'toast'); document.body.append(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+  function star(k, label) {
+    if (!k || got.has(k)) return false;
+    got.add(k);
+    save('chem10:' + id, JSON.stringify([...got]));
+    drawStars();
+    const s = $('L-stars');
+    if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+    if (k !== 'done') showToast(label ? `⭐ +১ তারা! ${label}` : '⭐ দারুণ! +১ তারা জিতেছ!');
+    return true;
+  }
+  function confetti(n = 34) {
+    const bits = ['🎉', '⭐', '✨', '🟣', '🟡', '🔵', '🟢', '🔴', '🧪'];
+    for (let i = 0; i < n; i++) {
+      const s = h('span', 'confetti', bits[i % bits.length]);
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDuration = 1.15 + Math.random() * 1.3 + 's';
+      s.style.animationDelay = Math.random() * .28 + 's';
+      document.body.append(s);
+      setTimeout(() => s.remove(), 3000);
+    }
+  }
+  function win(k, label) { const fresh = star(k, label); fanfare(); confetti(fresh ? 38 : 18); }
+  function say(el, html, kind = 'good') { el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false; }
+  function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
+
+  /* ---------- Pocket Basics Cheat-Sheet Drawer ---------- */
+  function buildDrawer() {
+    const bg = h('div', 'drawer-bg', `
+      <div class="drawer" role="dialog" aria-label="ভিত্তি পকেট কার্ড">
+        <div class="drawer-head">
+          <h2 style="margin:0;font-size:1.18rem">🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)</h2>
+          <button class="icon-btn" id="L-close-drawer" aria-label="বন্ধ করো">✕</button>
+        </div>
+        <div class="drawer-grid">
+          <div class="mini-card">
+            <h4>⚛️ পরমাণু ও আয়ন</h4>
+            <b class="red">প্রোটন (p⁺)</b> = কেন্দ্রে, চার্জ +১<br>
+            <b class="gray">নিউট্রন (n⁰)</b> = কেন্দ্রে, চার্জ ০<br>
+            <b class="blue">ইলেকট্রন (e⁻)</b> = বাইরে ঘোরে, চার্জ −১<br>
+            ইলেকট্রন হারালে <b>ক্যাটায়ন (+)</b>, পেলে <b>অ্যানায়ন (−)</b>।
+          </div>
+          <div class="mini-card">
+            <h4>🔁 জারণ-বিজারণ (জা-হা, বি-পে)</h4>
+            <b class="red">জারণ</b> = ইলেকট্রন <b>হা</b>রানো / অক্সিজেন যোগ<br>
+            <b class="blue">বিজারণ</b> = ইলেকট্রন <b>পে</b>য়ে যাওয়া / অক্সিজেন সরানো<br>
+            <small>ধাতু নিষ্কাশন = বিজারণ · মরিচা = জারণ</small>
+          </div>
+          <div class="mini-card">
+            <h4>🔋 অধ্যায় ১০-এর জরুরি আয়ন</h4>
+            <div>
+              <span class="ion-pill p">Na⁺</span><span class="ion-pill p">K⁺</span><span class="ion-pill p">Mg²⁺</span><span class="ion-pill p">Ca²⁺</span><span class="ion-pill p">Zn²⁺</span><span class="ion-pill p">Cu²⁺</span><span class="ion-pill p">Fe²⁺</span><span class="ion-pill p">Fe³⁺</span><span class="ion-pill p">Al³⁺</span>
+            </div>
+            <div style="margin-top:4px">
+              <span class="ion-pill n">Cl⁻</span><span class="ion-pill n">OH⁻</span><span class="ion-pill n">O²⁻</span><span class="ion-pill n">S²⁻</span><span class="ion-pill n">CO₃²⁻</span><span class="ion-pill n">SO₄²⁻</span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h4>🪜 সক্রিয়তা সিরিজ</h4>
+            <b>K &gt; Na &gt; Ca &gt; Mg &gt; Al</b> (⚡ তড়িৎ বিশ্লেষণ)<br>
+            <b>[ C ]</b> — কার্বন রেখা<br>
+            <b>Zn &gt; Fe &gt; Pb</b> (🔥 কার্বন বিজারণ)<br>
+            <b>Cu &gt; Hg &gt; Ag &gt; Au</b> (🌡️ স্ববিজারণ / মুক্ত)
+          </div>
+        </div>
+      </div>
+    `);
+    bg.addEventListener('click', e => {
+      if (e.target === bg || e.target.closest('#L-close-drawer')) { bg.classList.remove('open'); pop(); }
+    });
+    document.body.append(bg);
+    return bg;
+  }
+
+  /* ---------- pages & stepper ---------- */
+  function show(i) {
+    page = clamp(i, 0, pages.length - 1);
+    seenPages.add(page);
+    pages.forEach((s, k) => s.classList.toggle('on', k === page));
+    $('L-prog').style.width = ((page + 1) / pages.length * 100) + '%';
+    $('L-count').textContent = `পাতা ${BN(page + 1)} / ${BN(pages.length)}`;
+    $('L-prev').disabled = page === 0;
+    $('L-next').disabled = page === pages.length - 1;
+    dotBtns.forEach((b, k) => {
+      b.classList.toggle('cur', k === page);
+      b.classList.toggle('seen', k !== page && seenPages.has(k));
+    });
+    history.replaceState(null, '', '#' + page);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('page', { detail: page }));
+  }
+  const visible = el => !!el.closest('section.on');
+
+  function init(o) {
+    id = o.id;
+    maxStars = o.maxStars || 0;
+    const base = o.color || '#6d28d9';
+    const root = document.documentElement.style;
+    root.setProperty('--c', base);
+    root.setProperty('--c-dark', o.dark || mix(base, '#111827', 0.28));
+    root.setProperty('--c-soft', o.soft || mix(base, '#ffffff', 0.90));
+    root.setProperty('--c-ring', o.ring || mix(base, '#ffffff', 0.62));
+    try { got = new Set(JSON.parse(localStorage.getItem('chem10:' + id) || '[]')); } catch (e) { got = new Set(); }
+
+    const main = document.querySelector('main');
+    pages = [...main.querySelectorAll(':scope > section')];
+
+    const stepper = h('div', 'stepper', '<div class="bar"><i id="L-prog"></i></div><div class="dots" id="L-dots"></div>');
+    const dotsWrap = stepper.querySelector('#L-dots');
+    dotBtns = pages.map((sec, idx) => {
+      const b = h('button', 'dot-btn', BN(idx + 1));
+      b.title = sec.querySelector('h2')?.textContent || `পাতা ${BN(idx + 1)}`;
+      b.onclick = () => { pop(); show(idx); };
+      dotsWrap.append(b);
+      return b;
+    });
+
+    main.prepend(stepper);
+    main.prepend(h('header', 'top', `
+      <a class="icon-btn" href="index.html" aria-label="সব পাঠ" title="সব পাঠে ফিরো">🏠</a>
+      <h1><small>${o.tag || 'রসায়ন · অধ্যায় ১০'}</small>${o.title}</h1>
+      <button class="cheat-pill" id="L-cheat" title="ভিত্তি পকেট কার্ড">🧪 <span>ভিত্তি কার্ড</span></button>
+      <span class="stars" id="L-stars"></span>
+      <button class="icon-btn" id="L-mute" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ"></button>
+    `));
+
+    const drawer = buildDrawer();
+    $('L-cheat').onclick = () => { pop(); drawer.classList.add('open'); };
+
+    document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
+
+    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    done.onclick = () => {
+      star('done');
+      fanfare();
+      confetti(48);
+      showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
+      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+    };
+    pages.at(-1).append(done);
+
+    $('L-prev').onclick = () => { pop(); show(page - 1); };
+    $('L-next').onclick = () => { pop(); show(page + 1); };
+
+    document.addEventListener('keydown', e => {
+      if (drawer.classList.contains('open')) { if (e.key === 'Escape') drawer.classList.remove('open'); return; }
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' && page < pages.length - 1) { pop(); show(page + 1); }
+      if (e.key === 'ArrowLeft' && page > 0) { pop(); show(page - 1); }
+    });
+
+    const drawMute = () => { $('L-mute').textContent = muted ? '🔇' : '🔊'; };
+    $('L-mute').onclick = () => { muted = !muted; save('chem10:mute', muted ? '1' : '0'); drawMute(); pop(); };
+    drawMute(); drawStars();
+
+    fmtTree(main);
+    new MutationObserver(ms => ms.forEach(m => {
+      if (m.type === 'characterData') fmtText(m.target);
+      else m.addedNodes.forEach(fmtTree);
+    })).observe(main, { childList: true, subtree: true, characterData: true });
+
+    document.addEventListener('click', e => {
+      const fl = e.target.closest('.flip');
+      if (fl) { fl.classList.toggle('flipped'); pop(); fl.dispatchEvent(new CustomEvent('flipped', { bubbles: true })); }
+      const r = e.target.closest('[data-reveal]');
+      if (r) { const t = $(r.dataset.reveal); t.hidden = !t.hidden; pop(); }
+    });
+
+    const start = parseInt(location.hash.slice(1), 10);
+    show(isNaN(start) ? 0 : start);
+  }
+
+  /* ---------- drag helpers ---------- */
+  function draggable(c, onDrop, onTap) {
+    let sx, sy, moved = false, active = false;
+    c.addEventListener('pointerdown', e => {
+      if (c.classList.contains('ok')) return;
+      active = true; moved = false; sx = e.clientX; sy = e.clientY;
+      c.setPointerCapture(e.pointerId);
+    });
+    c.addEventListener('pointermove', e => {
+      if (!active) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (!moved && Math.hypot(dx, dy) < 8) return;
+      moved = true;
+      c.classList.add('dragging');
+      c.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
+    });
+    c.addEventListener('pointerup', e => {
+      if (!active) return;
+      active = false;
+      c.classList.remove('dragging');
+      c.style.transform = '';
+      if (moved) {
+        c.style.visibility = 'hidden';
+        const t = document.elementFromPoint(e.clientX, e.clientY);
+        c.style.visibility = '';
+        onDrop(t);
+      } else onTap();
+    });
+    c.addEventListener('pointercancel', () => { active = false; c.classList.remove('dragging'); c.style.transform = ''; });
+  }
+  const svgPt = (svg, e) => new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  function drag(node, svg, cb) {
+    let st = null;
+    node.style.touchAction = 'none';
+    node.style.cursor = 'grab';
+    node.addEventListener('pointerdown', e => { st = svgPt(svg, e); node.setPointerCapture(e.pointerId); cb.start && cb.start(st); e.preventDefault(); });
+    node.addEventListener('pointermove', e => { if (st) cb.move && cb.move(svgPt(svg, e), st); });
+    node.addEventListener('pointerup', e => {
+      if (!st) return;
+      const p = svgPt(svg, e), tap = Math.hypot(p.x - st.x, p.y - st.y) < 6;
+      st = null;
+      cb.end && cb.end(p, tap);
+    });
+    node.addEventListener('pointercancel', () => { st = null; cb.cancel && cb.cancel(); });
+  }
+
+  /* ---------- upgraded Smart Quiz (hints, streak flames, missed retry) ---------- */
+  function quiz(box, items, key, starLabel) {
+    const tags = ['ক', 'খ', 'গ', 'ঘ'];
+    function renderQuiz(subset, isRetry = false) {
+      box.innerHTML = '';
+      let solved = 0, first = 0, streak = 0;
+      const missed = [];
+      const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">সমাধান: ${BN(0)} / ${BN(subset.length)}</span><span class="streak"></span>`);
+      const bar = h('div', 'meter', '<i style="width:0%"></i>');
+      const list = h('div');
+      const footer = h('div', 'box');
+      footer.hidden = true;
+      box.append(head, bar, list, footer);
+
+      const statEl = head.firstElementChild;
+      const streakEl = head.lastElementChild;
+      const barFill = bar.querySelector('i');
+
+      subset.forEach((item, i) => {
+        const [q, opts, why, hint] = item;
+        const d = h('div', 'q', `<p style="margin:0 0 8px"><span class="q-num">${BN(i + 1)}</span><b>${q}</b></p>`);
+        const info = h('div', 'box'); info.hidden = true;
+        let tries = 0, done = false;
+        shuffle(opts.map((t, j) => [t, j])).forEach(([t, j], oi) => {
+          const b = h('button', 'opt', `<span class="opt-tag">${tags[oi] || BN(oi + 1)}</span><span>${t}</span>`);
+          b.onclick = () => {
+            if (done) return;
+            tries++;
+            if (j === 0) {
+              done = true; solved++;
+              if (tries === 1) { first++; streak++; } else { streak = 0; }
+              b.classList.add('right'); good();
+              say(info, '✅ ' + why, 'good');
+              statEl.textContent = `সমাধান: ${BN(solved)} / ${BN(subset.length)} · প্রথম চেষ্টায়: ${BN(first)}`;
+              barFill.style.width = (solved / subset.length * 100) + '%';
+              if (streak >= 2) { streakEl.textContent = `🔥 টানা ${BN(streak)}টি ঠিক!`; streakEl.classList.add('on'); }
+              else streakEl.classList.remove('on');
+              if (solved === subset.length) {
+                if (!isRetry) win(key, starLabel || 'কুইজ জয়!');
+                else { fanfare(); confetti(22); }
+                say(footer, first === subset.length
+                  ? `🏆 অসাধারণ! সবগুলো (${BN(subset.length)}/${BN(subset.length)}) প্রথম চেষ্টাতেই ঠিক হয়েছে!`
+                  : `🎉 দারুণ চেষ্টা! প্রথম চেষ্টায় ঠিক হয়েছে ${BN(first)} / ${BN(subset.length)}টি।`, 'good');
+                if (missed.length > 0) {
+                  const row = h('div', 'row');
+                  const retryBtn = h('button', 'fill', `🔁 যে ${BN(missed.length)}টিতে ভুল হয়েছিল, আবার ঝালাই করো`);
+                  retryBtn.onclick = () => { pop(); renderQuiz([...missed], true); };
+                  row.append(retryBtn);
+                  footer.append(row);
+                }
+              }
+            } else {
+              streak = 0; streakEl.classList.remove('on');
+              if (tries === 1) missed.push(item);
+              b.classList.add('wrong'); b.disabled = true; bad(); shake(b);
+              say(info, '❌ এটা নয়, আরেকবার ভাবো!' + (hint ? `<br>💡 <b>ইঙ্গিত:</b> ${hint}` : ''), 'bad');
+            }
+          };
+          d.append(b);
+        });
+        d.append(info);
+        list.append(d);
+      });
+    }
+    renderQuiz(items);
+  }
+
+  /* ---------- drag / tap sorter with streaks ---------- */
+  function sort(box, { buckets, items, key, starLabel, done }) {
+    const pool = h('div', 'pool'), wrap = h('div', 'buckets'), fb = h('div', 'box');
+    fb.hidden = true;
+    let sel = null, left = items.length, miss = 0, streak = 0;
+    const select = c => { pool.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c)); sel = c; };
+    function place(c, b) {
+      select(null);
+      if (!b) return;
+      if (c.dataset.b === b.dataset.b) {
+        b.querySelector('.bin').append(c);
+        c.classList.add('ok'); streak++; good();
+        const bonus = streak >= 3 ? ` &nbsp;🔥 টানা ${BN(streak)}টি!` : '';
+        say(fb, '✅ ' + (c.dataset.why || 'ঠিক!') + bonus, 'good');
+        if (--left === 0) {
+          win(key, starLabel || 'সাজানো সম্পন্ন!');
+          say(fb, miss ? `🎉 সব শেষ! ভুল হয়েছিল ${BN(miss)}টি। আরেকবার খেললে আরও পাকা হবে।` : '🏆 একটাও ভুল নেই! দারুণ!', 'good');
+          done && done(miss);
+        }
+      } else {
+        miss++; streak = 0; bad(); shake(c);
+        say(fb, '❌ এই ঘরে নয়। আবার ভাবো।' + (c.dataset.hint ? ' 💡 ' + c.dataset.hint : ''), 'bad');
+      }
+    }
+    buckets.forEach(([bid, label, color]) => {
+      const b = h('div', 'bucket', `<div class="bl">${label}</div><div class="bin"></div>`);
+      b.style.setProperty('--bc', color || 'var(--c)');
+      b.dataset.b = bid;
+      b.onclick = e => { if (sel && !e.target.closest('.ok')) place(sel, b); };
+      wrap.append(b);
+    });
+    shuffle(items).forEach(([t, bid, why, hint]) => {
+      const c = h('div', 'chip', t);
+      c.dataset.b = bid;
+      if (why) c.dataset.why = why;
+      if (hint) c.dataset.hint = hint;
+      pool.append(c);
+      draggable(c, t2 => place(c, t2 && t2.closest('.bucket')), () => { pop(); select(sel === c ? null : c); });
+    });
+    box.append(h('p', 'tip', '👆 টেনে সঠিক ঘরে ফেলো (অথবা আগে চিপে, তারপর ঘরে চাপ দাও)'), pool, wrap, fb);
+  }
+
+  function order(box, { items, key, done }) {
+    const seq = h('div', 'seq'), pool = h('div', 'pool'), fb = h('div', 'box');
+    fb.hidden = true;
+    let next = 0;
+    shuffle(items.map((t, i) => [t, i])).forEach(([t, i]) => {
+      const c = h('button', 'chip', t);
+      c.onclick = () => {
+        if (c.classList.contains('ok')) return;
+        if (i === next) {
+          next++;
+          c.classList.add('ok');
+          c.innerHTML = `<b class="num">${BN(next)}</b> ${t}`;
+          seq.append(c); pop();
+          if (next === items.length) { win(key, 'সঠিক ক্রম!'); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
+          else fb.hidden = true;
+        } else { bad(); shake(c); say(fb, `❌ এটা ${BN(next + 1)} নম্বর নয়। আবার ভাবো।`, 'bad'); }
+      };
+      pool.append(c);
+    });
+    box.append(h('p', 'tip', '👆 প্রথমটা থেকে শুরু করে ক্রমানুসারে চাপ দাও'), seq, pool, fb);
+  }
+
+  function match(box, { pairs, key, done }) {
+    const colors = ['#fde68a', '#bbf7d0', '#bfdbfe', '#fbcfe8', '#ddd6fe', '#fed7aa', '#a5f3fc', '#fecaca', '#d9f99d', '#e9d5ff'];
+    const c1 = h('div', 'col'), c2 = h('div', 'col'), fb = h('div', 'box');
+    fb.hidden = true;
+    let selL = null, n = 0;
+    const lefts = pairs.map(([a], i) => {
+      const b = h('button', 'chip', a);
+      b.dataset.i = i;
+      b.onclick = () => { if (b.classList.contains('ok')) return; selL = b; lefts.forEach(x => x.classList.toggle('sel', x === b)); pop(); };
+      return b;
+    });
+    const rights = pairs.map(([, r], i) => {
+      const b = h('button', 'chip', r);
+      b.dataset.i = i;
+      b.onclick = () => {
+        if (b.classList.contains('ok')) return;
+        if (!selL) { say(fb, '👈 আগে বাম পাশ থেকে একটি বেছে নাও', 'warn'); return; }
+        if (selL.dataset.i === b.dataset.i) {
+          const cc = colors[n % colors.length];
+          [selL, b].forEach(x => { x.classList.add('ok'); x.classList.remove('sel'); x.style.background = cc; });
+          n++; good(); selL = null; fb.hidden = true;
+          if (n === pairs.length) { win(key, 'সব জোড়া মিলেছে!'); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
+        } else { bad(); shake(b); say(fb, '❌ এই জোড়া মেলে না। আবার চেষ্টা করো।', 'bad'); }
+      };
+      return b;
+    });
+    shuffle(lefts).forEach(x => c1.append(x));
+    shuffle(rights).forEach(x => c2.append(x));
+    const g = h('div', 'match');
+    g.append(c1, c2);
+    box.append(h('p', 'tip', '👆 বাম পাশে একটিতে, তারপর ডান পাশে তার জোড়ায় চাপ দাও'), g, fb);
+  }
+
+  function steps(box, list, key, reset) {
+    let i = 0;
+    const btn = h('button', 'fill'), again = h('button', null, '↺ আবার দেখো'), out = h('div');
+    again.hidden = true;
+    const set = () => { btn.innerHTML = list[i].label; btn.hidden = false; };
+    btn.onclick = () => {
+      const s = list[i];
+      s.run && s.run();
+      if (s.text) out.append(h('div', 'box info pop-in', s.text));
+      i++; pop();
+      if (i < list.length) set(); else { btn.hidden = true; again.hidden = false; win(key); }
+    };
+    again.onclick = () => { i = 0; out.innerHTML = ''; again.hidden = true; reset && reset(); set(); };
+    const row = h('div', 'row');
+    row.append(btn, again);
+    box.append(row, out);
+    set();
+  }
+
+  function bars(box, data, { unit = '%', detail = {} } = {}) {
+    const max = Math.max(...data.map(d => d[1]));
+    const wrap = h('div', 'bars'), fb = h('div', 'box');
+    fb.hidden = true;
+    const rows = [...data].sort((a, b) => b[1] - a[1]).map(([lab, v]) => {
+      const r = h('button', 'barrow', `<span>${lab}</span><span class="track"><i></i></span><b>${BN(v)}${unit}</b>`);
+      r.dataset.w = v / max * 100;
+      r.onclick = () => { rows.forEach(x => x.classList.toggle('sel', x === r)); say(fb, `<b>${lab}: ${BN(v)}${unit}</b>` + (detail[lab] ? '<br>' + detail[lab] : ''), 'info'); pop(); };
+      wrap.append(r);
+      return r;
+    });
+    const grow = () => {
+      if (!visible(box)) return;
+      rows.forEach(r => { r.querySelector('i').style.width = '0'; });
+      requestAnimationFrame(() => requestAnimationFrame(() => rows.forEach(r => { r.querySelector('i').style.width = r.dataset.w + '%'; })));
+    };
+    document.addEventListener('page', grow);
+    box.append(h('p', 'tip', '👆 যেকোনো দাগে চাপ দিলে বিস্তারিত দেখাবে'), wrap, fb);
+    grow();
+  }
+
+  /* ---------- equation balancer ---------- */
+  function balancer(box, puzzles, kp = 'bal') {
+    let pi = 0, co = [];
+    const solved = new Set();
+    const head = h('p', 'big'), eq = h('div', 'eqb'), tally = h('div', 'tally'), fb = h('div', 'box'), ctl = h('div', 'row');
+    const see = h('div', 'lab-stage', `<svg viewBox="0 0 340 106" aria-label="দাঁড়িপাল্লা"><polygon points="170,62 154,96 186,96" fill="#a78bfa"/><g class="beam" style="transform-origin:170px 60px;transition:transform .55s cubic-bezier(.34,1.4,.64,1)"><rect x="52" y="56" width="236" height="8" rx="4" fill="#7c3aed"/><path d="M52 60 l-30 26 h60 z" fill="#fbcfe8"/><path d="M288 60 l-30 26 h60 z" fill="#bfdbfe"/><text class="tl" x="52" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#831843"></text><text class="tr" x="288" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a"></text></g><text x="170" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" class="st"></text></svg>`);
+    const hint = h('button', null, '💡 ইঙ্গিত'), reset = h('button', null, '↺ শুরু'), prev = h('button', null, '← আগেরটা'), next = h('button', 'fill', 'পরেরটা →');
+    ctl.append(prev, hint, reset, next);
+    box.append(head, see, eq, h('p', 'tip', '▲▼ চেপে সামনের বড় সংখ্যা বদলাও। নিচে দুই পাশের পরমাণু গোনা আছে।'), tally, fb, ctl);
+    const side = (list, off) => {
+      const t = {};
+      list.forEach((s, j) => { const a = atoms(s); for (const k in a) t[k] = (t[k] || 0) + a[k] * co[off + j]; });
+      return t;
+    };
+    const balls = (e, n) => at(e).repeat(Math.min(n, 18)) + (n > 18 ? '…' : '');
+    function load(i) {
+      pi = (i + puzzles.length) % puzzles.length;
+      const p = puzzles[pi];
+      co = p.start ? [...p.start] : [...p.L, ...p.R].map(() => 1);
+      fb.hidden = true; fb.dataset.auto = '';
+      if (p.intro) say(fb, p.intro, 'info');
+      draw();
+    }
+    function draw() {
+      const p = puzzles[pi], nL = p.L.length;
+      head.textContent = `সমীকরণ ${BN(pi + 1)} / ${BN(puzzles.length)}` + (p.title ? ' · ' + p.title : '');
+      eq.innerHTML = '';
+      [...p.L, ...p.R].forEach((s, j) => {
+        if (j === nL) eq.append(h('span', null, p.arrow || '->'));
+        else if (j > 0) eq.append(h('span', null, '+'));
+        const sp = h('span', 'sp'), up = h('button', null, '▲'), dn = h('button', null, '▼');
+        up.setAttribute('aria-label', 'বাড়াও'); dn.setAttribute('aria-label', 'কমাও');
+        up.onclick = () => { if (co[j] < 12) { co[j]++; pop(); draw(); } };
+        dn.onclick = () => { if (co[j] > 1) { co[j]--; pop(); draw(); } };
+        sp.append(up, h('b', 'co' + (co[j] === 1 ? ' one' : ''), co[j]), dn);
+        const t = h('span', 'term');
+        t.append(sp, h('span', 'fm', s));
+        eq.append(t);
+      });
+      const l = side(p.L, 0), r = side(p.R, nL);
+      const els = [...new Set([...Object.keys(l), ...Object.keys(r)])];
+      tally.innerHTML = '';
+      let ok = true, nl = 0, nr = 0;
+      els.forEach(e => {
+        const a = l[e] || 0, b = r[e] || 0;
+        nl += a; nr += b;
+        if (a !== b) ok = false;
+        tally.append(h('b', null, e), h('div', 'side', balls(e, a) + ` <small>${BN(a)}</small>`), h('span', 'mark', a === b ? '✅' : '❌'), h('div', 'side r', balls(e, b) + ` <small>${BN(b)}</small>`));
+      });
+      const svg = see.querySelector('svg');
+      svg.querySelector('.beam').style.transform = `rotate(${ok ? 0 : clamp((nr - nl) * 4, -14, 14) || (nl === nr ? 4 : 0)}deg)`;
+      svg.querySelector('.tl').textContent = `বামে ${BN(nl)}`;
+      svg.querySelector('.tr').textContent = `ডানে ${BN(nr)}`;
+      svg.querySelector('.st').textContent = ok ? '⚖️ সমান! পরমাণু হারায়নি, নতুনও আসেনি ✨' : 'মোট পরমাণু (প্রতিটি মৌল আলাদা করে মিলতে হবে)';
+      const g = co.reduce(gcd);
+      if (ok && g > 1) { say(fb, `প্রায় হয়েছে! দুই পাশ মিলেছে, কিন্তু সব সংখ্যাকে ${BN(g)} দিয়ে ভাগ করা যায়। সবচেয়ে ছোট সংখ্যাগুলো দিয়ে লেখো।`, 'warn'); fb.dataset.auto = '1'; }
+      else if (ok) {
+        if (!solved.has(pi)) { solved.add(pi); win(kp + pi, 'সমীকরণ সমতা!'); }
+        say(fb, '🎉 মিলে গেছে! ' + (p.done || ''), 'good'); fb.dataset.auto = '1';
+        head.textContent += ' ✅';
+      } else if (fb.dataset.auto === '1') { fb.hidden = true; fb.dataset.auto = ''; }
+    }
+    hint.onclick = () => { say(fb, '💡 ' + puzzles[pi].hint, 'warn'); fb.dataset.auto = ''; pop(); };
+    reset.onclick = () => { pop(); load(pi); };
+    prev.onclick = () => { pop(); load(pi - 1); };
+    next.onclick = () => { pop(); load(pi + 1); };
+    load(0);
+    return { load };
+  }
+
+  /* ---------- electrolysis / plating cell (with glowing ion motion & coating) ---------- */
+  function cell(box, cfg) {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const stage = h('div', 'lab-stage');
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 360 304');
+    stage.append(svg);
+    const fb = h('div', 'box'), row = h('div', 'row');
+    fb.hidden = true;
+    const run = h('button', 'fill', '⚡ বিদ্যুৎ চালু করো'), again = h('button', null, '↺ আবার');
+    row.append(run, again);
+    box.append(h('p', 'tip', '👆 প্রতিটি দণ্ডে চাপ দিয়ে ঠিক করো কোনটা ব্যাটারির + আর কোনটা − প্রান্তে যাবে'), stage, row, fb);
+    const X = { A: 105, B: 255 };
+    let pol, coat, diss, ions, mud, sparks, t, running, last;
+    function reset() { pol = { A: null, B: null }; coat = { A: 0, B: 0 }; diss = { A: 0, B: 0 }; ions = []; mud = []; sparks = []; t = 0; running = false; fb.hidden = true; run.disabled = false; draw(); }
+    function electrode(k) {
+      const e = cfg[k], x = X[k], other = k === 'A' ? 'B' : 'A';
+      const w = e.w * (1 - .6 * diss[k]) + coat[k] * 8;
+      const fill = mix(e.color, cfg[other].metal || cfg[other].color, coat[k] * .9);
+      const label = pol[k] ? (pol[k] === '+' ? '➕ অ্যানোড' : '➖ ক্যাথোড') : '❓ কোন প্রান্তে?';
+      let shape;
+      if (e.key) shape = `<circle cx="${x}" cy="96" r="${16 + coat[k] * 3}" fill="none" stroke="${fill}" stroke-width="${9 * (1 - .6 * diss[k]) + coat[k] * 3}"/><rect x="${x - w / 2}" y="110" width="${w}" height="130" rx="3" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="200" width="${14 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="220" width="${10 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/>`;
+      else shape = `<rect x="${x - w / 2}" y="70" width="${w}" height="180" rx="4" fill="${fill}" stroke="#0003"/>` + (e.dirty ? [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x - w / 2 + 4 + (i % 2) * (w - 8)}" cy="${140 + i * 18}" r="${3 * (1 - diss[k])}" fill="#1f2937"/>`).join('') : '');
+      return `<g class="tap" data-e="${k}">${shape}<rect x="${x - 60}" y="252" width="120" height="46" fill="transparent"/><text x="${x}" y="269" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${e.name}</text><text x="${x}" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="${pol[k] ? (pol[k] === '+' ? '#dc2626' : '#1d4ed8') : '#d97706'}">${label}</text></g>`;
+    }
+    function draw() {
+      let s = `<rect x="148" y="8" width="64" height="28" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="1.8"/><text x="163" y="28" font-size="18" font-weight="800" fill="#dc2626">+</text><text x="191" y="28" font-size="18" font-weight="800" fill="#1e293b">−</text>`;
+      ['A', 'B'].forEach(k => {
+        if (!pol[k]) return;
+        const tx = pol[k] === '+' ? 160 : 200;
+        const wireCls = running ? 'stroke-dasharray="6 4" class="flow-dash"' : '';
+        s += `<polyline points="${X[k]},${cfg[k].key ? 80 : 70} ${X[k]},45 ${tx},45 ${tx},36" fill="none" stroke="${pol[k] === '+' ? '#dc2626' : '#1e293b'}" stroke-width="3" ${wireCls}/>`;
+      });
+      s += `<rect x="40" y="120" width="280" height="128" rx="8" fill="${cfg.sol}" opacity=".55"/><path d="M38 100 V250 H322 V100" fill="none" stroke="#64748b" stroke-width="3"/><text x="180" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">${cfg.solName}</text>`;
+      s += electrode('A') + electrode('B');
+      mud.forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="3" fill="#1f2937"/>`; });
+      ions.forEach(i => { s += `<g><circle cx="${i.x}" cy="${i.y}" r="12" fill="${i.c}" opacity=".22"/><circle cx="${i.x}" cy="${i.y}" r="9.5" fill="${i.c}" stroke="#fff" stroke-width="1.5"/><text x="${i.x}" y="${i.y + 3.5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${i.l}</text></g>`; });
+      sparks.forEach(p => { s += `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="#fde047" opacity="${p.a}"/>`; });
+      svg.innerHTML = s;
+      fmtTree(svg);
+    }
+    svg.addEventListener('click', e => {
+      const g = e.target.closest('[data-e]');
+      if (!g || running || t > 0) return;
+      const k = g.dataset.e, o = k === 'A' ? 'B' : 'A';
+      pol[k] = pol[k] === '+' ? '-' : '+';
+      pol[o] = pol[k] === '+' ? '-' : '+';
+      pop(); draw();
+    });
+    function frame(now) {
+      if (!running) return;
+      const dt = Math.min(50, now - (last || now)); last = now;
+      t += dt / 6800;
+      const an = pol.A === '+' ? 'A' : 'B', ca = an === 'A' ? 'B' : 'A';
+      diss[an] = Math.min(1, t);
+      if (Math.random() < .14) ions.push({ x: X[an] + (ca === 'B' ? 12 : -12), y: 138 + Math.random() * 90, vy: (Math.random() - .5) * .02, c: cfg[an].ionColor || '#2563eb', l: cfg[an].ion });
+      if (cfg[an].dirty && Math.random() < .06) mud.push({ x: X[an] - 12 + Math.random() * 24, y: 244 - Math.random() * 4 });
+      ions.forEach(i => { i.x += (X[ca] - i.x > 0 ? 1 : -1) * dt * .095; i.y += Math.sin(now / 260 + i.x * .05) * .25; });
+      ions = ions.filter(i => {
+        if (Math.abs(i.x - X[ca]) < cfg[ca].w / 2 + 8) {
+          coat[ca] = Math.min(1, coat[ca] + .018);
+          sparks.push({ x: i.x, y: i.y, r: 4, a: .9 });
+          return false;
+        }
+        return true;
+      });
+      sparks.forEach(p => { p.r += dt * .01; p.a -= dt * .0025; });
+      sparks = sparks.filter(p => p.a > 0);
+      draw();
+      if (t >= 1) {
+        running = false; ions = []; sparks = []; draw();
+        const ok = pol.A === cfg.want;
+        if (ok) { win(cfg.key, 'তড়িৎ বিশ্লেষণ সফল!'); say(fb, cfg.ok, 'good'); } else { bad(); say(fb, cfg.wrong, 'bad'); }
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    run.onclick = () => {
+      if (!pol.A) { bad(); say(fb, '⚠️ আগে দুটো দণ্ডকে ব্যাটারির সাথে লাগাও (দণ্ডে চাপ দাও)।', 'warn'); return; }
+      if (running || t > 0) return;
+      running = true; last = 0; run.disabled = true; fb.hidden = true; pop();
+      requestAnimationFrame(frame);
+    };
+    again.onclick = () => { pop(); reset(); };
+    reset();
+  }
+
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h, M: typeof M !== 'undefined' ? M : null };
+})();
+</script>
+<style>
+  .part-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .p-badge { border-radius: 14px; padding: 8px 6px; text-align: center; font-weight: 700; font-size: 0.9rem; border: 2px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+  .p-badge.active { border-color: #f59e0b; box-shadow: 0 0 0 3px #fde68a; }
+  .p-badge.found { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .part.hi .dot { stroke: #f59e0b; stroke-width: 4.5; filter: drop-shadow(0 0 6px #fbbf24); }
+
+  .mission-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .m-pip { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--c-soft); color: var(--c); border: 2px solid var(--c-ring); transition: all 0.25s; }
+  .m-pip.cur { background: var(--c); color: #fff; border-color: var(--c-dark); transform: scale(1.12); }
+  .m-pip.ok { background: #16a34a; color: #fff; border-color: #15803d; }
+
+  .quick-els { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .q-el { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; border-radius: 12px; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+
+  .tug-wrap { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 12px; margin: 10px 0; }
+  .tug-labels { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+  .tug-track { height: 16px; border-radius: 99px; background: linear-gradient(90deg, #fecaca 0%, #f1f5f9 50%, #bfdbfe 100%); position: relative; border: 1px solid #cbd5e1; }
+  .tug-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 3px; background: #64748b; border-radius: 2px; transform: translateX(-50%); }
+  .tug-pin { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: #16a34a; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transform: translate(-50%, -50%); transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s; }
+
+  .ctrl-card { display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 8px; background: #faf9fd; border: 1.5px solid var(--line); border-radius: 16px; padding: 8px 12px; margin: 8px 0; }
+  .ctrl-card button { min-height: 38px; padding: 4px 12px; }
+  .ctrl-val { min-width: 32px; text-align: center; font-family: "Fredoka", sans-serif; font-size: 1.15rem; font-weight: 700; }
+
+  #mover { cursor: grab; touch-action: none; }
+  #mover.drag { cursor: grabbing; }
+  #naGrp, #clGrp { transition: transform 0.9s cubic-bezier(0.34, 1.35, 0.64, 1); }
+  .orbit-cw { animation: spinSlow 9s linear infinite; transform-origin: 190px 100px; }
+  .orbit-ccw { animation: spinRev 6s linear infinite; transform-origin: 190px 100px; }
+  .zoom-tag { position: absolute; top: 10px; right: 12px; background: #1e1b4b; color: #fde68a; font-family: "Fredoka", "Hind Siliguri", sans-serif; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
 </style>
 </head>
 <body>
 <main>
-<h1><a href="index.html" style="text-decoration:none" aria-label="সব পাঠ">🏠</a> পাঠ ১: পরমাণু ও আয়ন</h1>
-<div class="bar"><i id="prog"></i></div>
 
 <section>
+  <span class="step-badge">🔬 ধাপ ১ · পরমাণুর খোঁজে</span>
   <h2>লোহাকে ভাঙতে ভাঙতে কোথায় পৌঁছাব?</h2>
-  <p>ধরো, তোমার হাতে এক টুকরা লোহা। এটাকে অর্ধেক করলে, তারপর আবার অর্ধেক... শেষে কী পাবে? <b>আগে মনে মনে অনুমান করো</b>, তারপর ছবিতে চাপ দাও।</p>
-  <p class="tip">👆 টুকরাটিতে চাপ দিলে অর্ধেক হবে</p>
-  <div id="stage"><div id="piece" style="width:140px;height:110px"></div></div>
-  <p class="big" id="cutText">এক টুকরা লোহা</p>
-  <div class="row"><button class="fill" id="cut">✂️ অর্ধেক করো</button><button id="cutReset">আবার শুরু</button></div>
-  <div class="box" id="cutNote" hidden>সবচেয়ে ছোট যে কণায় এখনও <b>লোহার পরিচয়</b> থাকে, তা হলো লোহার <b>পরমাণু (Atom)</b>। পরমাণু এত ছোট যে খালি চোখে দেখা যায় না।</div>
+  <div class="coach">
+    <div class="coach-face">🧪</div>
+    <div class="coach-body">
+      ধরো তোমার হাতে এক টুকরা <b>লোহা</b>। ওটাকে অর্ধেক করলে, তারপর আবার অর্ধেক... শেষে সবচেয়ে ছোট কী পাবে? <b>আগে মনে মনে ভাবো</b>, তারপর নিচের কাঁচি চাপো!
+    </div>
+  </div>
+  <div class="lab-stage" id="cutStage" style="cursor:pointer">
+    <span class="zoom-tag" id="zoomTag">১× খালি চোখ</span>
+    <svg id="cutSvg" viewBox="0 0 380 200" aria-label="লোহার টুকরা ছোট করে পরমাণু দেখা"></svg>
+  </div>
+  <p class="big" id="cutText">এক টুকরা চকচকে লোহা</p>
+  <div class="row">
+    <button class="fill" id="cutBtn">✂️ অর্ধেক করো</button>
+    <button id="cutReset">↺ আবার শুরু</button>
+  </div>
+  <div class="box good" id="cutNote" hidden>
+    🎉 <b>অভিনন্দন! তুমি পরমাণু দেখে ফেলেছ!</b><br>
+    সবচেয়ে ছোট যে কণায় এখনো <b>লোহার পরিচয়</b> থাকে, তা হলো লোহার <b>পরমাণু (Atom)</b>। একটি পিনের মাথায় কোটি কোটি পরমাণু থাকে!
+  </div>
 </section>
 
 <section>
-  <h2>পরমাণুর ভেতরে কী আছে?</h2>
-  <p>এটি একটি হিলিয়াম পরমাণু। এর ভেতরে তিন রকম কণা আছে।</p>
-  <p class="tip">👆 ছবির যেকোনো কণায় চাপ দাও</p>
-  <svg id="helium" viewBox="0 0 300 240" aria-label="হিলিয়াম পরমাণু: কেন্দ্রে দুটি প্রোটন ও দুটি নিউট্রন, বাইরে দুটি ইলেকট্রন">
-    <circle cx="150" cy="120" r="90" fill="none" stroke="#bbb" stroke-dasharray="5 5"/>
-    <g class="part tap" data-part="p"><circle class="dot" cx="135" cy="106" r="18" fill="#c0392b"/><text x="135" y="113" fill="#fff" text-anchor="middle" font-size="20">+</text></g>
-    <g class="part tap" data-part="n"><circle class="dot" cx="168" cy="105" r="18" fill="#999"/></g>
-    <g class="part tap" data-part="n"><circle class="dot" cx="133" cy="138" r="18" fill="#999"/></g>
-    <g class="part tap" data-part="p"><circle class="dot" cx="166" cy="137" r="18" fill="#c0392b"/><text x="166" y="144" fill="#fff" text-anchor="middle" font-size="20">+</text></g>
-    <g class="part tap orbit" data-part="e"><circle r="22" fill="transparent"/><circle class="dot" r="12" fill="#1565c0"/><text y="6" fill="#fff" text-anchor="middle" font-size="18">−</text></g>
-    <g class="part tap orbit" data-part="e"><circle r="22" fill="transparent"/><circle class="dot" r="12" fill="#1565c0"/><text y="6" fill="#fff" text-anchor="middle" font-size="18">−</text></g>
-  </svg>
-  <div class="row"><button id="spin">⏸ ঘোরা থামাও</button></div>
-  <div class="box" id="partInfo">একটি কণায় চাপ দাও।</div>
-  <p class="tip" id="found">চিনেছ: 0 / 3 রকম কণা</p>
-  <div class="box"><b>মনে রাখো:</b> পরমাণুতে <span class="p">প্রোটন</span> যতটি, <span class="e">ইলেকট্রন</span>ও ততটি। তাই (+) আর (−) কাটাকাটি হয়ে মোট চার্জ <b>শূন্য</b>।</div>
+  <span class="step-badge">⚛️ ধাপ ২ · পরমাণুর ভেতর</span>
+  <h2>পরমাণুর ভেতরে কী কী আছে?</h2>
+  <p>এটি একটি <b>হিলিয়াম (He)</b> পরমাণু। এর ভেতরে ৩ রকম ক্ষুদ্র কণা থাকে।</p>
+  <p class="tip">👆 ছবির লাল, ধূসর আর ঘুরতে থাকা নীল কণায় চাপ দিয়ে সবগুলো চিনে নাও</p>
+  <div class="lab-stage">
+    <svg id="helium" viewBox="0 0 320 230" aria-label="হিলিয়াম পরমাণু: কেন্দ্রে ২টি প্রোটন ও ২টি নিউট্রন, বাইরে ২টি ইলেকট্রন">
+      <defs>
+        <radialGradient id="pGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient>
+        <radialGradient id="nGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#d4d4d8"/><stop offset="100%" stop-color="#52525b"/></radialGradient>
+        <radialGradient id="eGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient>
+        <radialGradient id="coreGlow"><stop offset="0%" stop-color="#fecaca" stop-opacity="0.7"/><stop offset="100%" stop-color="#fecaca" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="160" cy="115" r="92" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <circle cx="160" cy="115" r="48" fill="url(#coreGlow)"/>
+      <g class="part tap" data-part="p"><circle class="dot" cx="144" cy="100" r="19" fill="url(#pGrad)"/><text x="144" y="107" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">+</text></g>
+      <g class="part tap" data-part="n"><circle class="dot" cx="177" cy="100" r="19" fill="url(#nGrad)"/><text x="177" y="106" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">০</text></g>
+      <g class="part tap" data-part="n"><circle class="dot" cx="144" cy="132" r="19" fill="url(#nGrad)"/><text x="144" y="138" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">০</text></g>
+      <g class="part tap" data-part="p"><circle class="dot" cx="177" cy="132" r="19" fill="url(#pGrad)"/><text x="177" y="139" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">+</text></g>
+      <g class="part tap orbit" data-part="e"><circle r="24" fill="transparent"/><circle class="dot" r="13" fill="url(#eGrad)" stroke="#fff" stroke-width="2"/><text y="5" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">−</text></g>
+      <g class="part tap orbit" data-part="e"><circle r="24" fill="transparent"/><circle class="dot" r="13" fill="url(#eGrad)" stroke="#fff" stroke-width="2"/><text y="5" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">−</text></g>
+    </svg>
+    <div class="row" style="margin-bottom:0">
+      <button id="spinBtn" style="min-height:36px;padding:4px 14px;font-size:0.88rem">⏸ ঘোরা থামাও</button>
+    </div>
+  </div>
+  <div class="part-badges">
+    <button class="p-badge" data-pick="p" id="bp">🔴 প্রোটন (+)</button>
+    <button class="p-badge" data-pick="n" id="bn">⚪ নিউট্রন (০)</button>
+    <button class="p-badge" data-pick="e" id="be">🔵 ইলেকট্রন (−)</button>
+  </div>
+  <div class="box info" id="partInfo">👆 উপরের ছবিতে বা বাটনে চাপ দিয়ে প্রতিটি কণার পরিচয় জানো!</div>
+  <div class="coach">
+    <div class="coach-face">💡</div>
+    <div class="coach-body">
+      <b>গোল্ডেন নিয়ম:</b> সাধারণ পরমাণুতে <span class="red">প্রোটন (+)</span> যতটি, <span class="blue">ইলেকট্রন (−)</span>ও ঠিক ততটি। তাই (+) আর (−) কাটাকাটি হয়ে মোট চার্জ <b>শূন্য</b> হয়!
+    </div>
+  </div>
 </section>
 
 <section>
-  <h2>নিজে পরমাণু বানাও</h2>
-  <div class="box" id="mission"></div>
-  <p class="tip">👆 নীল ইলেকট্রনে চাপ দিলে সরে যাবে, <b>+</b> ঘরে চাপ দিলে যোগ হবে</p>
-  <svg id="atom" viewBox="0 0 400 400" aria-label="তোমার বানানো পরমাণু"></svg>
-  <p class="big" id="name"></p>
-  <p style="text-align:center;margin:0" id="calc"></p>
-  <div class="row"><span class="p">প্রোটন</span><button id="pm" aria-label="প্রোটন কমাও">−</button><input type="range" id="pr" min="1" max="20" value="1" aria-label="প্রোটন সংখ্যা"><button id="pp" aria-label="প্রোটন বাড়াও">+</button><b id="pv"></b></div>
-  <div class="row"><span class="e">ইলেকট্রন</span><button id="em">− একটি সরাও</button><button id="ep">+ একটি দাও</button><b id="ev"></b></div>
+  <span class="step-badge">🛠️ ধাপ ৩ · পরমাণু ও আয়ন ল্যাব</span>
+  <h2>নিজে পরমাণু আর আয়ন বানাও!</h2>
+  <div class="mission-bar" id="mPips"></div>
+  <div class="box warn" id="mission"></div>
+  <p class="tip">👆 নীল ইলেকট্রনে চাপ দিলে সরে যাবে, <b>+</b> ঘরে চাপ দিলে নতুন ইলেকট্রন বসবে</p>
+  <div class="lab-stage" style="padding:8px">
+    <svg id="atom" viewBox="0 0 400 380" aria-label="তোমার বানানো পরমাণু"></svg>
+  </div>
+  <p class="huge" id="name" style="margin:4px 0 2px"></p>
+  <p style="text-align:center;margin:0;color:var(--muted)" id="calc"></p>
+  <div class="tug-wrap">
+    <div class="tug-labels">
+      <span class="red">➕ প্রোটন বেশি (ক্যাটায়ন)</span>
+      <span id="tugStatus" style="color:var(--good)">⚖️ নিরপেক্ষ (০)</span>
+      <span class="blue">ইলেকট্রন বেশি (অ্যানায়ন) ➖</span>
+    </div>
+    <div class="tug-track">
+      <div class="tug-mid"></div>
+      <div class="tug-pin" id="tugPin" style="left:50%"></div>
+    </div>
+  </div>
+  <div class="quick-els">
+    <span style="font-size:0.84rem;color:var(--muted);align-self:center">দ্রুত বেছে নাও:</span>
+    <button class="q-el" data-qp="1">H (১)</button>
+    <button class="q-el" data-qp="8">O (৮)</button>
+    <button class="q-el" data-qp="11">Na (১১)</button>
+    <button class="q-el" data-qp="13">Al (১৩)</button>
+    <button class="q-el" data-qp="17">Cl (১৭)</button>
+  </div>
+  <div class="ctrl-card">
+    <span class="red">প্রোটন (p⁺)</span>
+    <button id="pm" aria-label="প্রোটন কমাও">−</button>
+    <input type="range" id="pr" min="1" max="20" value="1" aria-label="প্রোটন সংখ্যা">
+    <button id="pp" aria-label="প্রোটন বাড়াও">+</button>
+    <span class="ctrl-val red" id="pv">১</span>
+  </div>
+  <div class="ctrl-card" style="grid-template-columns:auto 1fr 1fr auto">
+    <span class="blue">ইলেকট্রন (e⁻)</span>
+    <button id="em">− ১টি সরাও</button>
+    <button id="ep">+ ১টি দাও</button>
+    <span class="ctrl-val blue" id="ev">০</span>
+  </div>
   <div class="box" id="hint"></div>
 </section>
 
 <section>
+  <span class="step-badge">🧲 ধাপ ৪ · ইলেকট্রন দেওয়া-নেওয়া</span>
   <h2>পরমাণু ইলেকট্রন দেয় বা নেয় কেন?</h2>
-  <p>ইলেকট্রন কেন্দ্রের বাইরে কয়েকটি স্তরে (shell) থাকে। বেশিরভাগ পরমাণু চায় তার <b>সবচেয়ে বাইরের স্তর ভর্তি</b> থাকুক (প্রথম স্তরে 2টি, পরের স্তরে সাধারণত 8টি)।</p>
-  <p>সোডিয়ামের বাইরে আছে <b>1টি</b>, ক্লোরিনের বাইরে <b>7টি</b>। কী করলে দুজনেই খুশি হবে? ভাবো, তারপর করে দেখো।</p>
-  <p class="tip">👆 লাল দাগ দেওয়া ইলেকট্রনটি <b>আঙুল দিয়ে টেনে</b> ক্লোরিনে নিয়ে যাও। পরমাণুর মাঝখানে চাপ দিলে হিসাব দেখাবে।</p>
-  <svg id="pair" viewBox="0 0 400 200" aria-label="সোডিয়াম থেকে ক্লোরিনে ইলেকট্রন যাওয়া"></svg>
-  <div class="box" id="atomInfo" hidden></div>
-  <div class="row"><button class="fill" id="give">ইলেকট্রনটি দিয়ে দাও</button></div>
+  <p>ইলেকট্রন কেন্দ্রের বাইরে কয়েকটি স্তরে (shell) থাকে। প্রতিটি পরমাণু চায় তার <b>সবচেয়ে বাইরের স্তর ভর্তি</b> থাকুক (প্রথম স্তরে ২টি, পরের স্তরে সাধারণত ৮টি — একে বলে <b>অষ্টক নিয়ম</b>)।</p>
+  <p><b>সোডিয়ামের (Na)</b> বাইরে একা আছে <b>১টি</b> ইলেকট্রন, আর <b>ক্লোরিনের (Cl)</b> বাইরে আছে <b>৭টি</b>। কী করলে দুজনেই খুশি হবে?</p>
+  <p class="tip">👆 লাল বর্ডার দেওয়া নীল ইলেকট্রনটি <b>টেনে</b> ক্লোরিনের ফাঁকা ঘরে নিয়ে যাও (অথবা নিচের বাটন চাপো)</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="pairPhase">ধাপ ১: সোডিয়ামের বাইরের ইলেকট্রনটি ক্লোরিনে পাঠাও</div>
+    <svg id="pair" viewBox="0 0 440 294" aria-label="সোডিয়াম থেকে ক্লোরিনে ইলেকট্রন যাওয়া"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="giveBtn">⚡ ইলেকট্রনটি দিয়ে দাও</button>
+    <button id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="atomInfo" hidden></div>
   <div class="box good" id="giveNote" hidden>
-    সোডিয়াম 1টি ইলেকট্রন <b>হারাল</b> → প্রোটন বেশি → <b>Na⁺</b> (ধনাত্মক আয়ন, <b>ক্যাটায়ন</b>)<br>
-    ক্লোরিন 1টি ইলেকট্রন <b>পেল</b> → ইলেকট্রন বেশি → <b>Cl⁻</b> (ঋণাত্মক আয়ন, <b>অ্যানায়ন</b>)<br>
-    বিপরীত চার্জ একে অপরকে টানে, তাই তৈরি হয় <b>NaCl</b>, মানে আমাদের খাবার লবণ!
+    🧂 <b>চুম্বকের মতো জুড়ে গিয়ে তৈরি হলো খাবার লবণ (NaCl)!</b><br>
+    • সোডিয়াম ১টি ইলেকট্রন <b>হারাল</b> → প্রোটন বেশি → <b>Na^+</b> (ধনাত্মক আয়ন = <b>ক্যাটায়ন</b>)<br>
+    • ক্লোরিন ১টি ইলেকট্রন <b>পেল</b> → ইলেকট্রন বেশি → <b>Cl^-</b> (ঋণাত্মক আয়ন = <b>অ্যানায়ন</b>)<br>
+    • বিপরীত চার্জ (+) ও (−) একে অপরকে শক্ত করে টেনে ধরে!
   </div>
 </section>
 
 <section>
-  <h2>যাচাই করো</h2>
-  <p>ভুল হলে সমস্যা নেই। কেন ভুল হলো পড়ে আবার চেষ্টা করো।</p>
+  <span class="step-badge">🎮 ধাপ ৫ · অধ্যায় ১০-এর আয়ন অনুশীলন</span>
+  <h2>খেলা: ক্যাটায়ন (+) নাকি অ্যানায়ন (−)?</h2>
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      অধ্যায় ১০-এ বারবার এই আয়নগুলোর সাথে দেখা হবে! মনে রাখো: <b>(+) মানে ক্যাটায়ন</b> (ইলেকট্রন হারিয়েছে), আর <b>(−) মানে অ্যানায়ন</b> (ইলেকট্রন পেয়েছে)।
+    </div>
+  </div>
+  <div id="ionSort"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৬ · নিজেকে যাচাই করো</span>
+  <h2>দেখি কতটা পাকা হলে!</h2>
+  <p>ভুল হলে কোনো চিন্তা নেই — আমরা তোমাকে <b>ইঙ্গিত (Hint)</b> দেব, যাতে নিজে ভেবে সঠিক উত্তর বের করতে পারো!</p>
   <div id="quiz"></div>
-  <p class="big" id="score"></p>
 </section>
 
 <section>
-  <h2>এবার তুমি শিক্ষক 👩‍🏫</h2>
-  <p>বই বা স্ক্রিন না দেখে মুখে বুঝিয়ে বলো:</p>
-  <div class="box"><b>১.</b> পরমাণু আর আয়নের পার্থক্য কী?<br><b>২.</b> Al পরমাণু থেকে Al³⁺ কীভাবে হয়?</div>
-  <div class="row"><button id="show">উত্তর মিলিয়ে দেখো</button></div>
-  <div class="box good" id="model" hidden>
-    <b>১.</b> পরমাণুতে প্রোটন ও ইলেকট্রন সমান, তাই চার্জ নেই। পরমাণু ইলেকট্রন হারালে বা পেলে চার্জযুক্ত হয়, তখন তাকে আয়ন বলে।<br>
-    <b>২.</b> Al-এ 13টি প্রোটন ও 13টি ইলেকট্রন। 3টি ইলেকট্রন ছেড়ে দিলে থাকে 10টি, তাই চার্জ +3।
+  <span class="step-badge">👩‍🏫 ধাপ ৭ · এবার তুমি শিক্ষক</span>
+  <h2>বই না দেখে নিজে বুঝিয়ে বলো!</h2>
+  <p>নিচের দুটি প্রশ্ন আগে মনে মনে (বা জোরে) উত্তর দাও, তারপর কার্ড উল্টে মিলিয়ে দেখো:</p>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> পরমাণু আর আয়নের মধ্যে আসল পার্থক্য কী?</div>
+    <div class="back">পরমাণুতে <b>প্রোটন ও ইলেকট্রন সমান</b>, তাই মোট চার্জ শূন্য। পরমাণু ইলেকট্রন হারালে (+) বা পেলে (−) চার্জযুক্ত হয় — তখন তাকে <b>আয়ন</b> বলে!</div>
   </div>
-  <div class="box">📖 <b>অধ্যায় ১০-এ কোথায় লাগবে:</b> অ্যালুমিনিয়াম নিষ্কাশনের সময় Al³⁺ আর O²⁻ আয়ন আলাদা দিকে যায়। এখন তুমি জানো এই চিহ্নগুলোর মানে!</div>
-  <p><b>পরের পাঠ:</b> জারণ ও বিজারণ।</p>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> অ্যালুমিনিয়াম (Al) পরমাণু থেকে Al^3+ কীভাবে তৈরি হয়?</div>
+    <div class="back">Al-এ ১৩টি প্রোটন ও ১৩টি ইলেকট্রন থাকে। বাইরের স্তরের <b>৩টি ইলেকট্রন ছেড়ে দিলে</b> থাকে ১০টি ইলেকট্রন। তাই চার্জ হয় ১৩ − ১০ = <b>+৩ (Al^3+)</b>।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">⛏️</div>
+    <div class="coach-body">
+      <b>অধ্যায় ১০-এ এটা কোথায় কাজে লাগবে?</b><br>
+      বক্সাইট থেকে অ্যালুমিনিয়াম বের করার সময় <b>Al^3+</b> আর <b>O^2-</b> আয়ন দুই দিকে ছুটে যায়! আর লোহায় মরিচা ধরার সময় <b>Fe</b> ইলেকট্রন হারিয়ে <b>Fe^3+</b> হয়। পরের পাঠে শিখবে এর নাম: <b>জারণ ও বিজারণ</b>!
+    </div>
+  </div>
 </section>
 
-<div class="nav"><button id="prev">← আগে</button><span id="count"></span><button class="fill" id="next">পরে →</button></div>
 </main>
-
 <script>
-const $ = id => document.getElementById(id);
+L.init({ id: 'l1', tag: 'ভিত্তি পাঠ ১ / ৪', title: 'পাঠ ১: পরমাণু ও আয়ন', color: '#2563eb', maxStars: 6, next: 'lesson-02-redox.html' });
+const $ = L.$, BN = L.BN;
 
-/* page navigation */
-const pages = [...document.querySelectorAll('section')];
-let page = 0;
-function showPage(i){
-  page = Math.max(0, Math.min(pages.length-1, i));
-  pages.forEach((s,k)=>s.classList.toggle('on', k===page));
-  $('prog').style.width = ((page+1)/pages.length*100)+'%';
-  $('count').textContent = (page+1)+' / '+pages.length;
-  $('prev').disabled = page===0;
-  $('next').textContent = page===pages.length-1 ? '✅ শেষ! পরের পাঠ →' : 'পরে →';
-  window.scrollTo(0,0);
-}
-$('prev').onclick = ()=>showPage(page-1);
-$('next').onclick = ()=>{
-  if (page < pages.length-1) return showPage(page+1);
-  try { const k='chem10:l1', got=new Set(JSON.parse(localStorage.getItem(k)||'[]')); got.add('done'); localStorage.setItem(k, JSON.stringify([...got])); } catch(e) {}
-  location.href = 'lesson-02-redox.html';
-};
+/* ---- 1. Iron Microscope Slicer (animated cut + orbiting Fe atom) ---- */
+(() => {
+  const stages = [
+    { zoom: '১× খালি চোখ', label: 'এক টুকরা চকচকে লোহা', btn: '✂️ অর্ধেক করো' },
+    { zoom: '২× খালি চোখ', label: 'ছোট টুকরা লোহা', btn: '✂️ আরও অর্ধেক করো' },
+    { zoom: '২০× আতসি কাচ', label: 'বালুর দানার মতো লোহার কণা', btn: '🔬 অণুবীক্ষণ যন্ত্রে দেখো' },
+    { zoom: '১,০০০× মাইক্রোস্কোপ', label: 'সূক্ষ্ম লোহার ধূলিকণা', btn: '🔬 আরও জুম করো!' },
+    { zoom: '১ কোটি× ইলেকট্রন মাইক্রোস্কোপ', label: 'সারিবদ্ধ লোহার পরমাণুর সজ্জা (Lattice)', btn: '⚛️ একটি পরমাণুতে জুম করো!' },
+    { zoom: '১০ কোটি× পরমাণু স্তর', label: '⚛️ একটিমাত্র লোহার পরমাণু (Fe)!', btn: '✅ সবচেয়ে ছোট কণায় পৌঁছেছ!' }
+  ];
+  let step = 0, animating = false;
 
-/* 1: cutting */
-const cuts = ['এক টুকরা লোহা','ছোট টুকরা','আরও ছোট টুকরা','বালুর দানার মতো','ধুলার মতো (লক্ষ লক্ষ বার ছোট করছি...)','অণুবীক্ষণ যন্ত্রেও আর দেখা যাচ্ছে না','⚛️ একটি লোহার পরমাণু (Fe)'];
-let cut = 0;
-function drawCut(){
-  const el = $('piece'), end = cut===cuts.length-1;
-  const w = end ? 60 : Math.max(8, 140*Math.pow(.62,cut));
-  el.style.width = w+'px';
-  el.style.height = (end ? 60 : w*.78)+'px';
-  el.style.borderRadius = end ? '50%' : '6px';
-  el.style.background = end ? 'radial-gradient(circle,#c0392b 0 25%,#d9d2ee 28%)' : '#8a8f98';
-  $('cutText').textContent = cuts[cut];
-  $('cutNote').hidden = !end;
-  $('cut').disabled = end;
-}
-$('cut').onclick = ()=>{cut++;drawCut()};
-$('stage').onclick = ()=>{ if(cut<cuts.length-1){cut++;drawCut()} };
-$('cutReset').onclick = ()=>{cut=0;drawCut()};
-
-/* 2: particles */
-const parts = {
-  p:'<span class="p">প্রোটন</span>: থাকে কেন্দ্রে (নিউক্লিয়াসে)। চার্জ ধনাত্মক (+1)। প্রোটন সংখ্যা দিয়েই ঠিক হয় মৌলটি কী।',
-  n:'<span class="n">নিউট্রন</span>: থাকে কেন্দ্রে। কোনো চার্জ নেই (0)।',
-  e:'<span class="e">ইলেকট্রন</span>: কেন্দ্রের বাইরে ঘোরে। চার্জ ঋণাত্মক (−1)। খুব হালকা। বাইরে থাকে বলে এটিই দেওয়া-নেওয়া হয়।'
-};
-const seen = new Set();
-const particles = [...document.querySelectorAll('#helium .part')];
-particles.forEach(g=>g.onclick=()=>{
-  const k = g.dataset.part;
-  particles.forEach(x=>x.classList.toggle('hi', x.dataset.part===k));
-  $('partInfo').innerHTML = parts[k]+'<br>এই হিলিয়াম পরমাণুতে আছে <b>2টি</b>।';
-  seen.add(k);
-  $('found').textContent = `চিনেছ: ${seen.size} / 3 রকম কণা` + (seen.size===3 ? ' 🎉' : '');
-});
-let angle = Math.PI, spinning = true;
-const orbit = [...document.querySelectorAll('#helium .orbit')];
-function placeOrbit(){
-  orbit.forEach((g,i)=>{
-    const a = angle + i*Math.PI;
-    g.setAttribute('transform', `translate(${150+90*Math.cos(a)},${120+90*Math.sin(a)})`);
-  });
-}
-function tick(){ if(spinning){ angle += .008; placeOrbit(); } requestAnimationFrame(tick); }
-$('spin').onclick = ()=>{ spinning=!spinning; $('spin').textContent = spinning ? '⏸ ঘোরা থামাও' : '▶ ঘোরাও'; };
-placeOrbit(); tick();
-
-/* 3: atom builder */
-const names = 'হাইড্রোজেন H,হিলিয়াম He,লিথিয়াম Li,বেরিলিয়াম Be,বোরন B,কার্বন C,নাইট্রোজেন N,অক্সিজেন O,ফ্লোরিন F,নিয়ন Ne,সোডিয়াম Na,ম্যাগনেসিয়াম Mg,অ্যালুমিনিয়াম Al,সিলিকন Si,ফসফরাস P,সালফার S,ক্লোরিন Cl,আর্গন Ar,পটাশিয়াম K,ক্যালসিয়াম Ca'.split(',').map(s=>s.split(' '));
-const neutrons = [0,2,4,5,6,6,7,8,10,10,12,12,14,14,16,16,18,22,20,20];
-const usual = {1:[1,-1],3:[1],4:[2],7:[-3],8:[-2],9:[-1],11:[1],12:[2],13:[3],15:[-3],16:[-2],17:[-1],19:[1],20:[2]};
-const missions = [
-  {t:'একটি <b>হাইড্রোজেন পরমাণু</b> বানাও।',p:1,e:1},
-  {t:'একটি <b>সোডিয়াম (Na) পরমাণু</b> বানাও। সোডিয়ামের প্রোটন 11টি।',p:11,e:11},
-  {t:'এবার সোডিয়াম থেকে <b>Na⁺ আয়ন</b> বানাও।',p:11,e:10},
-  {t:'<b>অক্সাইড আয়ন O²⁻</b> বানাও। অক্সিজেনের প্রোটন 8টি।',p:8,e:10},
-  {t:'<b>Al³⁺ আয়ন</b> বানাও। অ্যালুমিনিয়ামের প্রোটন 13টি।',p:13,e:10}
-];
-let P = 1, E = 0, done = 0;
-const sup = q => q===0 ? '' : (Math.abs(q)>1 ? String(Math.abs(q)).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('') : '') + (q>0?'⁺':'⁻');
-function shells(n){
-  const out = [];
-  for(const cap of [2,8,8,2]){ if(n<=0) break; out.push(Math.min(cap,n)); n-=cap; }
-  return out;
-}
-function drawAtom(){
-  const caps = [2,8,8,2];
-  const slot = n => { // position of the n-th electron (counted from 0)
-    let i = 0;
-    while(n>=caps[i]){ n-=caps[i]; i++; }
-    const r = 70+i*36, a = 2*Math.PI*n/caps[i] - Math.PI/2 + i*.3;
-    return {i, r, x:200+r*Math.cos(a), y:200+r*Math.sin(a)};
-  };
-  let s = '';
-  const rings = shells(Math.min(20,E+1)).length;
-  for(let i=0;i<rings;i++) s += `<circle cx="200" cy="200" r="${70+i*36}" fill="none" stroke="#bbb" stroke-dasharray="4 4"/>`;
-  for(let n=0;n<E;n++){
-    const q = slot(n);
-    s += `<g class="tap" data-act="remove"><circle cx="${q.x}" cy="${q.y}" r="18" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="10" fill="#1565c0"/></g>`;
-  }
-  if(E<20){
-    const q = slot(E);
-    s += `<g class="tap" data-act="add"><circle cx="${q.x}" cy="${q.y}" r="14" fill="#fff" stroke="#1565c0" stroke-width="2" stroke-dasharray="4 3"/><text x="${q.x}" y="${q.y+7}" text-anchor="middle" font-size="20" fill="#1565c0">+</text></g>`;
-  }
-  s += `<g class="tap" data-act="core"><circle cx="200" cy="200" r="46" fill="#f6d5d1"/><text x="200" y="195" text-anchor="middle" font-size="20" fill="#c0392b" font-weight="700">${P} p⁺</text><text x="200" y="220" text-anchor="middle" font-size="17" fill="#555">${neutrons[P-1]} n</text></g>`;
-  $('atom').innerHTML = s;
-}
-$('atom').onclick = ev=>{
-  const g = ev.target.closest('[data-act]');
-  if(!g) return;
-  const act = g.dataset.act;
-  if(act==='core'){
-    $('hint').innerHTML = `এটি কেন্দ্র (নিউক্লিয়াস): <span class="p">${P}টি প্রোটন</span> ও <span class="n">${neutrons[P-1]}টি নিউট্রন</span>। প্রোটন বদলালে মৌলটাই বদলে যায়। নিচের বোতাম দিয়ে চেষ্টা করো।`;
-    return;
-  }
-  E += act==='add' ? 1 : -1;
-  render();
-};
-function render(){
-  const q = P-E, [bn,sym] = names[P-1];
-  drawAtom();
-  $('pv').textContent = P; $('ev').textContent = E; $('pr').value = P;
-  $('name').textContent = sym + sup(q) + ' — ' + bn + (q===0 ? ' পরমাণু' : ' আয়ন');
-  $('calc').innerHTML = `চার্জ = <span class="p">${P}</span> − <span class="e">${E}</span> = <b>${q>0?'+':''}${q}</b> &nbsp;|&nbsp; স্তর: ${shells(E).join(', ')||'কিছু নেই'}`;
-  let h;
-  if(q===0) h = 'প্রোটন = ইলেকট্রন, তাই এটি <b>নিরপেক্ষ পরমাণু</b>।';
-  else {
-    h = q>0 ? 'ইলেকট্রন কম, তাই <b>ধনাত্মক আয়ন (ক্যাটায়ন)</b>।' : 'ইলেকট্রন বেশি, তাই <b>ঋণাত্মক আয়ন (অ্যানায়ন)</b>।';
-    if(!(usual[P]||[]).includes(q)) h += '<br><small>তবে বাস্তবে এই আয়নটি সাধারণত তৈরি হয় না।</small>';
-  }
-  $('hint').innerHTML = h;
-  const m = missions[done];
-  if(m && P===m.p && E===m.e){
-    done++;
-    $('mission').className = 'box good';
-    $('mission').innerHTML = done<missions.length
-      ? `✅ ঠিক হয়েছে!<br><b>মিশন ${done+1}/${missions.length}:</b> ${missions[done].t}`
-      : '🎉 সব মিশন শেষ! লক্ষ্য করো: আয়ন বানাতে তুমি শুধু <b>ইলেকট্রন</b> বদলেছ, প্রোটন নয়।';
-  }
-}
-function setP(v){ P = Math.max(1,Math.min(20,v)); render(); }
-$('pr').oninput = e=>setP(+e.target.value);
-$('pm').onclick = ()=>setP(P-1);
-$('pp').onclick = ()=>setP(P+1);
-$('em').onclick = ()=>{E=Math.max(0,E-1);render()};
-$('ep').onclick = ()=>{E=Math.min(20,E+1);render()};
-$('mission').innerHTML = `<b>মিশন 1/${missions.length}:</b> ${missions[0].t}`;
-
-/* 4: electron transfer */
-let given = false;
-(function drawPair(){
-  const dot = (cx,r,k,of) => `<circle cx="${cx+r*Math.cos(2*Math.PI*k/of)}" cy="${100+r*Math.sin(2*Math.PI*k/of)}" r="6" fill="#1565c0"/>`;
-  const atom = (cx,id,sym,fill,outer) => {
-    let s = '';
-    [34,52,72].forEach(r=>s+=`<circle cx="${cx}" cy="100" r="${r}" fill="none" stroke="#bbb" stroke-dasharray="4 4"/>`);
-    for(let k=0;k<2;k++) s+=dot(cx,34,k,2);
-    for(let k=0;k<8;k++) s+=dot(cx,52,k,8);
-    outer.forEach(k=>s+=dot(cx,72,k,8));
-    return s+`<g class="tap" data-atom="${id}"><circle cx="${cx}" cy="100" r="24" fill="${fill}"/><text id="${id}" x="${cx}" y="106" text-anchor="middle" font-size="18" font-weight="700">${sym}</text></g>`;
-  };
-  $('pair').innerHTML = atom(95,'na','Na','#f3c969',[])
-    + atom(305,'cl','Cl','#9fd08a',[0,1,2,3,5,6,7])   // slot 4 (facing Na) is empty
-    + '<circle cx="233" cy="100" r="9" fill="none" stroke="#e53935" stroke-dasharray="3 3"/>'
-    + '<g id="mover" style="transform:translate(167px,100px)"><circle r="22" fill="transparent"/><circle r="8" fill="#1565c0" stroke="#e53935" stroke-width="3"/></g>';
-})();
-const moveTo = (x,y) => $('mover').style.transform = `translate(${x}px,${y}px)`;
-let shown = null;
-function info(){
-  if(!shown) return;
-  const [name,p,e,sh,q] = shown==='na'
-    ? ['সোডিয়াম',11, given?10:11, given?'2, 8':'2, 8, 1', given?'+1':'0']
-    : ['ক্লোরিন',17, given?18:17, given?'2, 8, 8':'2, 8, 7', given?'−1':'0'];
-  $('atomInfo').hidden = false;
-  $('atomInfo').innerHTML = `<b>${name}</b>: <span class="p">প্রোটন ${p}</span>, <span class="e">ইলেকট্রন ${e}</span><br>স্তর: ${sh} &nbsp;|&nbsp; চার্জ: <b>${q}</b>`;
-}
-function setGiven(v){
-  given = v;
-  moveTo(v?233:167, 100);
-  $('na').textContent = v ? 'Na⁺' : 'Na';
-  $('cl').textContent = v ? 'Cl⁻' : 'Cl';
-  $('giveNote').hidden = !v;
-  $('give').textContent = v ? 'আবার দেখো' : 'ইলেকট্রনটি দিয়ে দাও';
-  info();
-}
-$('give').onclick = ()=>setGiven(!given);
-$('pair').addEventListener('click', ev=>{
-  const g = ev.target.closest('[data-atom]');
-  if(g){ shown = g.dataset.atom; info(); }
-});
-let dragFrom = null;
-const point = ev => new DOMPoint(ev.clientX, ev.clientY).matrixTransform($('pair').getScreenCTM().inverse());
-$('mover').onpointerdown = ev=>{
-  dragFrom = point(ev);
-  $('mover').setPointerCapture(ev.pointerId);
-  $('mover').classList.add('drag');
-};
-$('mover').onpointermove = ev=>{ if(dragFrom){ const q = point(ev); moveTo(q.x,q.y); } };
-$('mover').onpointerup = ev=>{
-  if(!dragFrom) return;
-  const q = point(ev), tapped = Math.hypot(q.x-dragFrom.x, q.y-dragFrom.y) < 6;
-  dragFrom = null;
-  $('mover').classList.remove('drag');
-  setGiven(tapped ? !given : q.x>200);
-};
-$('mover').onpointercancel = ()=>{ dragFrom = null; $('mover').classList.remove('drag'); setGiven(given); };
-
-/* 5: quiz — first option is the correct one; order is shuffled on screen */
-const quiz = [
-  ['পরমাণুর কেন্দ্রে কী থাকে?',['প্রোটন ও নিউট্রন','প্রোটন ও ইলেকট্রন','শুধু ইলেকট্রন'],'কেন্দ্রে প্রোটন ও নিউট্রন, ইলেকট্রন বাইরে।'],
-  ['ইলেকট্রনের চার্জ কী?',['ঋণাত্মক (−)','ধনাত্মক (+)','চার্জ নেই'],'ইলেকট্রন (−), প্রোটন (+), নিউট্রনের চার্জ নেই।'],
-  ['পরমাণুর মোট চার্জ শূন্য কেন?',['প্রোটন ও ইলেকট্রন সমান বলে','নিউট্রন বেশি বলে','ইলেকট্রন নেই বলে'],'সমান সংখ্যক (+) ও (−) কাটাকাটি হয়।'],
-  ['Na একটি ইলেকট্রন ছেড়ে দিলে কী হয়?',['Na⁺','Na⁻','Mg'],'ঋণাত্মক চার্জ একটি কমল, তাই +1। প্রোটন বদলায়নি, তাই মৌল সোডিয়ামই থাকে।'],
-  ['কোনটি অ্যানায়ন?',['O²⁻','Al³⁺','Ne'],'অ্যানায়ন মানে ঋণাত্মক আয়ন।'],
-  ['Al³⁺ আয়নে ইলেকট্রন কয়টি? (প্রোটন 13টি)',['10','13','16'],'+3 মানে প্রোটনের চেয়ে 3টি ইলেকট্রন কম: 13 − 3 = 10।']
-];
-let right = 0;
-quiz.forEach(([q,opts,why],i)=>{
-  const d = document.createElement('div');
-  d.innerHTML = `<p><b>${i+1}. ${q}</b></p>`;
-  const info = document.createElement('div'); info.hidden = true;
-  let tries = 0, solved = false;
-  opts.map((t,k)=>({t,k,r:Math.random()})).sort((a,b)=>a.r-b.r).forEach(o=>{
-    const b = document.createElement('button');
-    b.className = 'opt'; b.textContent = o.t;
-    b.onclick = ()=>{
-      if(solved) return;
-      tries++;
-      const ok = o.k===0;
-      b.classList.add(ok?'right':'wrong');
-      info.hidden = false;
-      info.className = 'box '+(ok?'good':'bad');
-      info.textContent = (ok?'✅ ':'❌ আবার ভাবো। ')+why;
-      if(ok){
-        solved = true;
-        if(tries===1) right++;
-        $('score').textContent = `প্রথম চেষ্টায় ঠিক: ${right} / ${quiz.length}`;
+  function drawCut() {
+    const svg = $('cutSvg'), s = stages[step];
+    $('zoomTag').textContent = s.zoom;
+    $('cutText').textContent = s.label;
+    $('cutBtn').textContent = s.btn;
+    $('cutBtn').disabled = step === stages.length - 1;
+    $('cutNote').hidden = step !== stages.length - 1;
+    let g = `<defs>
+      <linearGradient id="feBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+      <radialGradient id="feOrb" cx="35%" cy="30%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+      <radialGradient id="eMini" cx="35%" cy="30%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#2563eb"/></radialGradient>
+    </defs>`;
+    if (step === 0) {
+      g += `<g id="halfL" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M99 55 H190 V145 H99 A14 14 0 0 1 85 131 V69 A14 14 0 0 1 99 55 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/><text x="142" y="108" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">লোহা</text></g>
+            <g id="halfR" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M190 55 H281 A14 14 0 0 1 295 69 V131 A14 14 0 0 1 281 145 H190 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/><text x="238" y="108" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">(Fe)</text></g>
+            <line x1="190" y1="36" x2="190" y2="164" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 5" class="flow-dash"/>
+            <text id="scis" x="190" y="30" text-anchor="middle" font-size="18" style="transition:transform .35s ease-in">✂️</text>`;
+    } else if (step === 1) {
+      g += `<g id="halfL" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M142 65 H190 V137 H142 A12 12 0 0 1 130 125 V77 A12 12 0 0 1 142 65 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/></g>
+            <g id="halfR" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M190 65 H238 A12 12 0 0 1 250 77 V125 A12 12 0 0 1 238 137 H190 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/></g>
+            <text x="190" y="107" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="pointer-events:none">অর্ধেক টুকরা</text>
+            <line x1="190" y1="48" x2="190" y2="154" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4" class="flow-dash"/>
+            <text id="scis" x="190" y="42" text-anchor="middle" font-size="16" style="transition:transform .35s ease-in">✂️</text>`;
+    } else if (step === 2) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="68" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/><rect x="160" y="76" width="60" height="48" rx="8" fill="url(#feBar)" stroke="#1e293b" stroke-width="2"/><text x="190" y="188" text-anchor="middle" fill="#64748b" font-size="13">আতসি কাচের নিচে ছোট টুকরা</text></g>`;
+    } else if (step === 3) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="76" fill="#0f172a" stroke="#475569" stroke-width="4"/>`;
+      [[165,82],[196,74],[216,96],[172,116],[202,122],[188,96]].forEach(([x, y]) => {
+        g += `<polygon points="${x},${y-9} ${x+10},${y-2} ${x+6},${y+9} ${x-7},${y+8} ${x-10},${y-3}" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1"/>`;
+      });
+      g += `<circle cx="188" cy="96" r="22" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3" class="flow-dash"/></g>`;
+    } else if (step === 4) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="82" fill="#0f172a" stroke="#6366f1" stroke-width="4"/>`;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const x = 138 + c * 34 + (r % 2) * 14, y = 66 + r * 34, hl = r === 1 && c === 1;
+        g += `<circle cx="${x}" cy="${y}" r="13" fill="url(#feOrb)" stroke="${hl ? '#fde047' : '#fff4'}" stroke-width="${hl ? 3 : 1}" class="${hl ? 'glow' : ''}"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Fe</text>`;
       }
+      g += `</g>`;
+    } else {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="86" fill="#0f172a" stroke="#2563eb" stroke-width="4"/>
+            <g class="orbit-cw"><circle cx="190" cy="100" r="72" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <circle cx="190" cy="28" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="262" cy="100" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="190" cy="172" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="118" cy="100" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+            </g>
+            <g class="orbit-ccw"><circle cx="190" cy="100" r="48" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <circle cx="224" cy="66" r="5.5" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="156" cy="134" r="5.5" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+            </g>
+            <circle cx="190" cy="100" r="24" fill="url(#feOrb)" stroke="#fde047" stroke-width="2.5" class="halo-on"/>
+            <text x="190" y="106" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Fe</text>
+            <text x="262" y="42" font-size="22">✨</text><text x="108" y="166" font-size="18">✨</text></g>`;
+    }
+    svg.innerHTML = g;
+  }
+
+  function advance() {
+    if (animating || step >= stages.length - 1) return;
+    if (step <= 1) {
+      animating = true; L.pop();
+      const scis = $('scis'), Lh = $('halfL'), Rh = $('halfR');
+      if (scis) scis.style.transform = 'translateY(120px)';
+      setTimeout(() => {
+        if (Lh) Lh.style.transform = 'translateX(-18px) rotate(-3deg)';
+        if (Rh) { Rh.style.transform = 'translateX(46px) rotate(6deg)'; Rh.style.opacity = '0'; }
+        L.tone([420, 560], 'triangle', 0.06, 0.08);
+      }, 220);
+      setTimeout(() => { step++; animating = false; drawCut(); }, 680);
+      return;
+    }
+    step++; L.pop(); drawCut();
+    if (step === stages.length - 1) L.win('cut', 'লোহার পরমাণু আবিষ্কার!');
+  }
+  $('cutBtn').onclick = advance;
+  $('cutStage').onclick = advance;
+  $('cutReset').onclick = () => { if (animating) return; step = 0; L.pop(); drawCut(); };
+  drawCut();
+})();
+
+/* ---- 2. Helium Explorer ---- */
+(() => {
+  const parts = {
+    p: '<b class="red">🔴 প্রোটন (Proton):</b> থাকে পরমাণুর কেন্দ্রে (নিউক্লিয়াসে)। চার্জ ধনাত্মক (<b>+১</b>)। প্রোটন সংখ্যা দিয়েই ঠিক হয় মৌলটি কী! হিলিয়ামে আছে <b>২টি</b>।',
+    n: '<b class="gray">⚪ নিউট্রন (Neutron):</b> থাকে কেন্দ্রে প্রোটনের সাথে। এর কোনো চার্জ নেই (<b>০</b>)। হিলিয়ামে আছে <b>২টি</b>।',
+    e: '<b class="blue">🔵 ইলেকট্রন (Electron):</b> কেন্দ্রের বাইরে কক্ষপথে বনবন করে ঘোরে। চার্জ ঋণাত্মক (<b>−১</b>)। বাইরে থাকে বলে রাসায়নিক বিক্রিয়ায় এটিই দেওয়া-নেওয়া হয়! হিলিয়ামে আছে <b>২টি</b>।'
+  };
+  const seen = new Set();
+  const nodes = [...document.querySelectorAll('#helium .part')];
+  const badges = { p: $('bp'), n: $('bn'), e: $('be') };
+  function inspect(k) {
+    nodes.forEach(x => x.classList.toggle('hi', x.dataset.part === k));
+    Object.entries(badges).forEach(([id, b]) => b.classList.toggle('active', id === k));
+    seen.add(k);
+    badges[k].classList.add('found');
+    if (!badges[k].textContent.includes('✅')) badges[k].textContent = '✅ ' + badges[k].textContent;
+    L.say($('partInfo'), parts[k], 'info'); L.pop();
+    if (seen.size === 3) L.win('parts', 'সব ৩টি কণা চিনেছ!');
+  }
+  nodes.forEach(g => g.onclick = () => inspect(g.dataset.part));
+  Object.entries(badges).forEach(([k, b]) => b.onclick = () => inspect(k));
+  let angle = Math.PI, spinning = true;
+  const orbit = [...document.querySelectorAll('#helium .orbit')];
+  function placeOrbit() {
+    orbit.forEach((g, i) => {
+      const a = angle + i * Math.PI;
+      g.setAttribute('transform', `translate(${160 + 92 * Math.cos(a)},${115 + 92 * Math.sin(a)})`);
+    });
+  }
+  function tick() { if (spinning) { angle += 0.011; placeOrbit(); } requestAnimationFrame(tick); }
+  $('spinBtn').onclick = () => { spinning = !spinning; $('spinBtn').textContent = spinning ? '⏸ ঘোরা থামাও' : '▶ আবার ঘোরাও'; L.pop(); };
+  placeOrbit(); tick();
+})();
+
+/* ---- 3. Bohr Atom & Ion Lab ---- */
+(() => {
+  const names = 'হাইড্রোজেন H,হিলিয়াম He,লিথিয়াম Li,বেরিলিয়াম Be,বোরন B,কার্বন C,নাইট্রোজেন N,অক্সিজেন O,ফ্লোরিন F,নিয়ন Ne,সোডিয়াম Na,ম্যাগনেসিয়াম Mg,অ্যালুমিনিয়াম Al,সিলিকন Si,ফসফরাস P,সালফার S,ক্লোরিন Cl,আর্গন Ar,পটাশিয়াম K,ক্যালসিয়াম Ca'.split(',').map(s => s.split(' '));
+  const neutrons = [0,2,4,5,6,6,7,8,10,10,12,12,14,14,16,16,18,22,20,20];
+  const usual = {1:[1,-1],3:[1],4:[2],7:[-3],8:[-2],9:[-1],11:[1],12:[2],13:[3],15:[-3],16:[-2],17:[-1],19:[1],20:[2]};
+  const missions = [
+    { t: 'একটি নিরপেক্ষ <b>হাইড্রোজেন (H) পরমাণু</b> বানাও (প্রোটন ১, ইলেকট্রন ১)।', p: 1, e: 1 },
+    { t: 'একটি <b>সোডিয়াম (Na) পরমাণু</b> বানাও (প্রোটন ১১, ইলেকট্রন ১১)।', p: 11, e: 11 },
+    { t: 'এবার সোডিয়াম থেকে ১টি ইলেকট্রন সরিয়ে <b>Na^+ আয়ন</b> বানাও!', p: 11, e: 10 },
+    { t: '<b>অক্সাইড আয়ন O^2-</b> বানাও (অক্সিজেনের প্রোটন ৮টি)।', p: 8, e: 10 },
+    { t: 'শেষ মিশন: <b>Al^3+ আয়ন</b> বানাও (অ্যালুমিনিয়ামের প্রোটন ১৩টি)!', p: 13, e: 10 }
+  ];
+  let P = 1, E = 0, done = 0;
+  const sup = q => q === 0 ? '' : (Math.abs(q) > 1 ? String(Math.abs(q)).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('') : '') + (q > 0 ? '⁺' : '⁻');
+  const shells = n => { const out = []; for (const cap of [2, 8, 8, 2]) { if (n <= 0) break; out.push(Math.min(cap, n)); n -= cap; } return out; };
+  const drawPips = () => { $('mPips').innerHTML = missions.map((_, i) => `<span class="m-pip ${i < done ? 'ok' : i === done ? 'cur' : ''}">${i < done ? '✓' : BN(i + 1)}</span>`).join(''); };
+
+  function drawAtom() {
+    const caps = [2, 8, 8, 2];
+    const slot = n => {
+      let i = 0; while (n >= caps[i]) { n -= caps[i]; i++; }
+      const r = 64 + i * 34, a = 2 * Math.PI * n / caps[i] - Math.PI / 2 + i * 0.28;
+      return { i, r, x: 200 + r * Math.cos(a), y: 190 + r * Math.sin(a) };
     };
-    d.appendChild(b);
+    const sh = shells(E), stable = E === 2 || E === 10 || E === 18;
+    let s = `<defs><radialGradient id="nucB" cx="35%" cy="30%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#dc2626"/></radialGradient><radialGradient id="eB" cx="35%" cy="30%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient></defs>`;
+    const rings = shells(Math.min(20, E + 1)).length;
+    for (let i = 0; i < rings; i++) {
+      const full = stable && i === sh.length - 1;
+      s += `<circle cx="200" cy="190" r="${64 + i * 34}" fill="none" stroke="${full ? '#f59e0b' : '#cbd5e1'}" stroke-width="${full ? 3.2 : 2}" stroke-dasharray="${full ? 'none' : '5 4'}" class="${full ? 'halo-on' : ''}"/>`;
+    }
+    if (stable) s += `<text x="200" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">✨ বাইরের স্তর ভর্তি (স্থিতিশীল!)</text>`;
+    for (let n = 0; n < E; n++) {
+      const q = slot(n);
+      s += `<g class="tap" data-act="remove"><circle cx="${q.x}" cy="${q.y}" r="18" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="10.5" fill="url(#eB)" stroke="#fff" stroke-width="1.8"/><text x="${q.x}" y="${q.y + 4}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">−</text></g>`;
+    }
+    if (E < 20) {
+      const q = slot(E);
+      s += `<g class="tap" data-act="add"><circle cx="${q.x}" cy="${q.y}" r="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/><text x="${q.x}" y="${q.y + 6}" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">+</text></g>`;
+    }
+    s += `<g class="tap" data-act="core"><circle cx="200" cy="190" r="42" fill="url(#nucB)" stroke="#fff" stroke-width="3"/><text x="200" y="186" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">${P} p⁺</text><text x="200" y="208" text-anchor="middle" font-size="14" fill="#fee2e2">${neutrons[P - 1]} n⁰</text></g>`;
+    $('atom').innerHTML = s;
+  }
+
+  function render() {
+    const q = P - E, [bn, sym] = names[P - 1];
+    drawAtom(); drawPips();
+    $('pv').textContent = BN(P); $('ev').textContent = BN(E); $('pr').value = P;
+    $('name').textContent = `${sym}${sup(q)} — ${bn} ${q === 0 ? 'পরমাণু' : 'আয়ন'}`;
+    $('calc').innerHTML = `চার্জ = <b class="red">${BN(P)}</b> − <b class="blue">${BN(E)}</b> = <b>${q > 0 ? '+' : q < 0 ? '−' : ''}${BN(Math.abs(q))}</b> &nbsp;|&nbsp; স্তর: ${shells(E).map(BN).join(', ') || '০'}`;
+    const pin = $('tugPin');
+    pin.style.left = (50 + L.clamp(-q * 11, -44, 44)) + '%';
+    pin.style.background = q === 0 ? '#16a34a' : q > 0 ? '#dc2626' : '#2563eb';
+    $('tugStatus').textContent = q === 0 ? '⚖️ নিরপেক্ষ (০)' : q > 0 ? `➕ ক্যাটায়ন (+${BN(q)})` : `➖ অ্যানায়ন (−${BN(Math.abs(q))})`;
+    $('tugStatus').style.color = q === 0 ? '#15803d' : q > 0 ? '#dc2626' : '#2563eb';
+    let msg = q === 0 ? '⚖️ প্রোটন আর ইলেকট্রন সমান — তাই এটি <b>নিরপেক্ষ পরমাণু</b>।'
+      : (q > 0 ? `🔴 ইলেকট্রন ${BN(q)}টি কম, তাই <b>ধনাত্মক আয়ন (ক্যাটায়ন)</b>।` : `🔵 ইলেকট্রন ${BN(Math.abs(q))}টি বেশি, তাই <b>ঋণাত্মক আয়ন (অ্যানায়ন)</b>।`);
+    if (q !== 0 && !(usual[P] || []).includes(q)) msg += '<br><small>💡 তথ্য: বাস্তবে এই চার্জের আয়নটি সাধারণত তৈরি হয় না।</small>';
+    L.say($('hint'), msg, q === 0 ? 'info' : 'box');
+    const m = missions[done];
+    if (m && P === m.p && E === m.e) {
+      done++; drawPips(); L.good();
+      if (done < missions.length) L.say($('mission'), `✅ একদম ঠিক হয়েছে!<br>🎯 <b>মিশন ${BN(done + 1)}/${BN(missions.length)}:</b> ${missions[done].t}`, 'good');
+      else { L.say($('mission'), '🏆 সব ৫টি মিশন জয় করেছ! আয়ন বানাতে শুধু <b>ইলেকট্রন</b> বদলায়, প্রোটন নয়!', 'good'); L.win('builder', 'পরমাণু ল্যাব চ্যাম্পিয়ন!'); }
+    }
+  }
+
+  $('atom').onclick = ev => {
+    const g = ev.target.closest('[data-act]'); if (!g) return;
+    if (g.dataset.act === 'core') { L.pop(); L.say($('hint'), `কেন্দ্রে আছে <b class="red">${BN(P)}টি প্রোটন</b>। প্রোটন সংখ্যা বদলালে মৌলটাই বদলে যায়!`, 'warn'); return; }
+    E = L.clamp(E + (g.dataset.act === 'add' ? 1 : -1), 0, 20); L.pop(); render();
+  };
+  const setP = v => { P = L.clamp(v, 1, 20); L.pop(); render(); };
+  $('pr').oninput = e => { P = +e.target.value; render(); };
+  $('pm').onclick = () => setP(P - 1); $('pp').onclick = () => setP(P + 1);
+  $('em').onclick = () => { E = Math.max(0, E - 1); L.pop(); render(); };
+  $('ep').onclick = () => { E = Math.min(20, E + 1); L.pop(); render(); };
+  document.querySelectorAll('.q-el').forEach(b => b.onclick = () => { P = +b.dataset.qp; E = P; L.pop(); render(); });
+  L.say($('mission'), `🎯 <b>মিশন ১/${BN(missions.length)}:</b> ${missions[0].t}`, 'warn');
+  render();
+})();
+
+/* ---- 4. Choreographed Magnetic Na + Cl -> NaCl (powered by M) ---- */
+(() => {
+  const CY = 166, NA_X = 112, CL_X = 328, R_OUT = 70, R_MID = 50, R_IN = 32;
+  const START = { x: NA_X + R_OUT, y: CY }, END = { x: CL_X - R_OUT, y: CY };
+  let given = false, busy = false, slowMo = false;
+  const svg = $('pair'), ch = M.choreo(() => slowMo);
+
+  function buildPair() {
+    const ringDots = (cx, r, count, list) => {
+      let s = `<circle cx="${cx}" cy="${CY}" r="${r}" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+      (list || [...Array(count).keys()]).forEach(k => {
+        const a = 2 * Math.PI * k / count;
+        s += `<circle cx="${cx + r * Math.cos(a)}" cy="${CY + r * Math.sin(a)}" r="5.5" fill="#2563eb"/>`;
+      });
+      return s;
+    };
+    const naSvg = `<g id="naGrp" style="transform:translate(0,0)">
+      <circle id="naOuter" cx="${NA_X}" cy="${CY}" r="${R_OUT}" fill="none" stroke="#f97316" stroke-width="2.2" stroke-dasharray="5 4" style="transform-origin:${NA_X}px ${CY}px;transition:opacity .65s, transform .65s"/>
+      <circle id="naAura" cx="${NA_X}" cy="${CY}" r="${R_MID}" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="0" style="transition:opacity .5s"/>
+      ${ringDots(NA_X, R_IN, 2)}${ringDots(NA_X, R_MID, 8)}
+      <g class="tap" data-atom="na" id="naCore" style="transform-origin:${NA_X}px ${CY}px"><circle cx="${NA_X}" cy="${CY}" r="23" fill="#fbbf24" stroke="#d97706" stroke-width="2.2"/><text id="naTxt" x="${NA_X}" y="${CY + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f">Na</text></g>
+      <g id="naPlusBadge" opacity="0" style="transition:opacity .45s, transform .45s;transform:translateY(8px)"><rect x="${NA_X - 38}" y="52" width="76" height="22" rx="11" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><text x="${NA_X}" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">ক্যাটায়ন (+)</text></g>
+      <text id="naSub" x="${NA_X}" y="274" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">সোডিয়াম (২, ৮, ১)</text>
+    </g>`;
+    const clSvg = `<g id="clGrp" style="transform:translate(0,0)">
+      <circle id="clAura" cx="${CL_X}" cy="${CY}" r="${R_OUT}" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="0" style="transition:opacity .5s"/>
+      ${ringDots(CL_X, R_IN, 2)}${ringDots(CL_X, R_MID, 8)}${ringDots(CL_X, R_OUT, 8, [0, 1, 2, 3, 5, 6, 7])}
+      <circle id="targetSlot" cx="${END.x}" cy="${END.y}" r="11" fill="#fff" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="3 2" class="glow" style="transform-origin:${END.x}px ${END.y}px;transition:transform .25s, stroke .25s, opacity .3s"/>
+      <g id="clCaptured" opacity="0" style="transform-origin:${END.x}px ${END.y}px"><circle cx="${END.x}" cy="${END.y}" r="8.5" fill="#2563eb" stroke="#f59e0b" stroke-width="2.5"/><text x="${END.x}" y="${END.y + 4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">−</text></g>
+      <g class="tap" data-atom="cl" id="clCore" style="transform-origin:${CL_X}px ${CY}px"><circle cx="${CL_X}" cy="${CY}" r="23" fill="#4ade80" stroke="#16a34a" stroke-width="2.2"/><text id="clTxt" x="${CL_X}" y="${CY + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Cl</text></g>
+      <g id="clMinusBadge" opacity="0" style="transition:opacity .45s, transform .45s;transform:translateY(8px)"><rect x="${CL_X - 38}" y="52" width="76" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="${CL_X}" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">অ্যানায়ন (−)</text></g>
+      <text id="clSub" x="${CL_X}" y="274" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">ক্লোরিন (২, ৮, ৭)</text>
+    </g>`;
+    svg.innerHTML = `<g id="bondBanner" opacity="0" style="transition:opacity .55s, transform .55s;transform:translateY(-8px)"><rect x="66" y="10" width="308" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/><text x="220" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">✨ বিপরীত চার্জের আকর্ষণ → NaCl (খাবার লবণ)! ✨</text></g>
+      <path id="guideArc" d="M ${START.x} ${START.y - 14} Q 220 108 ${END.x - 4} ${END.y - 16}" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-dasharray="5 5" class="flow-dash" style="transition:opacity .35s"/>
+      <g id="magnetWaves" opacity="0" style="transition:opacity .45s">
+        <line x1="194" y1="${CY - 14}" x2="218" y2="${CY - 14}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" class="flow-dash"/>
+        <line x1="194" y1="${CY}" x2="218" y2="${CY}" stroke="#ec4899" stroke-width="3" stroke-dasharray="4 4" class="flow-dash"/>
+        <line x1="194" y1="${CY + 14}" x2="218" y2="${CY + 14}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" class="flow-dash"/>
+        <text x="206" y="${CY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#db2777">+ ⚡ −</text>
+      </g>
+      ${naSvg}${clSvg}<g id="trailLayer"></g>
+      <g id="mover" style="transform:translate(${START.x}px,${START.y}px)"><circle r="24" fill="transparent"/><circle r="13" fill="#60a5fa" opacity="0.25" class="glow"/><circle r="9" fill="#2563eb" stroke="#e11d48" stroke-width="2.8"/><text y="4" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">−</text></g>`;
+  }
+  buildPair();
+
+  const mover = $('mover');
+  const moveTo = (x, y) => { mover.style.transform = `translate(${x}px,${y}px)`; };
+  const setPhase = (txt, isDone = false) => { const p = $('pairPhase'); p.textContent = txt; p.classList.toggle('done', isDone); };
+
+  function resetPair() {
+    ch.clear(); given = false; busy = false;
+    $('trailLayer').innerHTML = ''; mover.style.opacity = '1'; mover.style.pointerEvents = '';
+    moveTo(START.x, START.y); $('guideArc').style.opacity = '1';
+    $('naGrp').style.transform = 'translate(0,0)'; $('clGrp').style.transform = 'translate(0,0)';
+    $('naOuter').style.opacity = '1'; $('naOuter').style.transform = 'scale(1)';
+    $('naAura').setAttribute('opacity', '0'); $('naAura').classList.remove('halo-on');
+    $('clAura').setAttribute('opacity', '0'); $('clAura').classList.remove('halo-on');
+    $('targetSlot').setAttribute('opacity', '1'); $('targetSlot').style.transform = 'scale(1)';
+    $('clCaptured').setAttribute('opacity', '0');
+    $('naPlusBadge').setAttribute('opacity', '0'); $('naPlusBadge').style.transform = 'translateY(8px)';
+    $('clMinusBadge').setAttribute('opacity', '0'); $('clMinusBadge').style.transform = 'translateY(8px)';
+    $('magnetWaves').setAttribute('opacity', '0');
+    $('bondBanner').setAttribute('opacity', '0'); $('bondBanner').style.transform = 'translateY(-8px)';
+    $('naTxt').textContent = 'Na'; $('clTxt').textContent = 'Cl';
+    $('naSub').textContent = 'সোডিয়াম (২, ৮, ১)'; $('naSub').setAttribute('fill', '#475569');
+    $('clSub').textContent = 'ক্লোরিন (২, ৮, ৭)'; $('clSub').setAttribute('fill', '#475569');
+    $('giveBtn').textContent = '⚡ ইলেকট্রনটি দিয়ে দাও'; $('giveBtn').disabled = false;
+    $('giveNote').hidden = true;
+    setPhase('ধাপ ১: সোডিয়ামের বাইরের ইলেকট্রনটি ক্লোরিনে পাঠাও', false);
+  }
+
+  function runChoreography(fromX = START.x, fromY = START.y) {
+    if (busy || given) return;
+    busy = true; $('giveBtn').disabled = true; $('guideArc').style.opacity = '0';
+    setPhase('১ / ৩ · নীল ইলেকট্রন উড়ে ক্লোরিনে যাচ্ছে...', false);
+    L.tone([440, 587], 'sine', 0.08, 0.08);
+    ch.track(M.flyArc(mover, { x: fromX, y: fromY }, END, {
+      duration: 760, arc: 62, trail: $('trailLayer'), slow: slowMo,
+      onDone() {
+        mover.style.opacity = '0'; mover.style.pointerEvents = 'none';
+        $('targetSlot').setAttribute('opacity', '0');
+        $('clCaptured').setAttribute('opacity', '1');
+        M.pulse($('clCaptured'), 1.35, 300);
+        M.burst($('trailLayer'), END.x, END.y, { count: 8, dist: 22 });
+        L.tone([659, 880], 'triangle', 0.08, 0.1);
+        ch.at(280, () => {
+          setPhase('২ / ৩ · দুজনেরই অষ্টক পূর্ণ! তৈরি হলো Na⁺ ও Cl⁻ আয়ন ✨', false);
+          $('naOuter').style.opacity = '0'; $('naOuter').style.transform = 'scale(1.18)';
+          $('naAura').setAttribute('opacity', '1'); $('naAura').classList.add('halo-on');
+          $('clAura').setAttribute('opacity', '1'); $('clAura').classList.add('halo-on');
+          $('naTxt').textContent = 'Na⁺'; $('clTxt').textContent = 'Cl⁻';
+          M.pulse($('naCore'), 1.18, 340); M.pulse($('clCore'), 1.18, 340);
+          $('naPlusBadge').setAttribute('opacity', '1'); $('naPlusBadge').style.transform = 'translateY(0)';
+          $('clMinusBadge').setAttribute('opacity', '1'); $('clMinusBadge').style.transform = 'translateY(0)';
+          $('naSub').textContent = 'Na⁺ আয়ন (২, ৮ · পূর্ণ ✨)'; $('naSub').setAttribute('fill', '#b91c1c');
+          $('clSub').textContent = 'Cl⁻ আয়ন (২, ৮, ৮ · পূর্ণ ✨)'; $('clSub').setAttribute('fill', '#1d4ed8');
+          L.good();
+        });
+        ch.at(1150, () => {
+          setPhase('৩ / ৩ · বিপরীত চার্জ (+) ও (−) চুম্বকের মতো টানছে! 🧲', false);
+          $('naGrp').style.transform = 'translate(26px,0)';
+          $('clGrp').style.transform = 'translate(-26px,0)';
+          $('magnetWaves').setAttribute('opacity', '1');
+          L.tone([523, 659, 784], 'sine', 0.08, 0.09);
+        });
+        ch.at(1950, () => {
+          given = true; busy = false;
+          $('bondBanner').setAttribute('opacity', '1'); $('bondBanner').style.transform = 'translateY(0)';
+          $('giveBtn').textContent = '↺ আবার দেখো'; $('giveBtn').disabled = false;
+          $('giveNote').hidden = false;
+          setPhase('🧂 সম্পন্ন! তৈরি হলো NaCl (খাবার লবণ)!', true);
+          L.win('nacl', 'খাবার লবণ (NaCl) তৈরি!');
+        });
+      }
+    }));
+  }
+
+  $('giveBtn').onclick = () => { L.pop(); if (given) resetPair(); else runChoreography(); };
+  $('slowBtn').onclick = () => { slowMo = !slowMo; $('slowBtn').textContent = slowMo ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ'; $('slowBtn').classList.toggle('on', slowMo); L.pop(); };
+  svg.addEventListener('click', ev => {
+    const g = ev.target.closest('[data-atom]'); if (!g) return; L.pop();
+    const isNa = g.dataset.atom === 'na';
+    L.say($('atomInfo'), isNa
+      ? `<b>সোডিয়াম (${given ? 'Na⁺' : 'Na'}):</b> প্রোটন ১১টি, ইলেকট্রন ${given ? '১০টি (২, ৮ — পূর্ণ!)' : '১১টি (২, ৮, ১)'} · চার্জ <b>${given ? '+১' : '০'}</b>`
+      : `<b>ক্লোরিন (${given ? 'Cl⁻' : 'Cl'}):</b> প্রোটন ১৭টি, ইলেকট্রন ${given ? '১৮টি (২, ৮, ৮ — পূর্ণ!)' : '১৭টি (২, ৮, ৭)'} · চার্জ <b>${given ? '−১' : '০'}</b>`, 'info');
   });
-  d.appendChild(info);
-  $('quiz').appendChild(d);
+
+  let dragFrom = null;
+  const pt = ev => L.svgPt(svg, ev);
+  mover.onpointerdown = ev => { if (busy || given) return; dragFrom = pt(ev); mover.setPointerCapture(ev.pointerId); mover.classList.add('drag'); $('guideArc').style.opacity = '0.35'; };
+  mover.onpointermove = ev => {
+    if (!dragFrom) return;
+    const q = pt(ev); moveTo(q.x, q.y);
+    const near = Math.hypot(q.x - END.x, q.y - END.y) < 65;
+    $('targetSlot').style.transform = near ? 'scale(1.42)' : 'scale(1)';
+    $('targetSlot').setAttribute('stroke', near ? '#f59e0b' : '#e11d48');
+  };
+  mover.onpointerup = ev => {
+    if (!dragFrom) return;
+    const q = pt(ev), tap = Math.hypot(q.x - dragFrom.x, q.y - dragFrom.y) < 7;
+    dragFrom = null; mover.classList.remove('drag');
+    $('targetSlot').style.transform = 'scale(1)'; $('targetSlot').setAttribute('stroke', '#e11d48');
+    if (tap) runChoreography(START.x, START.y);
+    else if (q.x > 210) runChoreography(q.x, q.y);
+    else { L.bad(); $('guideArc').style.opacity = '1'; ch.track(M.flyArc(mover, q, START, { duration: 360, arc: 28 })); }
+  };
+  mover.onpointercancel = () => { dragFrom = null; mover.classList.remove('drag'); moveTo(START.x, START.y); };
+})();
+
+/* ---- 5. Cation vs Anion Sorter ---- */
+L.sort($('ionSort'), {
+  key: 'sort', starLabel: 'আয়ন বিশেষজ্ঞ!',
+  buckets: [
+    ['cat', '➕ ক্যাটায়ন (ধনাত্মক)<br><small>ইলেকট্রন হারিয়েছে</small>', '#dc2626'],
+    ['an', '➖ অ্যানায়ন (ঋণাত্মক)<br><small>ইলেকট্রন পেয়েছে</small>', '#2563eb']
+  ],
+  items: [
+    ['Na^+', 'cat', 'Na^+ এ ধনাত্মক (+) চার্জ → ক্যাটায়ন!', 'মাথায় (+) চিহ্ন আছে, মানে ইলেকট্রন কম।'],
+    ['Al^3+', 'cat', 'Al^3+ বক্সাইট থেকে অ্যালুমিনিয়াম নিষ্কাশনে পাবে!', 'মাথায় ৩+ মানে ৩টি ইলেকট্রন ছেড়েছে।'],
+    ['Fe^3+', 'cat', 'লোহায় মরিচা ধরলে Fe^3+ আয়ন তৈরি হয়।', 'মাথায় (+) চিহ্ন → ক্যাটায়ন।'],
+    ['Cu^2+', 'cat', 'তুঁতের নীল দ্রবণে থাকে Cu^2+ ক্যাটায়ন।', 'ধাতব আয়নগুলো সাধারণত (+) ক্যাটায়ন হয়।'],
+    ['Zn^2+', 'cat', 'জিংক দুটি ইলেকট্রন হারিয়ে Zn^2+ হয়।', '(+) চার্জ মানেই ক্যাটায়ন।'],
+    ['Cl^-', 'an', 'ক্লোরিন ১টি ইলেকট্রন নিয়ে Cl^- অ্যানায়ন হয়।', 'মাথায় (−) চিহ্ন → অ্যানায়ন।'],
+    ['O^2-', 'an', 'অক্সাইড (O^2-) অ্যানায়ন সব ধাতব অক্সাইডে থাকে!', 'মাথায় ২− মানে ২টি ইলেকট্রন পেয়েছে।'],
+    ['S^2-', 'an', 'সালফাইড (S^2-) অ্যানায়ন (যেমন ZnS, PbS আকরিকে)।', 'মাথায় (−) চিহ্ন আছে!'],
+    ['CO3^2-', 'an', 'কার্বনেট (CO3^2-) দলবদ্ধ অ্যানায়ন (চুনাপাথর CaCO3)।', 'পুরো দলটার চার্জ ২−।'],
+    ['SO4^2-', 'an', 'সালফেট (SO4^2-) দলবদ্ধ অ্যানায়ন (সালফিউরিক এসিড)।', 'মাথায় ২− → অ্যানায়ন।']
+  ]
 });
 
-$('show').onclick = ()=>$('model').hidden = false;
-
-drawCut(); render(); showPage(0);
+/* ---- 6. Smart Quiz ---- */
+L.quiz($('quiz'), [
+  ['পরমাণুর কেন্দ্রে (নিউক্লিয়াসে) কোন দুটি কণা থাকে?', ['প্রোটন ও নিউট্রন', 'প্রোটন ও ইলেকট্রন', 'শুধু ইলেকট্রন'], 'ঠিক! কেন্দ্রে থাকে প্রোটন (+) ও নিউট্রন (০); ইলেকট্রন (−) বাইরে ঘোরে।', 'ইলেকট্রন কিন্তু বাইরের কক্ষপথে ঘোরে! তাহলে কেন্দ্রে কারা থাকল?'],
+  ['ইলেকট্রনের চার্জ কী?', ['ঋণাত্মক (−)', 'ধনাত্মক (+)', 'কোনো চার্জ নেই (০)'], 'ঠিক! ইলেকট্রন (−), প্রোটন (+), আর নিউট্রনের কোনো চার্জ নেই।', 'পাতা ২-এর নীল কণাগুলোর গায়ে কোন চিহ্ন লেখা ছিল মনে করো!'],
+  ['একটি সাধারণ পরমাণুর মোট চার্জ শূন্য কেন?', ['প্রোটন ও ইলেকট্রনের সংখ্যা সমান বলে', 'নিউট্রন অনেক বেশি বলে', 'ভেতরে কোনো চার্জ নেই বলে'], 'সমান সংখ্যক (+) আর (−) একে অপরকে কাটাকাটি করে, তাই মোট চার্জ ০।', 'যতটি (+) আছে, ঠিক ততটি (−) থাকলে যোগফল কত হয়?'],
+  ['সোডিয়াম (Na) ১টি ইলেকট্রন ছেড়ে দিলে কী হয়?', ['Na^+', 'Na^-', 'Mg'], '১টি ঋণাত্মক ইলেকট্রন চলে যাওয়ায় +১ চার্জ হয় (Na^+)। প্রোটন বদলায়নি, তাই মৌল সোডিয়ামই থাকে!', 'ইলেকট্রন (−) কমে গেলে ধনাত্মক (+) প্রোটন বেশি হয়ে যাবে, আর মৌলের নাম বদলাবে না।'],
+  ['নিচের কোনটি অ্যানায়ন (ঋণাত্মক আয়ন)?', ['O^2-', 'Al^3+', 'Fe^2+'], 'অ্যানায়ন মানে ঋণাত্মক (−) চার্জযুক্ত আয়ন — এখানে O^2-!', 'অ্যানায়নের মাথায় ঋণাত্মক (−) চিহ্ন থাকে। কোনটির মাথায় (−) আছে?'],
+  ['Al^3+ আয়নে ইলেকট্রন কয়টি? (অ্যালুমিনিয়ামের প্রোটন ১৩টি)', ['১০টি', '১৩টি', '১৬টি'], 'দারুণ! +৩ মানে প্রোটনের চেয়ে ৩টি ইলেকট্রন কম: ১৩ − ৩ = ১০টি।', '+৩ চার্জ পেতে হলে ১৩টি ইলেকট্রন থেকে ৩টি ইলেকট্রন ছেড়ে দিতে হবে!']
+], 'quiz', 'পাঠ ১ কুইজ চ্যাম্পিয়ন!');
 </script>
 </body>
 </html>

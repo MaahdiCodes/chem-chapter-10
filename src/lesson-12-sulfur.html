@@ -28,7 +28,7 @@
 <section>
   <h2>প্রেশার কুকারের রহস্য 🍲</h2>
   <p>চাপ বাড়ালে পানির <b>স্ফুটনাঙ্ক বাড়ে</b>! দুটো স্লাইডার নিয়ে খেলো। লক্ষ্য: পানিকে <b>তরল</b> রেখেই <b>150°C-এর বেশি</b> গরম করো।</p>
-  <svg id="pot" viewBox="0 0 360 220" aria-label="চাপ ও স্ফুটনাঙ্ক"></svg>
+  <div class="lab-stage"><svg id="pot" viewBox="0 0 360 220" aria-label="চাপ ও স্ফুটনাঙ্ক"></svg></div>
   <div class="sl"><span>⏱️ চাপ</span><input type="range" id="pr" min="0" max="7" step="1" value="0" aria-label="চাপ"><span id="prV"></span></div>
   <div class="sl"><span>🔥 তাপ</span><input type="range" id="ht" min="20" max="380" step="5" value="20" aria-label="তাপ"><span id="htV"></span></div>
   <div class="box" id="potOut"></div>
@@ -39,7 +39,7 @@
 <section>
   <h2>ফ্রাশ পদ্ধতি: সালফার তোলো ⛏️💛</h2>
   <p>খনিতে ঢোকানো হয় <b>তিনটি এককেন্দ্রিক পাইপ</b> (একটার ভেতরে আরেকটা), যাকে বলে <b>ফ্রাশ পাইপ</b>। ঠিক ক্রমে বোতাম চাপো:</p>
-  <svg id="frasch" viewBox="0 0 360 300" aria-label="ফ্রাশ পাইপ"></svg>
+  <div class="lab-stage"><svg id="frasch" viewBox="0 0 360 300" aria-label="ফ্রাশ পাইপ"></svg></div>
   <div class="opts" id="frBtns"></div>
   <div class="box" id="frOut">পাইপে চাপ দিলে কোনটা কী জানা যাবে।</div>
   <h3>সালফারের ব্যবহার</h3>
@@ -53,7 +53,7 @@
 <section>
   <h2>সালফার ডাই-অক্সাইড: বিষাক্ত গ্যাস ☠️</h2>
   <p>কয়লা বা পেট্রোলিয়ামে সালফার থাকলে, পোড়ালে তৈরি হয় তীব্র ঝাঁঝালো SO2। ধাপে ধাপে দেখো কী হয়:</p>
-  <svg id="acid" viewBox="0 0 360 190" aria-label="এসিড বৃষ্টি"></svg>
+  <div class="lab-stage"><svg id="acid" viewBox="0 0 360 190" aria-label="এসিড বৃষ্টি"></svg></div>
   <div id="acidSteps"></div>
   <div class="flip"><div class="front">💭 বইয়ের দলগত কাজ: কপার নিষ্কাশনে উপজাত SO2 বের হয়। কী করা উচিত?</div><div class="back">আকাশে ছাড়লে এসিড বৃষ্টি হবে। তার বদলে SO2 ধরে <b>স্পর্শ পদ্ধতিতে সালফিউরিক এসিড</b> বানানো যায় (পরের পাতা)। এতে দূষণ কমে, আবার দামি পণ্যও পাওয়া যায়!</div></div>
 </section>
@@ -61,7 +61,7 @@
 <section>
   <h2>স্পর্শ পদ্ধতি: এসিড কারখানা চালাও 🏭</h2>
   <p>সালফিউরিক এসিড সবচেয়ে বেশি ব্যবহৃত হয়, তাই একে বলে <b>"রাসায়নিক দ্রব্যের রাজা"</b> 👑। কারখানায় কঠিন সালফার থেকে বানানো হয় <b>স্পর্শ পদ্ধতিতে</b>।</p>
-  <svg id="plant" viewBox="0 0 360 210" aria-label="স্পর্শ পদ্ধতির কারখানা"></svg>
+  <div class="lab-stage"><svg id="plant" viewBox="0 0 360 210" aria-label="স্পর্শ পদ্ধতির কারখানা"></svg></div>
   <div id="plantCtl"></div>
   <div class="box" id="plantOut"></div>
 </section>
@@ -74,7 +74,7 @@
     <div class="flip"><div class="front">গাঢ় H2SO4</div><div class="back">পানি খুব কম। এসিড ধর্ম ছাড়াও <b>জারণ</b> ও <b>নিরুদন</b> ধর্ম আছে।</div></div>
   </div>
   <div class="opts" id="expBtns"></div>
-  <svg id="lab" viewBox="0 0 360 220" aria-label="পরীক্ষা নল"></svg>
+  <div class="lab-stage"><svg id="lab" viewBox="0 0 360 220" aria-label="পরীক্ষা নল"></svg></div>
   <div class="row"><button class="fill" id="doExp">▶ করো</button></div>
   <div class="box" id="labOut">একটি পরীক্ষা বাছো।</div>
   <div class="row" id="labGot"></div>
@@ -88,7 +88,7 @@
 <section>
   <h2>সাবধান! পানিতে এসিড ⚠️</h2>
   <p>গাঢ় এসিড আর পানি মেশালে <b>প্রচুর তাপ</b> তৈরি হয়। কোনটা কোনটাতে ঢালবে? দুটোই চেষ্টা করে দেখো (এখানে নিরাপদ!):</p>
-  <svg id="safe" viewBox="0 0 360 200" aria-label="এসিড ও পানি মেশানো"></svg>
+  <div class="lab-stage"><svg id="safe" viewBox="0 0 360 200" aria-label="এসিড ও পানি মেশানো"></svg></div>
   <div class="row"><button id="w2a">💧 ➜ 🧪 এসিডে পানি ঢালো</button><button id="a2w">🧪 ➜ 💧 পানিতে এসিড ঢালো (ধীরে)</button></div>
   <div class="box" id="safeOut">কোনটা ঠিক?</div>
 </section>
@@ -119,7 +119,7 @@
 
 </main>
 <script>
-L.init({ id: 'l12', title: 'পাঠ ১২: সালফার ও H₂SO₄', color: '#ca8a04', next: 'lesson-13-practice.html' });
+L.init({ id: 'l12', tag: 'অধ্যায় ১০ · পাঠ ১২', title: 'পাঠ ১২: সালফার ও H₂SO₄', color: '#ca8a04', next: 'lesson-13-practice.html' });
 const $ = L.$;
 const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
 

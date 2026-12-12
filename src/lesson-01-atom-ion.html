@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>পাঠ ১: পরমাণু ও আয়ন</title>
+<!--#common-->
+<style>
+  .part-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+  .p-badge { border-radius: 14px; padding: 8px 6px; text-align: center; font-weight: 700; font-size: 0.9rem; border: 2px solid var(--line); background: #fff; color: var(--muted); cursor: pointer; transition: all 0.2s; }
+  .p-badge.active { border-color: #f59e0b; box-shadow: 0 0 0 3px #fde68a; }
+  .p-badge.found { background: #ecfdf5; border-color: #34d399; color: #14532d; }
+  .part.hi .dot { stroke: #f59e0b; stroke-width: 4.5; filter: drop-shadow(0 0 6px #fbbf24); }
+
+  .mission-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .m-pip { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; background: var(--c-soft); color: var(--c); border: 2px solid var(--c-ring); transition: all 0.25s; }
+  .m-pip.cur { background: var(--c); color: #fff; border-color: var(--c-dark); transform: scale(1.12); }
+  .m-pip.ok { background: #16a34a; color: #fff; border-color: #15803d; }
+
+  .quick-els { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
+  .q-el { min-height: 36px; padding: 4px 12px; font-size: 0.88rem; border-radius: 12px; font-family: "Fredoka", "Noto Sans Bengali", sans-serif; }
+
+  .tug-wrap { background: #f8fafc; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px 12px; margin: 10px 0; }
+  .tug-labels { display: flex; justify-content: space-between; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+  .tug-track { height: 16px; border-radius: 99px; background: linear-gradient(90deg, #fecaca 0%, #f1f5f9 50%, #bfdbfe 100%); position: relative; border: 1px solid #cbd5e1; }
+  .tug-mid { position: absolute; left: 50%; top: -3px; bottom: -3px; width: 3px; background: #64748b; border-radius: 2px; transform: translateX(-50%); }
+  .tug-pin { position: absolute; top: 50%; width: 24px; height: 24px; border-radius: 50%; background: #16a34a; border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); transform: translate(-50%, -50%); transition: left 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s; }
+
+  .ctrl-card { display: grid; grid-template-columns: auto auto 1fr auto auto; align-items: center; gap: 8px; background: #faf9fd; border: 1.5px solid var(--line); border-radius: 16px; padding: 8px 12px; margin: 8px 0; }
+  .ctrl-card button { min-height: 38px; padding: 4px 12px; }
+  .ctrl-val { min-width: 32px; text-align: center; font-family: "Fredoka", sans-serif; font-size: 1.15rem; font-weight: 700; }
+
+  #mover { cursor: grab; touch-action: none; }
+  #mover.drag { cursor: grabbing; }
+  #naGrp, #clGrp { transition: transform 0.9s cubic-bezier(0.34, 1.35, 0.64, 1); }
+  .orbit-cw { animation: spinSlow 9s linear infinite; transform-origin: 190px 100px; }
+  .orbit-ccw { animation: spinRev 6s linear infinite; transform-origin: 190px 100px; }
+  .zoom-tag { position: absolute; top: 10px; right: 12px; background: #1e1b4b; color: #fde68a; font-family: "Fredoka", "Hind Siliguri", sans-serif; font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+</style>
+</head>
+<body>
+<main>
+
+<section>
+  <span class="step-badge">🔬 ধাপ ১ · পরমাণুর খোঁজে</span>
+  <h2>লোহাকে ভাঙতে ভাঙতে কোথায় পৌঁছাব?</h2>
+  <div class="coach">
+    <div class="coach-face">🧪</div>
+    <div class="coach-body">
+      ধরো তোমার হাতে এক টুকরা <b>লোহা</b>। ওটাকে অর্ধেক করলে, তারপর আবার অর্ধেক... শেষে সবচেয়ে ছোট কী পাবে? <b>আগে মনে মনে ভাবো</b>, তারপর নিচের কাঁচি চাপো!
+    </div>
+  </div>
+  <div class="lab-stage" id="cutStage" style="cursor:pointer">
+    <span class="zoom-tag" id="zoomTag">১× খালি চোখ</span>
+    <svg id="cutSvg" viewBox="0 0 380 200" aria-label="লোহার টুকরা ছোট করে পরমাণু দেখা"></svg>
+  </div>
+  <p class="big" id="cutText">এক টুকরা চকচকে লোহা</p>
+  <div class="row">
+    <button class="fill" id="cutBtn">✂️ অর্ধেক করো</button>
+    <button id="cutReset">↺ আবার শুরু</button>
+  </div>
+  <div class="box good" id="cutNote" hidden>
+    🎉 <b>অভিনন্দন! তুমি পরমাণু দেখে ফেলেছ!</b><br>
+    সবচেয়ে ছোট যে কণায় এখনো <b>লোহার পরিচয়</b> থাকে, তা হলো লোহার <b>পরমাণু (Atom)</b>। একটি পিনের মাথায় কোটি কোটি পরমাণু থাকে!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">⚛️ ধাপ ২ · পরমাণুর ভেতর</span>
+  <h2>পরমাণুর ভেতরে কী কী আছে?</h2>
+  <p>এটি একটি <b>হিলিয়াম (He)</b> পরমাণু। এর ভেতরে ৩ রকম ক্ষুদ্র কণা থাকে।</p>
+  <p class="tip">👆 ছবির লাল, ধূসর আর ঘুরতে থাকা নীল কণায় চাপ দিয়ে সবগুলো চিনে নাও</p>
+  <div class="lab-stage">
+    <svg id="helium" viewBox="0 0 320 230" aria-label="হিলিয়াম পরমাণু: কেন্দ্রে ২টি প্রোটন ও ২টি নিউট্রন, বাইরে ২টি ইলেকট্রন">
+      <defs>
+        <radialGradient id="pGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient>
+        <radialGradient id="nGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#d4d4d8"/><stop offset="100%" stop-color="#52525b"/></radialGradient>
+        <radialGradient id="eGrad" cx="35%" cy="30%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient>
+        <radialGradient id="coreGlow"><stop offset="0%" stop-color="#fecaca" stop-opacity="0.7"/><stop offset="100%" stop-color="#fecaca" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="160" cy="115" r="92" fill="none" stroke="#93c5fd" stroke-width="2.5" stroke-dasharray="6 5"/>
+      <circle cx="160" cy="115" r="48" fill="url(#coreGlow)"/>
+      <g class="part tap" data-part="p"><circle class="dot" cx="144" cy="100" r="19" fill="url(#pGrad)"/><text x="144" y="107" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">+</text></g>
+      <g class="part tap" data-part="n"><circle class="dot" cx="177" cy="100" r="19" fill="url(#nGrad)"/><text x="177" y="106" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">০</text></g>
+      <g class="part tap" data-part="n"><circle class="dot" cx="144" cy="132" r="19" fill="url(#nGrad)"/><text x="144" y="138" fill="#fff" text-anchor="middle" font-size="14" font-weight="700">০</text></g>
+      <g class="part tap" data-part="p"><circle class="dot" cx="177" cy="132" r="19" fill="url(#pGrad)"/><text x="177" y="139" fill="#fff" text-anchor="middle" font-size="21" font-weight="700">+</text></g>
+      <g class="part tap orbit" data-part="e"><circle r="24" fill="transparent"/><circle class="dot" r="13" fill="url(#eGrad)" stroke="#fff" stroke-width="2"/><text y="5" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">−</text></g>
+      <g class="part tap orbit" data-part="e"><circle r="24" fill="transparent"/><circle class="dot" r="13" fill="url(#eGrad)" stroke="#fff" stroke-width="2"/><text y="5" fill="#fff" text-anchor="middle" font-size="18" font-weight="700">−</text></g>
+    </svg>
+    <div class="row" style="margin-bottom:0">
+      <button id="spinBtn" style="min-height:36px;padding:4px 14px;font-size:0.88rem">⏸ ঘোরা থামাও</button>
+    </div>
+  </div>
+  <div class="part-badges">
+    <button class="p-badge" data-pick="p" id="bp">🔴 প্রোটন (+)</button>
+    <button class="p-badge" data-pick="n" id="bn">⚪ নিউট্রন (০)</button>
+    <button class="p-badge" data-pick="e" id="be">🔵 ইলেকট্রন (−)</button>
+  </div>
+  <div class="box info" id="partInfo">👆 উপরের ছবিতে বা বাটনে চাপ দিয়ে প্রতিটি কণার পরিচয় জানো!</div>
+  <div class="coach">
+    <div class="coach-face">💡</div>
+    <div class="coach-body">
+      <b>গোল্ডেন নিয়ম:</b> সাধারণ পরমাণুতে <span class="red">প্রোটন (+)</span> যতটি, <span class="blue">ইলেকট্রন (−)</span>ও ঠিক ততটি। তাই (+) আর (−) কাটাকাটি হয়ে মোট চার্জ <b>শূন্য</b> হয়!
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🛠️ ধাপ ৩ · পরমাণু ও আয়ন ল্যাব</span>
+  <h2>নিজে পরমাণু আর আয়ন বানাও!</h2>
+  <div class="mission-bar" id="mPips"></div>
+  <div class="box warn" id="mission"></div>
+  <p class="tip">👆 নীল ইলেকট্রনে চাপ দিলে সরে যাবে, <b>+</b> ঘরে চাপ দিলে নতুন ইলেকট্রন বসবে</p>
+  <div class="lab-stage" style="padding:8px">
+    <svg id="atom" viewBox="0 0 400 380" aria-label="তোমার বানানো পরমাণু"></svg>
+  </div>
+  <p class="huge" id="name" style="margin:4px 0 2px"></p>
+  <p style="text-align:center;margin:0;color:var(--muted)" id="calc"></p>
+  <div class="tug-wrap">
+    <div class="tug-labels">
+      <span class="red">➕ প্রোটন বেশি (ক্যাটায়ন)</span>
+      <span id="tugStatus" style="color:var(--good)">⚖️ নিরপেক্ষ (০)</span>
+      <span class="blue">ইলেকট্রন বেশি (অ্যানায়ন) ➖</span>
+    </div>
+    <div class="tug-track">
+      <div class="tug-mid"></div>
+      <div class="tug-pin" id="tugPin" style="left:50%"></div>
+    </div>
+  </div>
+  <div class="quick-els">
+    <span style="font-size:0.84rem;color:var(--muted);align-self:center">দ্রুত বেছে নাও:</span>
+    <button class="q-el" data-qp="1">H (১)</button>
+    <button class="q-el" data-qp="8">O (৮)</button>
+    <button class="q-el" data-qp="11">Na (১১)</button>
+    <button class="q-el" data-qp="13">Al (১৩)</button>
+    <button class="q-el" data-qp="17">Cl (১৭)</button>
+  </div>
+  <div class="ctrl-card">
+    <span class="red">প্রোটন (p⁺)</span>
+    <button id="pm" aria-label="প্রোটন কমাও">−</button>
+    <input type="range" id="pr" min="1" max="20" value="1" aria-label="প্রোটন সংখ্যা">
+    <button id="pp" aria-label="প্রোটন বাড়াও">+</button>
+    <span class="ctrl-val red" id="pv">১</span>
+  </div>
+  <div class="ctrl-card" style="grid-template-columns:auto 1fr 1fr auto">
+    <span class="blue">ইলেকট্রন (e⁻)</span>
+    <button id="em">− ১টি সরাও</button>
+    <button id="ep">+ ১টি দাও</button>
+    <span class="ctrl-val blue" id="ev">০</span>
+  </div>
+  <div class="box" id="hint"></div>
+</section>
+
+<section>
+  <span class="step-badge">🧲 ধাপ ৪ · ইলেকট্রন দেওয়া-নেওয়া</span>
+  <h2>পরমাণু ইলেকট্রন দেয় বা নেয় কেন?</h2>
+  <p>ইলেকট্রন কেন্দ্রের বাইরে কয়েকটি স্তরে (shell) থাকে। প্রতিটি পরমাণু চায় তার <b>সবচেয়ে বাইরের স্তর ভর্তি</b> থাকুক (প্রথম স্তরে ২টি, পরের স্তরে সাধারণত ৮টি — একে বলে <b>অষ্টক নিয়ম</b>)।</p>
+  <p><b>সোডিয়ামের (Na)</b> বাইরে একা আছে <b>১টি</b> ইলেকট্রন, আর <b>ক্লোরিনের (Cl)</b> বাইরে আছে <b>৭টি</b>। কী করলে দুজনেই খুশি হবে?</p>
+  <p class="tip">👆 লাল বর্ডার দেওয়া নীল ইলেকট্রনটি <b>টেনে</b> ক্লোরিনের ফাঁকা ঘরে নিয়ে যাও (অথবা নিচের বাটন চাপো)</p>
+  <div class="lab-stage" style="text-align:center">
+    <div class="stage-pill" id="pairPhase">ধাপ ১: সোডিয়ামের বাইরের ইলেকট্রনটি ক্লোরিনে পাঠাও</div>
+    <svg id="pair" viewBox="0 0 440 294" aria-label="সোডিয়াম থেকে ক্লোরিনে ইলেকট্রন যাওয়া"></svg>
+  </div>
+  <div class="row">
+    <button class="fill" id="giveBtn">⚡ ইলেকট্রনটি দিয়ে দাও</button>
+    <button id="slowBtn">🐢 ধীরগতিতে: বন্ধ</button>
+  </div>
+  <div class="box info" id="atomInfo" hidden></div>
+  <div class="box good" id="giveNote" hidden>
+    🧂 <b>চুম্বকের মতো জুড়ে গিয়ে তৈরি হলো খাবার লবণ (NaCl)!</b><br>
+    • সোডিয়াম ১টি ইলেকট্রন <b>হারাল</b> → প্রোটন বেশি → <b>Na^+</b> (ধনাত্মক আয়ন = <b>ক্যাটায়ন</b>)<br>
+    • ক্লোরিন ১টি ইলেকট্রন <b>পেল</b> → ইলেকট্রন বেশি → <b>Cl^-</b> (ঋণাত্মক আয়ন = <b>অ্যানায়ন</b>)<br>
+    • বিপরীত চার্জ (+) ও (−) একে অপরকে শক্ত করে টেনে ধরে!
+  </div>
+</section>
+
+<section>
+  <span class="step-badge">🎮 ধাপ ৫ · অধ্যায় ১০-এর আয়ন অনুশীলন</span>
+  <h2>খেলা: ক্যাটায়ন (+) নাকি অ্যানায়ন (−)?</h2>
+  <div class="coach">
+    <div class="coach-face">⚡</div>
+    <div class="coach-body">
+      অধ্যায় ১০-এ বারবার এই আয়নগুলোর সাথে দেখা হবে! মনে রাখো: <b>(+) মানে ক্যাটায়ন</b> (ইলেকট্রন হারিয়েছে), আর <b>(−) মানে অ্যানায়ন</b> (ইলেকট্রন পেয়েছে)।
+    </div>
+  </div>
+  <div id="ionSort"></div>
+</section>
+
+<section>
+  <span class="step-badge">✅ ধাপ ৬ · নিজেকে যাচাই করো</span>
+  <h2>দেখি কতটা পাকা হলে!</h2>
+  <p>ভুল হলে কোনো চিন্তা নেই — আমরা তোমাকে <b>ইঙ্গিত (Hint)</b> দেব, যাতে নিজে ভেবে সঠিক উত্তর বের করতে পারো!</p>
+  <div id="quiz"></div>
+</section>
+
+<section>
+  <span class="step-badge">👩‍🏫 ধাপ ৭ · এবার তুমি শিক্ষক</span>
+  <h2>বই না দেখে নিজে বুঝিয়ে বলো!</h2>
+  <p>নিচের দুটি প্রশ্ন আগে মনে মনে (বা জোরে) উত্তর দাও, তারপর কার্ড উল্টে মিলিয়ে দেখো:</p>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ১:</b> পরমাণু আর আয়নের মধ্যে আসল পার্থক্য কী?</div>
+    <div class="back">পরমাণুতে <b>প্রোটন ও ইলেকট্রন সমান</b>, তাই মোট চার্জ শূন্য। পরমাণু ইলেকট্রন হারালে (+) বা পেলে (−) চার্জযুক্ত হয় — তখন তাকে <b>আয়ন</b> বলে!</div>
+  </div>
+  <div class="flip">
+    <div class="front"><b>প্রশ্ন ২:</b> অ্যালুমিনিয়াম (Al) পরমাণু থেকে Al^3+ কীভাবে তৈরি হয়?</div>
+    <div class="back">Al-এ ১৩টি প্রোটন ও ১৩টি ইলেকট্রন থাকে। বাইরের স্তরের <b>৩টি ইলেকট্রন ছেড়ে দিলে</b> থাকে ১০টি ইলেকট্রন। তাই চার্জ হয় ১৩ − ১০ = <b>+৩ (Al^3+)</b>।</div>
+  </div>
+  <div class="coach">
+    <div class="coach-face">⛏️</div>
+    <div class="coach-body">
+      <b>অধ্যায় ১০-এ এটা কোথায় কাজে লাগবে?</b><br>
+      বক্সাইট থেকে অ্যালুমিনিয়াম বের করার সময় <b>Al^3+</b> আর <b>O^2-</b> আয়ন দুই দিকে ছুটে যায়! আর লোহায় মরিচা ধরার সময় <b>Fe</b> ইলেকট্রন হারিয়ে <b>Fe^3+</b> হয়। পরের পাঠে শিখবে এর নাম: <b>জারণ ও বিজারণ</b>!
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+L.init({ id: 'l1', tag: 'ভিত্তি পাঠ ১ / ৪', title: 'পাঠ ১: পরমাণু ও আয়ন', color: '#2563eb', maxStars: 6, next: 'lesson-02-redox.html' });
+const $ = L.$, BN = L.BN;
+
+/* ---- 1. Iron Microscope Slicer (animated cut + orbiting Fe atom) ---- */
+(() => {
+  const stages = [
+    { zoom: '১× খালি চোখ', label: 'এক টুকরা চকচকে লোহা', btn: '✂️ অর্ধেক করো' },
+    { zoom: '২× খালি চোখ', label: 'ছোট টুকরা লোহা', btn: '✂️ আরও অর্ধেক করো' },
+    { zoom: '২০× আতসি কাচ', label: 'বালুর দানার মতো লোহার কণা', btn: '🔬 অণুবীক্ষণ যন্ত্রে দেখো' },
+    { zoom: '১,০০০× মাইক্রোস্কোপ', label: 'সূক্ষ্ম লোহার ধূলিকণা', btn: '🔬 আরও জুম করো!' },
+    { zoom: '১ কোটি× ইলেকট্রন মাইক্রোস্কোপ', label: 'সারিবদ্ধ লোহার পরমাণুর সজ্জা (Lattice)', btn: '⚛️ একটি পরমাণুতে জুম করো!' },
+    { zoom: '১০ কোটি× পরমাণু স্তর', label: '⚛️ একটিমাত্র লোহার পরমাণু (Fe)!', btn: '✅ সবচেয়ে ছোট কণায় পৌঁছেছ!' }
+  ];
+  let step = 0, animating = false;
+
+  function drawCut() {
+    const svg = $('cutSvg'), s = stages[step];
+    $('zoomTag').textContent = s.zoom;
+    $('cutText').textContent = s.label;
+    $('cutBtn').textContent = s.btn;
+    $('cutBtn').disabled = step === stages.length - 1;
+    $('cutNote').hidden = step !== stages.length - 1;
+    let g = `<defs>
+      <linearGradient id="feBar" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#64748b"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+      <radialGradient id="feOrb" cx="35%" cy="30%"><stop offset="0%" stop-color="#fcd34d"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#7c2d12"/></radialGradient>
+      <radialGradient id="eMini" cx="35%" cy="30%"><stop offset="0%" stop-color="#93c5fd"/><stop offset="100%" stop-color="#2563eb"/></radialGradient>
+    </defs>`;
+    if (step === 0) {
+      g += `<g id="halfL" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M99 55 H190 V145 H99 A14 14 0 0 1 85 131 V69 A14 14 0 0 1 99 55 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/><text x="142" y="108" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">লোহা</text></g>
+            <g id="halfR" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M190 55 H281 A14 14 0 0 1 295 69 V131 A14 14 0 0 1 281 145 H190 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/><text x="238" y="108" text-anchor="middle" fill="#fff" font-size="20" font-weight="700">(Fe)</text></g>
+            <line x1="190" y1="36" x2="190" y2="164" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 5" class="flow-dash"/>
+            <text id="scis" x="190" y="30" text-anchor="middle" font-size="18" style="transition:transform .35s ease-in">✂️</text>`;
+    } else if (step === 1) {
+      g += `<g id="halfL" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M142 65 H190 V137 H142 A12 12 0 0 1 130 125 V77 A12 12 0 0 1 142 65 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/></g>
+            <g id="halfR" style="transition:transform .45s cubic-bezier(.34,1.3,.64,1),opacity .45s"><path d="M190 65 H238 A12 12 0 0 1 250 77 V125 A12 12 0 0 1 238 137 H190 Z" fill="url(#feBar)" stroke="#1e293b" stroke-width="2.5"/></g>
+            <text x="190" y="107" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" style="pointer-events:none">অর্ধেক টুকরা</text>
+            <line x1="190" y1="48" x2="190" y2="154" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="5 4" class="flow-dash"/>
+            <text id="scis" x="190" y="42" text-anchor="middle" font-size="16" style="transition:transform .35s ease-in">✂️</text>`;
+    } else if (step === 2) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="68" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/><rect x="160" y="76" width="60" height="48" rx="8" fill="url(#feBar)" stroke="#1e293b" stroke-width="2"/><text x="190" y="188" text-anchor="middle" fill="#64748b" font-size="13">আতসি কাচের নিচে ছোট টুকরা</text></g>`;
+    } else if (step === 3) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="76" fill="#0f172a" stroke="#475569" stroke-width="4"/>`;
+      [[165,82],[196,74],[216,96],[172,116],[202,122],[188,96]].forEach(([x, y]) => {
+        g += `<polygon points="${x},${y-9} ${x+10},${y-2} ${x+6},${y+9} ${x-7},${y+8} ${x-10},${y-3}" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1"/>`;
+      });
+      g += `<circle cx="188" cy="96" r="22" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 3" class="flow-dash"/></g>`;
+    } else if (step === 4) {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="82" fill="#0f172a" stroke="#6366f1" stroke-width="4"/>`;
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+        const x = 138 + c * 34 + (r % 2) * 14, y = 66 + r * 34, hl = r === 1 && c === 1;
+        g += `<circle cx="${x}" cy="${y}" r="13" fill="url(#feOrb)" stroke="${hl ? '#fde047' : '#fff4'}" stroke-width="${hl ? 3 : 1}" class="${hl ? 'glow' : ''}"/><text x="${x}" y="${y + 4}" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="700">Fe</text>`;
+      }
+      g += `</g>`;
+    } else {
+      g += `<g class="pop-in"><circle cx="190" cy="100" r="86" fill="#0f172a" stroke="#2563eb" stroke-width="4"/>
+            <g class="orbit-cw"><circle cx="190" cy="100" r="72" fill="none" stroke="#60a5fa" stroke-width="1.6" stroke-dasharray="5 4"/>
+              <circle cx="190" cy="28" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="262" cy="100" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="190" cy="172" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="118" cy="100" r="6" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+            </g>
+            <g class="orbit-ccw"><circle cx="190" cy="100" r="48" fill="none" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <circle cx="224" cy="66" r="5.5" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/><circle cx="156" cy="134" r="5.5" fill="url(#eMini)" stroke="#fff" stroke-width="1.2"/>
+            </g>
+            <circle cx="190" cy="100" r="24" fill="url(#feOrb)" stroke="#fde047" stroke-width="2.5" class="halo-on"/>
+            <text x="190" y="106" text-anchor="middle" fill="#fff" font-size="16" font-weight="700">Fe</text>
+            <text x="262" y="42" font-size="22">✨</text><text x="108" y="166" font-size="18">✨</text></g>`;
+    }
+    svg.innerHTML = g;
+  }
+
+  function advance() {
+    if (animating || step >= stages.length - 1) return;
+    if (step <= 1) {
+      animating = true; L.pop();
+      const scis = $('scis'), Lh = $('halfL'), Rh = $('halfR');
+      if (scis) scis.style.transform = 'translateY(120px)';
+      setTimeout(() => {
+        if (Lh) Lh.style.transform = 'translateX(-18px) rotate(-3deg)';
+        if (Rh) { Rh.style.transform = 'translateX(46px) rotate(6deg)'; Rh.style.opacity = '0'; }
+        L.tone([420, 560], 'triangle', 0.06, 0.08);
+      }, 220);
+      setTimeout(() => { step++; animating = false; drawCut(); }, 680);
+      return;
+    }
+    step++; L.pop(); drawCut();
+    if (step === stages.length - 1) L.win('cut', 'লোহার পরমাণু আবিষ্কার!');
+  }
+  $('cutBtn').onclick = advance;
+  $('cutStage').onclick = advance;
+  $('cutReset').onclick = () => { if (animating) return; step = 0; L.pop(); drawCut(); };
+  drawCut();
+})();
+
+/* ---- 2. Helium Explorer ---- */
+(() => {
+  const parts = {
+    p: '<b class="red">🔴 প্রোটন (Proton):</b> থাকে পরমাণুর কেন্দ্রে (নিউক্লিয়াসে)। চার্জ ধনাত্মক (<b>+১</b>)। প্রোটন সংখ্যা দিয়েই ঠিক হয় মৌলটি কী! হিলিয়ামে আছে <b>২টি</b>।',
+    n: '<b class="gray">⚪ নিউট্রন (Neutron):</b> থাকে কেন্দ্রে প্রোটনের সাথে। এর কোনো চার্জ নেই (<b>০</b>)। হিলিয়ামে আছে <b>২টি</b>।',
+    e: '<b class="blue">🔵 ইলেকট্রন (Electron):</b> কেন্দ্রের বাইরে কক্ষপথে বনবন করে ঘোরে। চার্জ ঋণাত্মক (<b>−১</b>)। বাইরে থাকে বলে রাসায়নিক বিক্রিয়ায় এটিই দেওয়া-নেওয়া হয়! হিলিয়ামে আছে <b>২টি</b>।'
+  };
+  const seen = new Set();
+  const nodes = [...document.querySelectorAll('#helium .part')];
+  const badges = { p: $('bp'), n: $('bn'), e: $('be') };
+  function inspect(k) {
+    nodes.forEach(x => x.classList.toggle('hi', x.dataset.part === k));
+    Object.entries(badges).forEach(([id, b]) => b.classList.toggle('active', id === k));
+    seen.add(k);
+    badges[k].classList.add('found');
+    if (!badges[k].textContent.includes('✅')) badges[k].textContent = '✅ ' + badges[k].textContent;
+    L.say($('partInfo'), parts[k], 'info'); L.pop();
+    if (seen.size === 3) L.win('parts', 'সব ৩টি কণা চিনেছ!');
+  }
+  nodes.forEach(g => g.onclick = () => inspect(g.dataset.part));
+  Object.entries(badges).forEach(([k, b]) => b.onclick = () => inspect(k));
+  let angle = Math.PI, spinning = true;
+  const orbit = [...document.querySelectorAll('#helium .orbit')];
+  function placeOrbit() {
+    orbit.forEach((g, i) => {
+      const a = angle + i * Math.PI;
+      g.setAttribute('transform', `translate(${160 + 92 * Math.cos(a)},${115 + 92 * Math.sin(a)})`);
+    });
+  }
+  function tick() { if (spinning) { angle += 0.011; placeOrbit(); } requestAnimationFrame(tick); }
+  $('spinBtn').onclick = () => { spinning = !spinning; $('spinBtn').textContent = spinning ? '⏸ ঘোরা থামাও' : '▶ আবার ঘোরাও'; L.pop(); };
+  placeOrbit(); tick();
+})();
+
+/* ---- 3. Bohr Atom & Ion Lab ---- */
+(() => {
+  const names = 'হাইড্রোজেন H,হিলিয়াম He,লিথিয়াম Li,বেরিলিয়াম Be,বোরন B,কার্বন C,নাইট্রোজেন N,অক্সিজেন O,ফ্লোরিন F,নিয়ন Ne,সোডিয়াম Na,ম্যাগনেসিয়াম Mg,অ্যালুমিনিয়াম Al,সিলিকন Si,ফসফরাস P,সালফার S,ক্লোরিন Cl,আর্গন Ar,পটাশিয়াম K,ক্যালসিয়াম Ca'.split(',').map(s => s.split(' '));
+  const neutrons = [0,2,4,5,6,6,7,8,10,10,12,12,14,14,16,16,18,22,20,20];
+  const usual = {1:[1,-1],3:[1],4:[2],7:[-3],8:[-2],9:[-1],11:[1],12:[2],13:[3],15:[-3],16:[-2],17:[-1],19:[1],20:[2]};
+  const missions = [
+    { t: 'একটি নিরপেক্ষ <b>হাইড্রোজেন (H) পরমাণু</b> বানাও (প্রোটন ১, ইলেকট্রন ১)।', p: 1, e: 1 },
+    { t: 'একটি <b>সোডিয়াম (Na) পরমাণু</b> বানাও (প্রোটন ১১, ইলেকট্রন ১১)।', p: 11, e: 11 },
+    { t: 'এবার সোডিয়াম থেকে ১টি ইলেকট্রন সরিয়ে <b>Na^+ আয়ন</b> বানাও!', p: 11, e: 10 },
+    { t: '<b>অক্সাইড আয়ন O^2-</b> বানাও (অক্সিজেনের প্রোটন ৮টি)।', p: 8, e: 10 },
+    { t: 'শেষ মিশন: <b>Al^3+ আয়ন</b> বানাও (অ্যালুমিনিয়ামের প্রোটন ১৩টি)!', p: 13, e: 10 }
+  ];
+  let P = 1, E = 0, done = 0;
+  const sup = q => q === 0 ? '' : (Math.abs(q) > 1 ? String(Math.abs(q)).split('').map(d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('') : '') + (q > 0 ? '⁺' : '⁻');
+  const shells = n => { const out = []; for (const cap of [2, 8, 8, 2]) { if (n <= 0) break; out.push(Math.min(cap, n)); n -= cap; } return out; };
+  const drawPips = () => { $('mPips').innerHTML = missions.map((_, i) => `<span class="m-pip ${i < done ? 'ok' : i === done ? 'cur' : ''}">${i < done ? '✓' : BN(i + 1)}</span>`).join(''); };
+
+  function drawAtom() {
+    const caps = [2, 8, 8, 2];
+    const slot = n => {
+      let i = 0; while (n >= caps[i]) { n -= caps[i]; i++; }
+      const r = 64 + i * 34, a = 2 * Math.PI * n / caps[i] - Math.PI / 2 + i * 0.28;
+      return { i, r, x: 200 + r * Math.cos(a), y: 190 + r * Math.sin(a) };
+    };
+    const sh = shells(E), stable = E === 2 || E === 10 || E === 18;
+    let s = `<defs><radialGradient id="nucB" cx="35%" cy="30%"><stop offset="0%" stop-color="#fca5a5"/><stop offset="100%" stop-color="#dc2626"/></radialGradient><radialGradient id="eB" cx="35%" cy="30%"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></radialGradient></defs>`;
+    const rings = shells(Math.min(20, E + 1)).length;
+    for (let i = 0; i < rings; i++) {
+      const full = stable && i === sh.length - 1;
+      s += `<circle cx="200" cy="190" r="${64 + i * 34}" fill="none" stroke="${full ? '#f59e0b' : '#cbd5e1'}" stroke-width="${full ? 3.2 : 2}" stroke-dasharray="${full ? 'none' : '5 4'}" class="${full ? 'halo-on' : ''}"/>`;
+    }
+    if (stable) s += `<text x="200" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">✨ বাইরের স্তর ভর্তি (স্থিতিশীল!)</text>`;
+    for (let n = 0; n < E; n++) {
+      const q = slot(n);
+      s += `<g class="tap" data-act="remove"><circle cx="${q.x}" cy="${q.y}" r="18" fill="transparent"/><circle cx="${q.x}" cy="${q.y}" r="10.5" fill="url(#eB)" stroke="#fff" stroke-width="1.8"/><text x="${q.x}" y="${q.y + 4}" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">−</text></g>`;
+    }
+    if (E < 20) {
+      const q = slot(E);
+      s += `<g class="tap" data-act="add"><circle cx="${q.x}" cy="${q.y}" r="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/><text x="${q.x}" y="${q.y + 6}" text-anchor="middle" font-size="19" font-weight="700" fill="#2563eb">+</text></g>`;
+    }
+    s += `<g class="tap" data-act="core"><circle cx="200" cy="190" r="42" fill="url(#nucB)" stroke="#fff" stroke-width="3"/><text x="200" y="186" text-anchor="middle" font-size="18" fill="#fff" font-weight="700">${P} p⁺</text><text x="200" y="208" text-anchor="middle" font-size="14" fill="#fee2e2">${neutrons[P - 1]} n⁰</text></g>`;
+    $('atom').innerHTML = s;
+  }
+
+  function render() {
+    const q = P - E, [bn, sym] = names[P - 1];
+    drawAtom(); drawPips();
+    $('pv').textContent = BN(P); $('ev').textContent = BN(E); $('pr').value = P;
+    $('name').textContent = `${sym}${sup(q)} — ${bn} ${q === 0 ? 'পরমাণু' : 'আয়ন'}`;
+    $('calc').innerHTML = `চার্জ = <b class="red">${BN(P)}</b> − <b class="blue">${BN(E)}</b> = <b>${q > 0 ? '+' : q < 0 ? '−' : ''}${BN(Math.abs(q))}</b> &nbsp;|&nbsp; স্তর: ${shells(E).map(BN).join(', ') || '০'}`;
+    const pin = $('tugPin');
+    pin.style.left = (50 + L.clamp(-q * 11, -44, 44)) + '%';
+    pin.style.background = q === 0 ? '#16a34a' : q > 0 ? '#dc2626' : '#2563eb';
+    $('tugStatus').textContent = q === 0 ? '⚖️ নিরপেক্ষ (০)' : q > 0 ? `➕ ক্যাটায়ন (+${BN(q)})` : `➖ অ্যানায়ন (−${BN(Math.abs(q))})`;
+    $('tugStatus').style.color = q === 0 ? '#15803d' : q > 0 ? '#dc2626' : '#2563eb';
+    let msg = q === 0 ? '⚖️ প্রোটন আর ইলেকট্রন সমান — তাই এটি <b>নিরপেক্ষ পরমাণু</b>।'
+      : (q > 0 ? `🔴 ইলেকট্রন ${BN(q)}টি কম, তাই <b>ধনাত্মক আয়ন (ক্যাটায়ন)</b>।` : `🔵 ইলেকট্রন ${BN(Math.abs(q))}টি বেশি, তাই <b>ঋণাত্মক আয়ন (অ্যানায়ন)</b>।`);
+    if (q !== 0 && !(usual[P] || []).includes(q)) msg += '<br><small>💡 তথ্য: বাস্তবে এই চার্জের আয়নটি সাধারণত তৈরি হয় না।</small>';
+    L.say($('hint'), msg, q === 0 ? 'info' : 'box');
+    const m = missions[done];
+    if (m && P === m.p && E === m.e) {
+      done++; drawPips(); L.good();
+      if (done < missions.length) L.say($('mission'), `✅ একদম ঠিক হয়েছে!<br>🎯 <b>মিশন ${BN(done + 1)}/${BN(missions.length)}:</b> ${missions[done].t}`, 'good');
+      else { L.say($('mission'), '🏆 সব ৫টি মিশন জয় করেছ! আয়ন বানাতে শুধু <b>ইলেকট্রন</b> বদলায়, প্রোটন নয়!', 'good'); L.win('builder', 'পরমাণু ল্যাব চ্যাম্পিয়ন!'); }
+    }
+  }
+
+  $('atom').onclick = ev => {
+    const g = ev.target.closest('[data-act]'); if (!g) return;
+    if (g.dataset.act === 'core') { L.pop(); L.say($('hint'), `কেন্দ্রে আছে <b class="red">${BN(P)}টি প্রোটন</b>। প্রোটন সংখ্যা বদলালে মৌলটাই বদলে যায়!`, 'warn'); return; }
+    E = L.clamp(E + (g.dataset.act === 'add' ? 1 : -1), 0, 20); L.pop(); render();
+  };
+  const setP = v => { P = L.clamp(v, 1, 20); L.pop(); render(); };
+  $('pr').oninput = e => { P = +e.target.value; render(); };
+  $('pm').onclick = () => setP(P - 1); $('pp').onclick = () => setP(P + 1);
+  $('em').onclick = () => { E = Math.max(0, E - 1); L.pop(); render(); };
+  $('ep').onclick = () => { E = Math.min(20, E + 1); L.pop(); render(); };
+  document.querySelectorAll('.q-el').forEach(b => b.onclick = () => { P = +b.dataset.qp; E = P; L.pop(); render(); });
+  L.say($('mission'), `🎯 <b>মিশন ১/${BN(missions.length)}:</b> ${missions[0].t}`, 'warn');
+  render();
+})();
+
+/* ---- 4. Choreographed Magnetic Na + Cl -> NaCl (powered by M) ---- */
+(() => {
+  const CY = 166, NA_X = 112, CL_X = 328, R_OUT = 70, R_MID = 50, R_IN = 32;
+  const START = { x: NA_X + R_OUT, y: CY }, END = { x: CL_X - R_OUT, y: CY };
+  let given = false, busy = false, slowMo = false;
+  const svg = $('pair'), ch = M.choreo(() => slowMo);
+
+  function buildPair() {
+    const ringDots = (cx, r, count, list) => {
+      let s = `<circle cx="${cx}" cy="${CY}" r="${r}" fill="none" stroke="#cbd5e1" stroke-width="1.8" stroke-dasharray="4 4"/>`;
+      (list || [...Array(count).keys()]).forEach(k => {
+        const a = 2 * Math.PI * k / count;
+        s += `<circle cx="${cx + r * Math.cos(a)}" cy="${CY + r * Math.sin(a)}" r="5.5" fill="#2563eb"/>`;
+      });
+      return s;
+    };
+    const naSvg = `<g id="naGrp" style="transform:translate(0,0)">
+      <circle id="naOuter" cx="${NA_X}" cy="${CY}" r="${R_OUT}" fill="none" stroke="#f97316" stroke-width="2.2" stroke-dasharray="5 4" style="transform-origin:${NA_X}px ${CY}px;transition:opacity .65s, transform .65s"/>
+      <circle id="naAura" cx="${NA_X}" cy="${CY}" r="${R_MID}" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="0" style="transition:opacity .5s"/>
+      ${ringDots(NA_X, R_IN, 2)}${ringDots(NA_X, R_MID, 8)}
+      <g class="tap" data-atom="na" id="naCore" style="transform-origin:${NA_X}px ${CY}px"><circle cx="${NA_X}" cy="${CY}" r="23" fill="#fbbf24" stroke="#d97706" stroke-width="2.2"/><text id="naTxt" x="${NA_X}" y="${CY + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#78350f">Na</text></g>
+      <g id="naPlusBadge" opacity="0" style="transition:opacity .45s, transform .45s;transform:translateY(8px)"><rect x="${NA_X - 38}" y="52" width="76" height="22" rx="11" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/><text x="${NA_X}" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">ক্যাটায়ন (+)</text></g>
+      <text id="naSub" x="${NA_X}" y="274" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">সোডিয়াম (২, ৮, ১)</text>
+    </g>`;
+    const clSvg = `<g id="clGrp" style="transform:translate(0,0)">
+      <circle id="clAura" cx="${CL_X}" cy="${CY}" r="${R_OUT}" fill="none" stroke="#f59e0b" stroke-width="3.5" opacity="0" style="transition:opacity .5s"/>
+      ${ringDots(CL_X, R_IN, 2)}${ringDots(CL_X, R_MID, 8)}${ringDots(CL_X, R_OUT, 8, [0, 1, 2, 3, 5, 6, 7])}
+      <circle id="targetSlot" cx="${END.x}" cy="${END.y}" r="11" fill="#fff" stroke="#e11d48" stroke-width="2.5" stroke-dasharray="3 2" class="glow" style="transform-origin:${END.x}px ${END.y}px;transition:transform .25s, stroke .25s, opacity .3s"/>
+      <g id="clCaptured" opacity="0" style="transform-origin:${END.x}px ${END.y}px"><circle cx="${END.x}" cy="${END.y}" r="8.5" fill="#2563eb" stroke="#f59e0b" stroke-width="2.5"/><text x="${END.x}" y="${END.y + 4}" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">−</text></g>
+      <g class="tap" data-atom="cl" id="clCore" style="transform-origin:${CL_X}px ${CY}px"><circle cx="${CL_X}" cy="${CY}" r="23" fill="#4ade80" stroke="#16a34a" stroke-width="2.2"/><text id="clTxt" x="${CL_X}" y="${CY + 6}" text-anchor="middle" font-size="18" font-weight="700" fill="#14532d">Cl</text></g>
+      <g id="clMinusBadge" opacity="0" style="transition:opacity .45s, transform .45s;transform:translateY(8px)"><rect x="${CL_X - 38}" y="52" width="76" height="22" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="${CL_X}" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d4ed8">অ্যানায়ন (−)</text></g>
+      <text id="clSub" x="${CL_X}" y="274" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">ক্লোরিন (২, ৮, ৭)</text>
+    </g>`;
+    svg.innerHTML = `<g id="bondBanner" opacity="0" style="transition:opacity .55s, transform .55s;transform:translateY(-8px)"><rect x="66" y="10" width="308" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/><text x="220" y="31" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">✨ বিপরীত চার্জের আকর্ষণ → NaCl (খাবার লবণ)! ✨</text></g>
+      <path id="guideArc" d="M ${START.x} ${START.y - 14} Q 220 108 ${END.x - 4} ${END.y - 16}" fill="none" stroke="#93c5fd" stroke-width="2.2" stroke-dasharray="5 5" class="flow-dash" style="transition:opacity .35s"/>
+      <g id="magnetWaves" opacity="0" style="transition:opacity .45s">
+        <line x1="194" y1="${CY - 14}" x2="218" y2="${CY - 14}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" class="flow-dash"/>
+        <line x1="194" y1="${CY}" x2="218" y2="${CY}" stroke="#ec4899" stroke-width="3" stroke-dasharray="4 4" class="flow-dash"/>
+        <line x1="194" y1="${CY + 14}" x2="218" y2="${CY + 14}" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="4 4" class="flow-dash"/>
+        <text x="206" y="${CY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#db2777">+ ⚡ −</text>
+      </g>
+      ${naSvg}${clSvg}<g id="trailLayer"></g>
+      <g id="mover" style="transform:translate(${START.x}px,${START.y}px)"><circle r="24" fill="transparent"/><circle r="13" fill="#60a5fa" opacity="0.25" class="glow"/><circle r="9" fill="#2563eb" stroke="#e11d48" stroke-width="2.8"/><text y="4" text-anchor="middle" font-size="11.5" fill="#fff" font-weight="700">−</text></g>`;
+  }
+  buildPair();
+
+  const mover = $('mover');
+  const moveTo = (x, y) => { mover.style.transform = `translate(${x}px,${y}px)`; };
+  const setPhase = (txt, isDone = false) => { const p = $('pairPhase'); p.textContent = txt; p.classList.toggle('done', isDone); };
+
+  function resetPair() {
+    ch.clear(); given = false; busy = false;
+    $('trailLayer').innerHTML = ''; mover.style.opacity = '1'; mover.style.pointerEvents = '';
+    moveTo(START.x, START.y); $('guideArc').style.opacity = '1';
+    $('naGrp').style.transform = 'translate(0,0)'; $('clGrp').style.transform = 'translate(0,0)';
+    $('naOuter').style.opacity = '1'; $('naOuter').style.transform = 'scale(1)';
+    $('naAura').setAttribute('opacity', '0'); $('naAura').classList.remove('halo-on');
+    $('clAura').setAttribute('opacity', '0'); $('clAura').classList.remove('halo-on');
+    $('targetSlot').setAttribute('opacity', '1'); $('targetSlot').style.transform = 'scale(1)';
+    $('clCaptured').setAttribute('opacity', '0');
+    $('naPlusBadge').setAttribute('opacity', '0'); $('naPlusBadge').style.transform = 'translateY(8px)';
+    $('clMinusBadge').setAttribute('opacity', '0'); $('clMinusBadge').style.transform = 'translateY(8px)';
+    $('magnetWaves').setAttribute('opacity', '0');
+    $('bondBanner').setAttribute('opacity', '0'); $('bondBanner').style.transform = 'translateY(-8px)';
+    $('naTxt').textContent = 'Na'; $('clTxt').textContent = 'Cl';
+    $('naSub').textContent = 'সোডিয়াম (২, ৮, ১)'; $('naSub').setAttribute('fill', '#475569');
+    $('clSub').textContent = 'ক্লোরিন (২, ৮, ৭)'; $('clSub').setAttribute('fill', '#475569');
+    $('giveBtn').textContent = '⚡ ইলেকট্রনটি দিয়ে দাও'; $('giveBtn').disabled = false;
+    $('giveNote').hidden = true;
+    setPhase('ধাপ ১: সোডিয়ামের বাইরের ইলেকট্রনটি ক্লোরিনে পাঠাও', false);
+  }
+
+  function runChoreography(fromX = START.x, fromY = START.y) {
+    if (busy || given) return;
+    busy = true; $('giveBtn').disabled = true; $('guideArc').style.opacity = '0';
+    setPhase('১ / ৩ · নীল ইলেকট্রন উড়ে ক্লোরিনে যাচ্ছে...', false);
+    L.tone([440, 587], 'sine', 0.08, 0.08);
+    ch.track(M.flyArc(mover, { x: fromX, y: fromY }, END, {
+      duration: 760, arc: 62, trail: $('trailLayer'), slow: slowMo,
+      onDone() {
+        mover.style.opacity = '0'; mover.style.pointerEvents = 'none';
+        $('targetSlot').setAttribute('opacity', '0');
+        $('clCaptured').setAttribute('opacity', '1');
+        M.pulse($('clCaptured'), 1.35, 300);
+        M.burst($('trailLayer'), END.x, END.y, { count: 8, dist: 22 });
+        L.tone([659, 880], 'triangle', 0.08, 0.1);
+        ch.at(280, () => {
+          setPhase('২ / ৩ · দুজনেরই অষ্টক পূর্ণ! তৈরি হলো Na⁺ ও Cl⁻ আয়ন ✨', false);
+          $('naOuter').style.opacity = '0'; $('naOuter').style.transform = 'scale(1.18)';
+          $('naAura').setAttribute('opacity', '1'); $('naAura').classList.add('halo-on');
+          $('clAura').setAttribute('opacity', '1'); $('clAura').classList.add('halo-on');
+          $('naTxt').textContent = 'Na⁺'; $('clTxt').textContent = 'Cl⁻';
+          M.pulse($('naCore'), 1.18, 340); M.pulse($('clCore'), 1.18, 340);
+          $('naPlusBadge').setAttribute('opacity', '1'); $('naPlusBadge').style.transform = 'translateY(0)';
+          $('clMinusBadge').setAttribute('opacity', '1'); $('clMinusBadge').style.transform = 'translateY(0)';
+          $('naSub').textContent = 'Na⁺ আয়ন (২, ৮ · পূর্ণ ✨)'; $('naSub').setAttribute('fill', '#b91c1c');
+          $('clSub').textContent = 'Cl⁻ আয়ন (২, ৮, ৮ · পূর্ণ ✨)'; $('clSub').setAttribute('fill', '#1d4ed8');
+          L.good();
+        });
+        ch.at(1150, () => {
+          setPhase('৩ / ৩ · বিপরীত চার্জ (+) ও (−) চুম্বকের মতো টানছে! 🧲', false);
+          $('naGrp').style.transform = 'translate(26px,0)';
+          $('clGrp').style.transform = 'translate(-26px,0)';
+          $('magnetWaves').setAttribute('opacity', '1');
+          L.tone([523, 659, 784], 'sine', 0.08, 0.09);
+        });
+        ch.at(1950, () => {
+          given = true; busy = false;
+          $('bondBanner').setAttribute('opacity', '1'); $('bondBanner').style.transform = 'translateY(0)';
+          $('giveBtn').textContent = '↺ আবার দেখো'; $('giveBtn').disabled = false;
+          $('giveNote').hidden = false;
+          setPhase('🧂 সম্পন্ন! তৈরি হলো NaCl (খাবার লবণ)!', true);
+          L.win('nacl', 'খাবার লবণ (NaCl) তৈরি!');
+        });
+      }
+    }));
+  }
+
+  $('giveBtn').onclick = () => { L.pop(); if (given) resetPair(); else runChoreography(); };
+  $('slowBtn').onclick = () => { slowMo = !slowMo; $('slowBtn').textContent = slowMo ? '🐢 ধীরগতিতে: চালু' : '🐢 ধীরগতিতে: বন্ধ'; $('slowBtn').classList.toggle('on', slowMo); L.pop(); };
+  svg.addEventListener('click', ev => {
+    const g = ev.target.closest('[data-atom]'); if (!g) return; L.pop();
+    const isNa = g.dataset.atom === 'na';
+    L.say($('atomInfo'), isNa
+      ? `<b>সোডিয়াম (${given ? 'Na⁺' : 'Na'}):</b> প্রোটন ১১টি, ইলেকট্রন ${given ? '১০টি (২, ৮ — পূর্ণ!)' : '১১টি (২, ৮, ১)'} · চার্জ <b>${given ? '+১' : '০'}</b>`
+      : `<b>ক্লোরিন (${given ? 'Cl⁻' : 'Cl'}):</b> প্রোটন ১৭টি, ইলেকট্রন ${given ? '১৮টি (২, ৮, ৮ — পূর্ণ!)' : '১৭টি (২, ৮, ৭)'} · চার্জ <b>${given ? '−১' : '০'}</b>`, 'info');
+  });
+
+  let dragFrom = null;
+  const pt = ev => L.svgPt(svg, ev);
+  mover.onpointerdown = ev => { if (busy || given) return; dragFrom = pt(ev); mover.setPointerCapture(ev.pointerId); mover.classList.add('drag'); $('guideArc').style.opacity = '0.35'; };
+  mover.onpointermove = ev => {
+    if (!dragFrom) return;
+    const q = pt(ev); moveTo(q.x, q.y);
+    const near = Math.hypot(q.x - END.x, q.y - END.y) < 65;
+    $('targetSlot').style.transform = near ? 'scale(1.42)' : 'scale(1)';
+    $('targetSlot').setAttribute('stroke', near ? '#f59e0b' : '#e11d48');
+  };
+  mover.onpointerup = ev => {
+    if (!dragFrom) return;
+    const q = pt(ev), tap = Math.hypot(q.x - dragFrom.x, q.y - dragFrom.y) < 7;
+    dragFrom = null; mover.classList.remove('drag');
+    $('targetSlot').style.transform = 'scale(1)'; $('targetSlot').setAttribute('stroke', '#e11d48');
+    if (tap) runChoreography(START.x, START.y);
+    else if (q.x > 210) runChoreography(q.x, q.y);
+    else { L.bad(); $('guideArc').style.opacity = '1'; ch.track(M.flyArc(mover, q, START, { duration: 360, arc: 28 })); }
+  };
+  mover.onpointercancel = () => { dragFrom = null; mover.classList.remove('drag'); moveTo(START.x, START.y); };
+})();
+
+/* ---- 5. Cation vs Anion Sorter ---- */
+L.sort($('ionSort'), {
+  key: 'sort', starLabel: 'আয়ন বিশেষজ্ঞ!',
+  buckets: [
+    ['cat', '➕ ক্যাটায়ন (ধনাত্মক)<br><small>ইলেকট্রন হারিয়েছে</small>', '#dc2626'],
+    ['an', '➖ অ্যানায়ন (ঋণাত্মক)<br><small>ইলেকট্রন পেয়েছে</small>', '#2563eb']
+  ],
+  items: [
+    ['Na^+', 'cat', 'Na^+ এ ধনাত্মক (+) চার্জ → ক্যাটায়ন!', 'মাথায় (+) চিহ্ন আছে, মানে ইলেকট্রন কম।'],
+    ['Al^3+', 'cat', 'Al^3+ বক্সাইট থেকে অ্যালুমিনিয়াম নিষ্কাশনে পাবে!', 'মাথায় ৩+ মানে ৩টি ইলেকট্রন ছেড়েছে।'],
+    ['Fe^3+', 'cat', 'লোহায় মরিচা ধরলে Fe^3+ আয়ন তৈরি হয়।', 'মাথায় (+) চিহ্ন → ক্যাটায়ন।'],
+    ['Cu^2+', 'cat', 'তুঁতের নীল দ্রবণে থাকে Cu^2+ ক্যাটায়ন।', 'ধাতব আয়নগুলো সাধারণত (+) ক্যাটায়ন হয়।'],
+    ['Zn^2+', 'cat', 'জিংক দুটি ইলেকট্রন হারিয়ে Zn^2+ হয়।', '(+) চার্জ মানেই ক্যাটায়ন।'],
+    ['Cl^-', 'an', 'ক্লোরিন ১টি ইলেকট্রন নিয়ে Cl^- অ্যানায়ন হয়।', 'মাথায় (−) চিহ্ন → অ্যানায়ন।'],
+    ['O^2-', 'an', 'অক্সাইড (O^2-) অ্যানায়ন সব ধাতব অক্সাইডে থাকে!', 'মাথায় ২− মানে ২টি ইলেকট্রন পেয়েছে।'],
+    ['S^2-', 'an', 'সালফাইড (S^2-) অ্যানায়ন (যেমন ZnS, PbS আকরিকে)।', 'মাথায় (−) চিহ্ন আছে!'],
+    ['CO3^2-', 'an', 'কার্বনেট (CO3^2-) দলবদ্ধ অ্যানায়ন (চুনাপাথর CaCO3)।', 'পুরো দলটার চার্জ ২−।'],
+    ['SO4^2-', 'an', 'সালফেট (SO4^2-) দলবদ্ধ অ্যানায়ন (সালফিউরিক এসিড)।', 'মাথায় ২− → অ্যানায়ন।']
+  ]
+});
+
+/* ---- 6. Smart Quiz ---- */
+L.quiz($('quiz'), [
+  ['পরমাণুর কেন্দ্রে (নিউক্লিয়াসে) কোন দুটি কণা থাকে?', ['প্রোটন ও নিউট্রন', 'প্রোটন ও ইলেকট্রন', 'শুধু ইলেকট্রন'], 'ঠিক! কেন্দ্রে থাকে প্রোটন (+) ও নিউট্রন (০); ইলেকট্রন (−) বাইরে ঘোরে।', 'ইলেকট্রন কিন্তু বাইরের কক্ষপথে ঘোরে! তাহলে কেন্দ্রে কারা থাকল?'],
+  ['ইলেকট্রনের চার্জ কী?', ['ঋণাত্মক (−)', 'ধনাত্মক (+)', 'কোনো চার্জ নেই (০)'], 'ঠিক! ইলেকট্রন (−), প্রোটন (+), আর নিউট্রনের কোনো চার্জ নেই।', 'পাতা ২-এর নীল কণাগুলোর গায়ে কোন চিহ্ন লেখা ছিল মনে করো!'],
+  ['একটি সাধারণ পরমাণুর মোট চার্জ শূন্য কেন?', ['প্রোটন ও ইলেকট্রনের সংখ্যা সমান বলে', 'নিউট্রন অনেক বেশি বলে', 'ভেতরে কোনো চার্জ নেই বলে'], 'সমান সংখ্যক (+) আর (−) একে অপরকে কাটাকাটি করে, তাই মোট চার্জ ০।', 'যতটি (+) আছে, ঠিক ততটি (−) থাকলে যোগফল কত হয়?'],
+  ['সোডিয়াম (Na) ১টি ইলেকট্রন ছেড়ে দিলে কী হয়?', ['Na^+', 'Na^-', 'Mg'], '১টি ঋণাত্মক ইলেকট্রন চলে যাওয়ায় +১ চার্জ হয় (Na^+)। প্রোটন বদলায়নি, তাই মৌল সোডিয়ামই থাকে!', 'ইলেকট্রন (−) কমে গেলে ধনাত্মক (+) প্রোটন বেশি হয়ে যাবে, আর মৌলের নাম বদলাবে না।'],
+  ['নিচের কোনটি অ্যানায়ন (ঋণাত্মক আয়ন)?', ['O^2-', 'Al^3+', 'Fe^2+'], 'অ্যানায়ন মানে ঋণাত্মক (−) চার্জযুক্ত আয়ন — এখানে O^2-!', 'অ্যানায়নের মাথায় ঋণাত্মক (−) চিহ্ন থাকে। কোনটির মাথায় (−) আছে?'],
+  ['Al^3+ আয়নে ইলেকট্রন কয়টি? (অ্যালুমিনিয়ামের প্রোটন ১৩টি)', ['১০টি', '১৩টি', '১৬টি'], 'দারুণ! +৩ মানে প্রোটনের চেয়ে ৩টি ইলেকট্রন কম: ১৩ − ৩ = ১০টি।', '+৩ চার্জ পেতে হলে ১৩টি ইলেকট্রন থেকে ৩টি ইলেকট্রন ছেড়ে দিতে হবে!']
+], 'quiz', 'পাঠ ১ কুইজ চ্যাম্পিয়ন!');
+</script>
+</body>
+</html>

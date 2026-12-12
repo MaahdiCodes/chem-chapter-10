@@ -26,7 +26,7 @@
   <p>প্রতিটি ধাতু ইলেকট্রন <b>দিয়ে দিতে</b> চায় (পাঠ ১-২)। কেউ খুব সহজে দেয় (বেশি <b>সক্রিয়</b>), কেউ সহজে দেয় না (কম সক্রিয়)। কে বেশি শক্তিশালী, পরীক্ষা করে দেখি!</p>
   <p class="tip">👆 একটি ধাতুর পাত বাছো, তারপর একটি বিকারে চাপ দাও। ৬টি জোড়া পরীক্ষা করো।</p>
   <div class="metals" id="metalBtns"></div>
-  <svg id="lab" viewBox="0 0 360 230" aria-label="প্রতিস্থাপন পরীক্ষাগার"></svg>
+  <div class="lab-stage"><svg id="lab" viewBox="0 0 360 230" aria-label="প্রতিস্থাপন পরীক্ষাগার"></svg></div>
   <div class="box" id="labOut">কোনো বিকারে পাত ডোবালে কী হয় দেখো।</div>
   <div class="grid3" id="labGrid"></div>
   <div id="labQ" hidden></div>
@@ -38,7 +38,7 @@
   <div class="chant" id="chant"></div>
   <div class="box" id="chantOut" hidden></div>
   <p class="tip">👆 মইয়ের যেকোনো ধাপে চাপ দাও</p>
-  <svg id="lad" viewBox="0 0 360 420" aria-label="সক্রিয়তা মই"></svg>
+  <div class="lab-stage"><svg id="lad" viewBox="0 0 360 420" aria-label="সক্রিয়তা মই"></svg></div>
   <div class="box" id="ladOut">উপরে = বেশি সক্রিয়, নিচে = কম সক্রিয়।</div>
 </section>
 
@@ -52,7 +52,7 @@
   <h2>কার্বন বনাম ধাতু: দড়ি টানাটানি 💪</h2>
   <p>ধাতুর অক্সাইডে <b>অক্সিজেন</b> নিয়ে টানাটানি! সক্রিয়তা সিরিজে কার্বনের জায়গা <b>Al আর Zn-এর মাঝে</b>। কার্বনের <b>নিচের</b> ধাতুর অক্সাইড থেকে কার্বন অক্সিজেন কেড়ে নিতে পারে, <b>উপরের</b> ধাতুর পারে না।</p>
   <div class="metals" id="tugBtns"></div>
-  <svg id="tug" viewBox="0 0 360 170" aria-label="দড়ি টানাটানি"></svg>
+  <div class="lab-stage"><svg id="tug" viewBox="0 0 360 170" aria-label="দড়ি টানাটানি"></svg></div>
   <div class="row"><button class="fill" id="pull">💪 কার্বন, টানো!</button></div>
   <div class="box" id="tugOut">আগে একটি অক্সাইড বাছো।</div>
   <div id="tugGot" class="row"></div>
@@ -62,7 +62,7 @@
   <h2>দিয়াশলাইয়ের কাঠিতে লেড! 🔥 (বইয়ের একক কাজ, পৃ. ২৪৪)</h2>
   <p>উপকরণ: হলুদ <b>লেড অক্সাইড (PbO)</b>, দিয়াশলাইয়ের কাঠি, বার্নার, সাদা কাগজ। ⚠️ লেড ও এর বাষ্প বিষাক্ত, খালি হাতে ধরবে না, বাষ্প নিঃশ্বাসে নেবে না।</p>
   <p class="tip">👆 ছবিতে চাপ দিয়ে ধাপে ধাপে পরীক্ষা করো</p>
-  <svg id="match" viewBox="0 0 360 200" aria-label="দিয়াশলাইয়ের কাঠিতে PbO বিজারণ"></svg>
+  <div class="lab-stage"><svg id="match" viewBox="0 0 360 200" aria-label="দিয়াশলাইয়ের কাঠিতে PbO বিজারণ"></svg></div>
   <div class="meter"><i id="heatBar" style="width:0%"></i></div>
   <div class="box" id="matchOut">ধাপ ১: কাঠিটা এমনভাবে পোড়াও যেন বারুদের কোনো অবশেষ না থাকে। 👆 ছবিতে চাপ দাও।</div>
   <h3>মন্তব্য করো (বইয়ের প্রশ্ন)</h3>
@@ -78,7 +78,7 @@
 <section>
   <h2>⚡ অ্যালুমিনিয়াম: বিদ্যুৎ দিয়ে নিষ্কাশন</h2>
   <p>Al কার্বনের <b>উপরে</b>, তাই কার্বন পারে না। বিদ্যুৎ দিয়ে গলিত Al2O3 ভাঙতে হয় (<b>তড়িৎ বিশ্লেষণ</b>)। কিন্তু সমস্যা: Al2O3 গলে <b>2050°C</b>-এ! 😱</p>
-  <svg id="al" viewBox="0 0 360 310" aria-label="অ্যালুমিনিয়ামের তড়িৎ বিশ্লেষণ"></svg>
+  <div class="lab-stage"><svg id="al" viewBox="0 0 360 310" aria-label="অ্যালুমিনিয়ামের তড়িৎ বিশ্লেষণ"></svg></div>
   <div class="row"><button id="cryo">🧂 ক্রায়োলাইট: নেই</button></div>
   <div class="therm">🌡️ <input type="range" id="alT" min="0" max="2200" step="50" value="500" aria-label="তাপমাত্রা"> <span id="alTv"></span></div>
   <div class="row"><button class="fill" id="alRun">⚡ বিদ্যুৎ চালু করো</button></div>
@@ -97,7 +97,7 @@
 <section>
   <h2>পারদ: শুধু তাপেই! 🌡️</h2>
   <p>সিনেবার (HgS) থেকে পারদ পেতে কার্বন বা বিদ্যুৎ লাগে না। বাতাসে গরম করলেই হয়। একে বলে <b>স্ববিজারণ</b>। সক্রিয়তা সিরিজের নিচের দিকের কম সক্রিয় ধাতু <b>Cu, Hg, Ag</b>-এর সালফাইড আকরিকে কোনো বিজারক ছাড়া শুধু উত্তপ্ত করেই বিজারণ ঘটানো যায়।</p>
-  <svg id="hg" viewBox="0 0 360 170" aria-label="সিনেবার থেকে পারদ"></svg>
+  <div class="lab-stage"><svg id="hg" viewBox="0 0 360 170" aria-label="সিনেবার থেকে পারদ"></svg></div>
   <div id="hgSteps"></div>
 </section>
 
@@ -132,7 +132,7 @@
 
 </main>
 <script>
-L.init({ id: 'l8', title: 'পাঠ ৮: সক্রিয়তা ও বিজারণ', color: '#db2777', next: 'lesson-09-refining-iron.html' });
+L.init({ id: 'l8', tag: 'অধ্যায় ১০ · পাঠ ৮', title: 'পাঠ ৮: সক্রিয়তা ও বিজারণ', color: '#db2777', next: 'lesson-09-refining-iron.html' });
 const $ = L.$;
 const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
 
@@ -259,7 +259,7 @@ L.order($('ord'), { key: 'order', items: ['K পটাশিয়াম', 'Na �
   function draw() {
     const m = ox ? OX[ox][0] : '?';
     let s = `<rect x="0" y="130" width="360" height="40" fill="#bbf7d0"/><line x1="180" y1="128" x2="180" y2="170" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 4"/>`;
-    s += `<g style="transform:translateX(${off}px);transition:transform .25s"><line x1="70" y1="100" x2="290" y2="100" stroke="#a16207" stroke-width="6"/>${L.ball('O', 180, 100, 18)}${L.ball('C', 60, 100, 24)}${ox ? L.ball(m, 300, 100, 24) : ''}</g>`;
+    s += `<g style="transform:translateX(${off}px);transition:transform .28s cubic-bezier(.34,1.4,.64,1)"><line x1="70" y1="100" x2="290" y2="100" stroke="#a16207" stroke-width="6" stroke-linecap="round"/>${L.ball('O', 180, 100, 18)}${L.ball('C', 60, 100, 24)}${ox ? L.ball(m, 300, 100, 24) : ''}</g><g id="tugFX"></g>`;
     s += `<text x="60" y="150" text-anchor="middle" font-size="12" font-weight="700">কার্বন</text><text x="300" y="150" text-anchor="middle" font-size="12" font-weight="700">${ox ? m : ''}</text>`;
     svg.innerHTML = s;
   }
@@ -270,6 +270,7 @@ L.order($('ord'), { key: 'order', items: ['K পটাশিয়াম', 'Na �
     off += win ? -16 : 14; L.tone([win ? 330 : 200], 'square', .06, .05); draw();
     if (Math.abs(off) >= 80) {
       over = true; got.add(ox);
+      L.M.burst($('tugFX'), win ? 96 : 264, 100, { count: 12, dist: 34 });
       if (win) { L.good(); L.say($('tugOut'), `🎉 কার্বন জিতল! ${m} কার্বনের <b>নিচে</b>, তাই অক্সিজেন ছেড়ে দিল।<div class="eq">${eq}</div>`, 'good'); }
       else { L.bad(); L.say($('tugOut'), `😤 যত টানোই, ${m} জিতল! ${m} কার্বনের <b>উপরে</b>, অক্সিজেনকে শক্ত করে ধরে রাখে। ${m}-এর জন্য লাগে <b>তড়িৎ বিশ্লেষণ</b>।`, 'bad'); }
       $('tugGot').innerHTML = Object.keys(OX).map(k => `<span class="pill ${got.has(k) ? 'done' : ''}">${got.has(k) ? (OX[k][1] ? '⚫' : '⚡') : '⬜'} ${k}</span>`).join('');

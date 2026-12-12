@@ -6,10 +6,10 @@ Open `index.html` to start. Everything works offline; progress (stars) is saved 
 
 ## Editing
 
-Lessons 2-13 and the home page are generated. Edit the files in `src/`, then run:
+All 13 lessons and the home page are generated from `src/`. Edit the files in `src/`, then run:
 
 ```
 node build.mjs
 ```
 
-This inlines `src/common.css` and `src/common.js` into each page and writes the self-contained files to the repo root. `lesson-01-atom-ion.html` is hand-written and edited directly.
+This inlines `src/common.css`, `src/motion.js`, and `src/common.js` into each page and writes the self-contained files to the repo root. See `DESIGN_GUIDE.md` for typography, motion, SVG spacing, and pedagogy standards.

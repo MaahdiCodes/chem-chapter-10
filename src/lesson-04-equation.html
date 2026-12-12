@@ -38,7 +38,7 @@
   <h2>বিক্রিয়া মানে পরমাণুর নাচ 💃</h2>
   <p>বিক্রিয়ায় পরমাণুরা <b>পুরোনো জুটি ভেঙে নতুন জুটি বাঁধে</b>, ঠিক লেগো খেলনার মতো। পরমাণু নতুন তৈরিও হয় না, হারিয়েও যায় না।</p>
   <div class="row" id="danceBtns"></div>
-  <svg id="dance" viewBox="0 0 400 200" aria-label="বিক্রিয়ায় পরমাণুর নতুন জোড়া"></svg>
+  <div class="lab-stage"><svg id="dance" viewBox="0 0 400 205" aria-label="বিক্রিয়ায় পরমাণুর নতুন জোড়া"></svg></div>
   <p class="big" id="danceEq"></p>
   <div class="row"><button class="fill" id="go">🔥 বিক্রিয়া ঘটাও</button></div>
   <div class="box info" id="danceOut"></div>
@@ -110,7 +110,7 @@
 
 </main>
 <script>
-L.init({ id: 'l4', title: 'পাঠ ৪: রাসায়নিক বিক্রিয়া ও সমীকরণ', color: '#16a34a', next: 'lesson-05-minerals.html' });
+L.init({ id: 'l4', tag: 'ভিত্তি পাঠ ৪ / ৪', title: 'পাঠ ৪: রাসায়নিক বিক্রিয়া ও সমীকরণ', color: '#16a34a', next: 'lesson-05-minerals.html' });
 const $ = L.$;
 
 L.sort($('sortChange'), {
@@ -131,9 +131,9 @@ L.sort($('sortChange'), {
     { name: 'লোহা নিষ্কাশন', eqA: 'Fe2O3 + 3C', eqB: '2Fe + 3CO', full: 'Fe2O3 + 3C -> 2Fe + 3CO', text: 'কার্বন লোহার আকরিক থেকে অক্সিজেন কেড়ে নেয়, লোহা মুক্ত হয়! (পাঠ ৯)',
       at: [['Fe', 70, 100, 80, 100], ['Fe', 140, 100, 118, 100], ['O', 105, 62, 302, 40], ['O', 105, 138, 302, 100], ['O', 178, 100, 302, 160], ['C', 270, 40, 266, 40], ['C', 270, 100, 266, 100], ['C', 270, 160, 266, 160]], bA: [[0, 2], [0, 3], [1, 2], [1, 3], [1, 4]], bB: [[0, 1], [5, 2], [6, 3], [7, 4]] }
   ];
-  let k = 0, after = false;
-  const done = new Set();
-  scenes.forEach((s, i) => { const b = L.h('button', null, s.name); b.onclick = () => { k = i; after = false; L.pop(); draw(); }; $('danceBtns').append(b); });
+  let k = 0, after = false, dancing = false;
+  const done = new Set(), ch = M.choreo();
+  scenes.forEach((s, i) => { const b = L.h('button', null, s.name); b.onclick = () => { ch.clear(); dancing = false; k = i; after = false; L.pop(); draw(); }; $('danceBtns').append(b); });
   function bonds(list, idx, cls) {
     const s = scenes[k];
     return `<g class="bonds ${cls}" opacity="${(cls === 'A') !== after ? 1 : 0}">` + list.map(([a, b]) => { const p = s.at[a], q = s.at[b], o = idx; return `<line x1="${p[o]}" y1="${p[o + 1]}" x2="${q[o]}" y2="${q[o + 1]}" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>`; }).join('') + '</g>';
@@ -141,22 +141,44 @@ L.sort($('sortChange'), {
   function draw() {
     const s = scenes[k];
     [...$('danceBtns').children].forEach((b, i) => b.classList.toggle('on', i === k));
-    $('dance').innerHTML = bonds(s.bA, 1, 'A') + bonds(s.bB, 3, 'B') + s.at.map(([e, x1, y1, x2, y2]) => `<g class="a" style="transform:translate(${after ? x2 : x1}px,${after ? y2 : y1}px)">${L.ball(e, 0, 0, 17)}</g>`).join('');
+    $('dance').innerHTML = bonds(s.bA, 1, 'A') + bonds(s.bB, 3, 'B') + '<g id="danceFX"></g>' + s.at.map(([e, x1, y1, x2, y2]) => `<g class="a" style="transform:translate(${after ? x2 : x1}px,${after ? y2 : y1}px)">${L.ball(e, 0, 0, 17)}</g>`).join('');
     $('danceEq').textContent = after ? s.full : s.eqA + ' -> ?';
     $('go').textContent = after ? '↺ আবার শুরুর অবস্থা' : '🔥 বিক্রিয়া ঘটাও';
     const count = {};
     s.at.forEach(([e]) => count[e] = (count[e] || 0) + 1);
-    const c = Object.entries(count).map(([e, n]) => `${e}: ${n}টি`).join(', ');
-    L.say($('danceOut'), after ? `${s.text}<br>🧮 পরমাণু গোনো: আগে ${c} · পরে ${c}. <b>একই!</b> শুধু জোড়া বদলেছে।` : `শুরুতে: <b>${s.eqA}</b>। পরমাণু: ${c}। এবার বিক্রিয়া ঘটাও!`, after ? 'good' : 'info');
+    const c = Object.entries(count).map(([e, n]) => `${e}: ${L.BN(n)}টি`).join(', ');
+    L.say($('danceOut'), after ? `${s.text}<br>🧮 পরমাণু গোনো: আগে ${c} · পরে ${c}। <b>একই!</b> শুধু জোড়া বদলেছে।` : `শুরুতে: <b>${s.eqA}</b>। পরমাণু: ${c}। এবার বিক্রিয়া ঘটাও!`, after ? 'good' : 'info');
   }
   $('go').onclick = () => {
+    if (dancing) return;
+    dancing = true;
+    const prevAfter = after;
     after = !after;
-    const g = $('dance');
+    const g = $('dance'), fx = $('danceFX'), s = scenes[k];
     g.querySelectorAll('.bonds').forEach(b => b.setAttribute('opacity', 0));
-    const s = scenes[k];
-    g.querySelectorAll('g.a').forEach((a, i) => { const p = s.at[i]; a.style.transform = `translate(${after ? p[3] : p[1]}px,${after ? p[4] : p[2]}px)`; });
-    if (after) { L.good(); done.add(k); if (done.size === scenes.length) L.win('dance'); } else L.pop();
-    setTimeout(draw, 1000);
+    L.tone(after ? [440, 587] : [523, 392], 'sine', 0.07, 0.08);
+    const nodes = [...g.querySelectorAll('g.a')];
+    let left = nodes.length;
+    nodes.forEach((a, i) => {
+      const [el, x1, y1, x2, y2] = s.at[i];
+      const from = prevAfter ? { x: x2, y: y2 } : { x: x1, y: y1 };
+      const to = after ? { x: x2, y: y2 } : { x: x1, y: y1 };
+      ch.track(M.flyArc(a, from, to, {
+        duration: 780, arc: (i % 2 === 0 ? 34 : -26), trail: fx, color: L.col(el), endColor: '#f59e0b',
+        onDone() {
+          if (--left === 0) {
+            dancing = false;
+            draw();
+            const fx2 = $('danceFX');
+            if (after) {
+              s.at.forEach(([, , , x2, y2]) => M.burst(fx2, x2, y2, { count: 5, dist: 20 }));
+              L.good(); done.add(k);
+              if (done.size === scenes.length) L.win('dance', 'পরমাণুর নাচ চ্যাম্পিয়ন!');
+            } else L.pop();
+          }
+        }
+      }));
+    });
   };
   draw();
 })();

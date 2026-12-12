@@ -1,10 +1,11 @@
-/* Shared engine for the chapter 10 lessons. build.mjs inlines this file into every lesson. */
+/* Shared interactive engine for Chemistry Chapter 10 lessons. Inlined by build.mjs. */
 const L = (() => {
   const $ = id => document.getElementById(id);
   const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const BN = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 
   /* ---------- chemistry text: "Al2O3" -> Al₂O₃, "Fe^3+" -> Fe³⁺, "->" -> ⟶, "-D->" -> heat arrow ---------- */
   const SUB = '₀₁₂₃₄₅₆₇₈₉';
@@ -57,7 +58,7 @@ const L = (() => {
     return t;
   }
 
-  /* ---------- atom colours ---------- */
+  /* ---------- atom colours & color mixing ---------- */
   const COL = { H: '#f1f5f9', O: '#ef4444', C: '#374151', N: '#3b82f6', S: '#facc15', Al: '#94a3b8', Fe: '#b45309', Cu: '#ea580c', Zn: '#64748b', Mg: '#4ade80', Na: '#a855f7', Cl: '#a3e635', Ca: '#f472b6', Pb: '#475569', Hg: '#22d3ee', Si: '#d6a14b', K: '#8b5cf6', Ag: '#cbd5e1', Au: '#facc15', Sn: '#a8a29e', Cr: '#14b8a6', Ni: '#86efac', Mn: '#f0abfc', Ti: '#e2e8f0', I: '#7c3aed', V: '#0ea5e9' };
   const ink = s => ['H', 'S', 'Cl', 'Mg', 'Ag', 'Au', 'Ni', 'Ti', 'Mn', 'Si', 'Cu', 'Ca'].includes(s) ? '#1f2937' : '#fff';
   const col = s => COL[s] || '#a78bfa';
@@ -70,13 +71,14 @@ const L = (() => {
   }
 
   /* ---------- sound ---------- */
-  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* storage blocked */ } };
+  const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   let ac, muted = false;
-  try { muted = localStorage.getItem('chem10:mute') === '1'; } catch (e) { /* storage blocked */ }
-  function tone(notes, type = 'sine', len = .12, vol = .12) {
+  try { muted = localStorage.getItem('chem10:mute') === '1'; } catch (e) {}
+  function tone(notes, type = 'sine', len = .11, vol = .11) {
     if (muted) return;
     try {
       ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
       const t0 = ac.currentTime;
       notes.forEach((fr, i) => {
         const o = ac.createOscillator(), g = ac.createGain();
@@ -86,82 +88,195 @@ const L = (() => {
         o.connect(g).connect(ac.destination);
         o.start(t0 + i * len); o.stop(t0 + (i + 1) * len + .02);
       });
-    } catch (e) { /* no audio available */ }
+    } catch (e) {}
   }
-  const good = () => tone([523, 659, 784]);
-  const bad = () => tone([196, 147], 'square', .1, .05);
-  const pop = () => tone([880], 'triangle', .05, .08);
-  const fanfare = () => tone([523, 659, 784, 1047], 'triangle', .13);
+  const good = () => tone([523, 659, 784], 'triangle', .09, .11);
+  const bad = () => tone([205, 152], 'sawtooth', .1, .045);
+  const pop = () => tone([780], 'triangle', .045, .08);
+  const fanfare = () => tone([523, 659, 784, 1047], 'triangle', .12, .13);
 
-  /* ---------- stars, confetti, feedback ---------- */
-  let id, got = new Set(), pages = [], page = 0;
+  /* ---------- stars, celebration toast, confetti ---------- */
+  let id, maxStars = 0, got = new Set(), seenPages = new Set(), pages = [], dotBtns = [], page = 0, toastEl;
   const count = () => [...got].filter(k => k !== 'done').length;
-  function drawStars() { const s = $('L-stars'); if (s) s.textContent = '⭐ ' + count(); }
-  function star(k) {
+
+  function drawStars() {
+    const s = $('L-stars');
+    if (s) s.textContent = maxStars ? `⭐ ${BN(count())} / ${BN(maxStars)}` : `⭐ ${BN(count())}`;
+  }
+  function showToast(msg) {
+    if (!toastEl) { toastEl = h('div', 'toast'); document.body.append(toastEl); }
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastEl._t);
+    toastEl._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+  function star(k, label) {
     if (!k || got.has(k)) return false;
     got.add(k);
     save('chem10:' + id, JSON.stringify([...got]));
     drawStars();
     const s = $('L-stars');
     if (s) { s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); }
+    if (k !== 'done') showToast(label ? `⭐ +১ তারা! ${label}` : '⭐ দারুণ! +১ তারা জিতেছ!');
     return true;
   }
-  function confetti(n = 36) {
-    const bits = ['🎉', '⭐', '✨', '🟣', '🟡', '🔵', '🟢', '🔴', '💎'];
+  function confetti(n = 34) {
+    const bits = ['🎉', '⭐', '✨', '🟣', '🟡', '🔵', '🟢', '🔴', '🧪'];
     for (let i = 0; i < n; i++) {
       const s = h('span', 'confetti', bits[i % bits.length]);
       s.style.left = Math.random() * 100 + 'vw';
-      s.style.animationDuration = 1.2 + Math.random() * 1.4 + 's';
-      s.style.animationDelay = Math.random() * .3 + 's';
+      s.style.animationDuration = 1.15 + Math.random() * 1.3 + 's';
+      s.style.animationDelay = Math.random() * .28 + 's';
       document.body.append(s);
-      setTimeout(() => s.remove(), 3200);
+      setTimeout(() => s.remove(), 3000);
     }
   }
-  function win(k) { fanfare(); confetti(); star(k); }
+  function win(k, label) { const fresh = star(k, label); fanfare(); confetti(fresh ? 38 : 18); }
   function say(el, html, kind = 'good') { el.className = 'box ' + kind; el.innerHTML = html; el.hidden = false; }
   function shake(e) { e.classList.remove('shake'); e.getBoundingClientRect(); e.classList.add('shake'); }
 
-  /* ---------- pages ---------- */
+  /* ---------- Pocket Basics Cheat-Sheet Drawer ---------- */
+  function buildDrawer() {
+    const bg = h('div', 'drawer-bg', `
+      <div class="drawer" role="dialog" aria-label="ভিত্তি পকেট কার্ড">
+        <div class="drawer-head">
+          <h2 style="margin:0;font-size:1.18rem">🧪 ভিত্তি পকেট কার্ড (যেকোনো সময় দেখো!)</h2>
+          <button class="icon-btn" id="L-close-drawer" aria-label="বন্ধ করো">✕</button>
+        </div>
+        <div class="drawer-grid">
+          <div class="mini-card">
+            <h4>⚛️ পরমাণু ও আয়ন</h4>
+            <b class="red">প্রোটন (p⁺)</b> = কেন্দ্রে, চার্জ +১<br>
+            <b class="gray">নিউট্রন (n⁰)</b> = কেন্দ্রে, চার্জ ০<br>
+            <b class="blue">ইলেকট্রন (e⁻)</b> = বাইরে ঘোরে, চার্জ −১<br>
+            ইলেকট্রন হারালে <b>ক্যাটায়ন (+)</b>, পেলে <b>অ্যানায়ন (−)</b>।
+          </div>
+          <div class="mini-card">
+            <h4>🔁 জারণ-বিজারণ (জা-হা, বি-পে)</h4>
+            <b class="red">জারণ</b> = ইলেকট্রন <b>হা</b>রানো / অক্সিজেন যোগ<br>
+            <b class="blue">বিজারণ</b> = ইলেকট্রন <b>পে</b>য়ে যাওয়া / অক্সিজেন সরানো<br>
+            <small>ধাতু নিষ্কাশন = বিজারণ · মরিচা = জারণ</small>
+          </div>
+          <div class="mini-card">
+            <h4>🔋 অধ্যায় ১০-এর জরুরি আয়ন</h4>
+            <div>
+              <span class="ion-pill p">Na⁺</span><span class="ion-pill p">K⁺</span><span class="ion-pill p">Mg²⁺</span><span class="ion-pill p">Ca²⁺</span><span class="ion-pill p">Zn²⁺</span><span class="ion-pill p">Cu²⁺</span><span class="ion-pill p">Fe²⁺</span><span class="ion-pill p">Fe³⁺</span><span class="ion-pill p">Al³⁺</span>
+            </div>
+            <div style="margin-top:4px">
+              <span class="ion-pill n">Cl⁻</span><span class="ion-pill n">OH⁻</span><span class="ion-pill n">O²⁻</span><span class="ion-pill n">S²⁻</span><span class="ion-pill n">CO₃²⁻</span><span class="ion-pill n">SO₄²⁻</span>
+            </div>
+          </div>
+          <div class="mini-card">
+            <h4>🪜 সক্রিয়তা সিরিজ</h4>
+            <b>K &gt; Na &gt; Ca &gt; Mg &gt; Al</b> (⚡ তড়িৎ বিশ্লেষণ)<br>
+            <b>[ C ]</b> — কার্বন রেখা<br>
+            <b>Zn &gt; Fe &gt; Pb</b> (🔥 কার্বন বিজারণ)<br>
+            <b>Cu &gt; Hg &gt; Ag &gt; Au</b> (🌡️ স্ববিজারণ / মুক্ত)
+          </div>
+        </div>
+      </div>
+    `);
+    bg.addEventListener('click', e => {
+      if (e.target === bg || e.target.closest('#L-close-drawer')) { bg.classList.remove('open'); pop(); }
+    });
+    document.body.append(bg);
+    return bg;
+  }
+
+  /* ---------- pages & stepper ---------- */
   function show(i) {
     page = clamp(i, 0, pages.length - 1);
+    seenPages.add(page);
     pages.forEach((s, k) => s.classList.toggle('on', k === page));
-    $('L-prog').style.width = (page + 1) / pages.length * 100 + '%';
-    $('L-count').textContent = `${page + 1} / ${pages.length}`;
+    $('L-prog').style.width = ((page + 1) / pages.length * 100) + '%';
+    $('L-count').textContent = `পাতা ${BN(page + 1)} / ${BN(pages.length)}`;
     $('L-prev').disabled = page === 0;
     $('L-next').disabled = page === pages.length - 1;
+    dotBtns.forEach((b, k) => {
+      b.classList.toggle('cur', k === page);
+      b.classList.toggle('seen', k !== page && seenPages.has(k));
+    });
     history.replaceState(null, '', '#' + page);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
     document.dispatchEvent(new CustomEvent('page', { detail: page }));
   }
   const visible = el => !!el.closest('section.on');
+
   function init(o) {
     id = o.id;
-    document.documentElement.style.setProperty('--c', o.color || '#7c3aad');
+    maxStars = o.maxStars || 0;
+    const base = o.color || '#6d28d9';
+    const root = document.documentElement.style;
+    root.setProperty('--c', base);
+    root.setProperty('--c-dark', o.dark || mix(base, '#111827', 0.28));
+    root.setProperty('--c-soft', o.soft || mix(base, '#ffffff', 0.90));
+    root.setProperty('--c-ring', o.ring || mix(base, '#ffffff', 0.62));
     try { got = new Set(JSON.parse(localStorage.getItem('chem10:' + id) || '[]')); } catch (e) { got = new Set(); }
+
     const main = document.querySelector('main');
-    main.prepend(h('div', 'bar', '<i id="L-prog"></i>'));
-    main.prepend(h('header', 'top', `<a class="home" href="index.html" aria-label="সব পাঠ">🏠</a><h1>${o.title}</h1><span class="stars" id="L-stars"></span><button class="mute" id="L-mute" aria-label="শব্দ চালু বা বন্ধ"></button>`));
-    document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
     pages = [...main.querySelectorAll(':scope > section')];
-    const done = h('button', 'fill done-btn', o.next ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফেরো');
-    done.onclick = () => { star('done'); win(); setTimeout(() => { location.href = o.next || 'index.html'; }, 1400); };
+
+    const stepper = h('div', 'stepper', '<div class="bar"><i id="L-prog"></i></div><div class="dots" id="L-dots"></div>');
+    const dotsWrap = stepper.querySelector('#L-dots');
+    dotBtns = pages.map((sec, idx) => {
+      const b = h('button', 'dot-btn', BN(idx + 1));
+      b.title = sec.querySelector('h2')?.textContent || `পাতা ${BN(idx + 1)}`;
+      b.onclick = () => { pop(); show(idx); };
+      dotsWrap.append(b);
+      return b;
+    });
+
+    main.prepend(stepper);
+    main.prepend(h('header', 'top', `
+      <a class="icon-btn" href="index.html" aria-label="সব পাঠ" title="সব পাঠে ফিরো">🏠</a>
+      <h1><small>${o.tag || 'রসায়ন · অধ্যায় ১০'}</small>${o.title}</h1>
+      <button class="cheat-pill" id="L-cheat" title="ভিত্তি পকেট কার্ড">🧪 <span>ভিত্তি কার্ড</span></button>
+      <span class="stars" id="L-stars"></span>
+      <button class="icon-btn" id="L-mute" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ"></button>
+    `));
+
+    const drawer = buildDrawer();
+    $('L-cheat').onclick = () => { pop(); drawer.classList.add('open'); };
+
+    document.body.append(h('nav', 'nav', '<button id="L-prev">← আগে</button><span class="nav-mid" id="L-count"></span><button class="fill" id="L-next">পরে →</button>'));
+
+    const done = h('button', 'fill done-btn', o.nextLabel || (o.next && o.next !== 'index.html' ? '🏁 পাঠ শেষ! পরের পাঠে চলো →' : '🏁 পাঠ শেষ! সব পাঠের তালিকায় ফিরো'));
+    done.onclick = () => {
+      star('done');
+      fanfare();
+      confetti(48);
+      showToast('🏆 পাঠ সম্পূর্ণ! অসাধারণ করেছ!');
+      setTimeout(() => { location.href = o.next || 'index.html'; }, 1350);
+    };
     pages.at(-1).append(done);
+
     $('L-prev').onclick = () => { pop(); show(page - 1); };
     $('L-next').onclick = () => { pop(); show(page + 1); };
+
+    document.addEventListener('keydown', e => {
+      if (drawer.classList.contains('open')) { if (e.key === 'Escape') drawer.classList.remove('open'); return; }
+      if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' && page < pages.length - 1) { pop(); show(page + 1); }
+      if (e.key === 'ArrowLeft' && page > 0) { pop(); show(page - 1); }
+    });
+
     const drawMute = () => { $('L-mute').textContent = muted ? '🔇' : '🔊'; };
     $('L-mute').onclick = () => { muted = !muted; save('chem10:mute', muted ? '1' : '0'); drawMute(); pop(); };
     drawMute(); drawStars();
+
     fmtTree(main);
     new MutationObserver(ms => ms.forEach(m => {
       if (m.type === 'characterData') fmtText(m.target);
       else m.addedNodes.forEach(fmtTree);
     })).observe(main, { childList: true, subtree: true, characterData: true });
+
     document.addEventListener('click', e => {
       const fl = e.target.closest('.flip');
       if (fl) { fl.classList.toggle('flipped'); pop(); fl.dispatchEvent(new CustomEvent('flipped', { bubbles: true })); }
       const r = e.target.closest('[data-reveal]');
       if (r) { const t = $(r.dataset.reveal); t.hidden = !t.hidden; pop(); }
     });
+
     const start = parseInt(location.hash.slice(1), 10);
     show(isNaN(start) ? 0 : start);
   }
@@ -180,7 +295,7 @@ const L = (() => {
       if (!moved && Math.hypot(dx, dy) < 8) return;
       moved = true;
       c.classList.add('dragging');
-      c.style.transform = `translate(${dx}px,${dy}px)`;
+      c.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
     });
     c.addEventListener('pointerup', e => {
       if (!active) return;
@@ -212,57 +327,94 @@ const L = (() => {
     node.addEventListener('pointercancel', () => { st = null; cb.cancel && cb.cancel(); });
   }
 
-  /* ---------- games ---------- */
-  function quiz(box, items, key) {
-    let solved = 0, first = 0;
-    const score = h('p', 'big');
-    items.forEach(([q, opts, why, hint], i) => {
-      const d = h('div', 'q', `<p><b>${i + 1}. ${q}</b></p>`);
-      const info = h('div', 'box'); info.hidden = true;
-      let tries = 0, done = false;
-      shuffle(opts.map((t, j) => [t, j])).forEach(([t, j]) => {
-        const b = h('button', 'opt', t);
-        b.onclick = () => {
-          if (done) return;
-          tries++;
-          if (j === 0) {
-            done = true; solved++; if (tries === 1) first++;
-            b.classList.add('right'); good();
-            say(info, '✅ ' + why, 'good');
-            score.textContent = `প্রথম চেষ্টায় ঠিক: ${first} / ${items.length}`;
-            if (solved === items.length) { win(key); score.textContent += first === items.length ? ' 🏆' : ''; }
-          } else {
-            b.classList.add('wrong'); bad(); shake(b);
-            say(info, '❌ এটা নয়। আবার ভাবো।' + (hint ? ' 💡 ' + hint : ''), 'bad');
-          }
-        };
-        d.append(b);
+  /* ---------- upgraded Smart Quiz (hints, streak flames, missed retry) ---------- */
+  function quiz(box, items, key, starLabel) {
+    const tags = ['ক', 'খ', 'গ', 'ঘ'];
+    function renderQuiz(subset, isRetry = false) {
+      box.innerHTML = '';
+      let solved = 0, first = 0, streak = 0;
+      const missed = [];
+      const head = h('div', 'quiz-head', `<span style="font-weight:700;color:var(--muted)">সমাধান: ${BN(0)} / ${BN(subset.length)}</span><span class="streak"></span>`);
+      const bar = h('div', 'meter', '<i style="width:0%"></i>');
+      const list = h('div');
+      const footer = h('div', 'box');
+      footer.hidden = true;
+      box.append(head, bar, list, footer);
+
+      const statEl = head.firstElementChild;
+      const streakEl = head.lastElementChild;
+      const barFill = bar.querySelector('i');
+
+      subset.forEach((item, i) => {
+        const [q, opts, why, hint] = item;
+        const d = h('div', 'q', `<p style="margin:0 0 8px"><span class="q-num">${BN(i + 1)}</span><b>${q}</b></p>`);
+        const info = h('div', 'box'); info.hidden = true;
+        let tries = 0, done = false;
+        shuffle(opts.map((t, j) => [t, j])).forEach(([t, j], oi) => {
+          const b = h('button', 'opt', `<span class="opt-tag">${tags[oi] || BN(oi + 1)}</span><span>${t}</span>`);
+          b.onclick = () => {
+            if (done) return;
+            tries++;
+            if (j === 0) {
+              done = true; solved++;
+              if (tries === 1) { first++; streak++; } else { streak = 0; }
+              b.classList.add('right'); good();
+              say(info, '✅ ' + why, 'good');
+              statEl.textContent = `সমাধান: ${BN(solved)} / ${BN(subset.length)} · প্রথম চেষ্টায়: ${BN(first)}`;
+              barFill.style.width = (solved / subset.length * 100) + '%';
+              if (streak >= 2) { streakEl.textContent = `🔥 টানা ${BN(streak)}টি ঠিক!`; streakEl.classList.add('on'); }
+              else streakEl.classList.remove('on');
+              if (solved === subset.length) {
+                if (!isRetry) win(key, starLabel || 'কুইজ জয়!');
+                else { fanfare(); confetti(22); }
+                say(footer, first === subset.length
+                  ? `🏆 অসাধারণ! সবগুলো (${BN(subset.length)}/${BN(subset.length)}) প্রথম চেষ্টাতেই ঠিক হয়েছে!`
+                  : `🎉 দারুণ চেষ্টা! প্রথম চেষ্টায় ঠিক হয়েছে ${BN(first)} / ${BN(subset.length)}টি।`, 'good');
+                if (missed.length > 0) {
+                  const row = h('div', 'row');
+                  const retryBtn = h('button', 'fill', `🔁 যে ${BN(missed.length)}টিতে ভুল হয়েছিল, আবার ঝালাই করো`);
+                  retryBtn.onclick = () => { pop(); renderQuiz([...missed], true); };
+                  row.append(retryBtn);
+                  footer.append(row);
+                }
+              }
+            } else {
+              streak = 0; streakEl.classList.remove('on');
+              if (tries === 1) missed.push(item);
+              b.classList.add('wrong'); b.disabled = true; bad(); shake(b);
+              say(info, '❌ এটা নয়, আরেকবার ভাবো!' + (hint ? `<br>💡 <b>ইঙ্গিত:</b> ${hint}` : ''), 'bad');
+            }
+          };
+          d.append(b);
+        });
+        d.append(info);
+        list.append(d);
       });
-      d.append(info);
-      box.append(d);
-    });
-    box.append(score);
+    }
+    renderQuiz(items);
   }
 
-  function sort(box, { buckets, items, key, done }) {
+  /* ---------- drag / tap sorter with streaks ---------- */
+  function sort(box, { buckets, items, key, starLabel, done }) {
     const pool = h('div', 'pool'), wrap = h('div', 'buckets'), fb = h('div', 'box');
     fb.hidden = true;
-    let sel = null, left = items.length, miss = 0;
+    let sel = null, left = items.length, miss = 0, streak = 0;
     const select = c => { pool.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c)); sel = c; };
     function place(c, b) {
       select(null);
       if (!b) return;
       if (c.dataset.b === b.dataset.b) {
         b.querySelector('.bin').append(c);
-        c.classList.add('ok'); good();
-        say(fb, '✅ ' + (c.dataset.why || 'ঠিক!'), 'good');
+        c.classList.add('ok'); streak++; good();
+        const bonus = streak >= 3 ? ` &nbsp;🔥 টানা ${BN(streak)}টি!` : '';
+        say(fb, '✅ ' + (c.dataset.why || 'ঠিক!') + bonus, 'good');
         if (--left === 0) {
-          win(key);
-          say(fb, miss ? `🎉 সব শেষ! ভুল হয়েছিল ${miss}টি। আরেকবার খেললে আরও পাকা হবে।` : '🎉 একটাও ভুল নেই! দারুণ!', 'good');
+          win(key, starLabel || 'সাজানো সম্পন্ন!');
+          say(fb, miss ? `🎉 সব শেষ! ভুল হয়েছিল ${BN(miss)}টি। আরেকবার খেললে আরও পাকা হবে।` : '🏆 একটাও ভুল নেই! দারুণ!', 'good');
           done && done(miss);
         }
       } else {
-        miss++; bad(); shake(c);
+        miss++; streak = 0; bad(); shake(c);
         say(fb, '❌ এই ঘরে নয়। আবার ভাবো।' + (c.dataset.hint ? ' 💡 ' + c.dataset.hint : ''), 'bad');
       }
     }
@@ -279,7 +431,7 @@ const L = (() => {
       if (why) c.dataset.why = why;
       if (hint) c.dataset.hint = hint;
       pool.append(c);
-      draggable(c, t2 => place(c, t2 && t2.closest('.bucket')), () => select(sel === c ? null : c));
+      draggable(c, t2 => place(c, t2 && t2.closest('.bucket')), () => { pop(); select(sel === c ? null : c); });
     });
     box.append(h('p', 'tip', '👆 টেনে সঠিক ঘরে ফেলো (অথবা আগে চিপে, তারপর ঘরে চাপ দাও)'), pool, wrap, fb);
   }
@@ -295,11 +447,11 @@ const L = (() => {
         if (i === next) {
           next++;
           c.classList.add('ok');
-          c.innerHTML = `<b class="num">${next}</b> ${t}`;
+          c.innerHTML = `<b class="num">${BN(next)}</b> ${t}`;
           seq.append(c); pop();
-          if (next === items.length) { win(key); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
+          if (next === items.length) { win(key, 'সঠিক ক্রম!'); say(fb, '🎉 একদম ঠিক ক্রমে সাজিয়েছ!', 'good'); done && done(); }
           else fb.hidden = true;
-        } else { bad(); shake(c); say(fb, `❌ এটা ${next + 1} নম্বর নয়। আবার ভাবো।`, 'bad'); }
+        } else { bad(); shake(c); say(fb, `❌ এটা ${BN(next + 1)} নম্বর নয়। আবার ভাবো।`, 'bad'); }
       };
       pool.append(c);
     });
@@ -327,7 +479,7 @@ const L = (() => {
           const cc = colors[n % colors.length];
           [selL, b].forEach(x => { x.classList.add('ok'); x.classList.remove('sel'); x.style.background = cc; });
           n++; good(); selL = null; fb.hidden = true;
-          if (n === pairs.length) { win(key); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
+          if (n === pairs.length) { win(key, 'সব জোড়া মিলেছে!'); say(fb, '🎉 সব জোড়া মিলে গেছে!', 'good'); done && done(); }
         } else { bad(); shake(b); say(fb, '❌ এই জোড়া মেলে না। আবার চেষ্টা করো।', 'bad'); }
       };
       return b;
@@ -347,7 +499,7 @@ const L = (() => {
     btn.onclick = () => {
       const s = list[i];
       s.run && s.run();
-      if (s.text) out.append(h('div', 'box info', s.text));
+      if (s.text) out.append(h('div', 'box info pop-in', s.text));
       i++; pop();
       if (i < list.length) set(); else { btn.hidden = true; again.hidden = false; win(key); }
     };
@@ -363,9 +515,9 @@ const L = (() => {
     const wrap = h('div', 'bars'), fb = h('div', 'box');
     fb.hidden = true;
     const rows = [...data].sort((a, b) => b[1] - a[1]).map(([lab, v]) => {
-      const r = h('button', 'barrow', `<span>${lab}</span><span class="track"><i></i></span><b>${v}${unit}</b>`);
+      const r = h('button', 'barrow', `<span>${lab}</span><span class="track"><i></i></span><b>${BN(v)}${unit}</b>`);
       r.dataset.w = v / max * 100;
-      r.onclick = () => { rows.forEach(x => x.classList.toggle('sel', x === r)); say(fb, `<b>${lab}: ${v}${unit}</b>` + (detail[lab] ? '<br>' + detail[lab] : ''), 'info'); pop(); };
+      r.onclick = () => { rows.forEach(x => x.classList.toggle('sel', x === r)); say(fb, `<b>${lab}: ${BN(v)}${unit}</b>` + (detail[lab] ? '<br>' + detail[lab] : ''), 'info'); pop(); };
       wrap.append(r);
       return r;
     });
@@ -384,7 +536,7 @@ const L = (() => {
     let pi = 0, co = [];
     const solved = new Set();
     const head = h('p', 'big'), eq = h('div', 'eqb'), tally = h('div', 'tally'), fb = h('div', 'box'), ctl = h('div', 'row');
-    const see = h('div', null, `<svg viewBox="0 0 320 100" aria-label="দাঁড়িপাল্লা"><polygon points="160,58 145,92 175,92" fill="#a78bfa"/><g class="beam" style="transform-origin:160px 56px;transition:transform .5s"><rect x="50" y="52" width="220" height="8" rx="4" fill="#7c3aed"/><path d="M50 56 l-30 26 h60 z" fill="#fbcfe8"/><path d="M270 56 l-30 26 h60 z" fill="#bfdbfe"/><text class="tl" x="50" y="78" text-anchor="middle" font-size="13" font-weight="700"></text><text class="tr" x="270" y="78" text-anchor="middle" font-size="13" font-weight="700"></text></g><text x="160" y="22" text-anchor="middle" font-size="13" class="st"></text></svg>`);
+    const see = h('div', 'lab-stage', `<svg viewBox="0 0 340 106" aria-label="দাঁড়িপাল্লা"><polygon points="170,62 154,96 186,96" fill="#a78bfa"/><g class="beam" style="transform-origin:170px 60px;transition:transform .55s cubic-bezier(.34,1.4,.64,1)"><rect x="52" y="56" width="236" height="8" rx="4" fill="#7c3aed"/><path d="M52 60 l-30 26 h60 z" fill="#fbcfe8"/><path d="M288 60 l-30 26 h60 z" fill="#bfdbfe"/><text class="tl" x="52" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#831843"></text><text class="tr" x="288" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a"></text></g><text x="170" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#475569" class="st"></text></svg>`);
     const hint = h('button', null, '💡 ইঙ্গিত'), reset = h('button', null, '↺ শুরু'), prev = h('button', null, '← আগেরটা'), next = h('button', 'fill', 'পরেরটা →');
     ctl.append(prev, hint, reset, next);
     box.append(head, see, eq, h('p', 'tip', '▲▼ চেপে সামনের বড় সংখ্যা বদলাও। নিচে দুই পাশের পরমাণু গোনা আছে।'), tally, fb, ctl);
@@ -404,7 +556,7 @@ const L = (() => {
     }
     function draw() {
       const p = puzzles[pi], nL = p.L.length;
-      head.textContent = `সমীকরণ ${pi + 1} / ${puzzles.length}` + (p.title ? ' · ' + p.title : '');
+      head.textContent = `সমীকরণ ${BN(pi + 1)} / ${BN(puzzles.length)}` + (p.title ? ' · ' + p.title : '');
       eq.innerHTML = '';
       [...p.L, ...p.R].forEach((s, j) => {
         if (j === nL) eq.append(h('span', null, p.arrow || '->'));
@@ -426,17 +578,17 @@ const L = (() => {
         const a = l[e] || 0, b = r[e] || 0;
         nl += a; nr += b;
         if (a !== b) ok = false;
-        tally.append(h('b', null, e), h('div', 'side', balls(e, a) + ` <small>${a}</small>`), h('span', 'mark', a === b ? '✅' : '❌'), h('div', 'side r', balls(e, b) + ` <small>${b}</small>`));
+        tally.append(h('b', null, e), h('div', 'side', balls(e, a) + ` <small>${BN(a)}</small>`), h('span', 'mark', a === b ? '✅' : '❌'), h('div', 'side r', balls(e, b) + ` <small>${BN(b)}</small>`));
       });
       const svg = see.querySelector('svg');
       svg.querySelector('.beam').style.transform = `rotate(${ok ? 0 : clamp((nr - nl) * 4, -14, 14) || (nl === nr ? 4 : 0)}deg)`;
-      svg.querySelector('.tl').textContent = `বামে ${nl}`;
-      svg.querySelector('.tr').textContent = `ডানে ${nr}`;
-      svg.querySelector('.st').textContent = ok ? '⚖️ সমান! পরমাণু হারায়নি, নতুনও আসেনি' : 'মোট পরমাণু (প্রতিটি মৌল আলাদা করে মিলতে হবে)';
+      svg.querySelector('.tl').textContent = `বামে ${BN(nl)}`;
+      svg.querySelector('.tr').textContent = `ডানে ${BN(nr)}`;
+      svg.querySelector('.st').textContent = ok ? '⚖️ সমান! পরমাণু হারায়নি, নতুনও আসেনি ✨' : 'মোট পরমাণু (প্রতিটি মৌল আলাদা করে মিলতে হবে)';
       const g = co.reduce(gcd);
-      if (ok && g > 1) { say(fb, `প্রায় হয়েছে! দুই পাশ মিলেছে, কিন্তু সব সংখ্যাকে ${g} দিয়ে ভাগ করা যায়। সবচেয়ে ছোট সংখ্যাগুলো দিয়ে লেখো।`, 'warn'); fb.dataset.auto = '1'; }
+      if (ok && g > 1) { say(fb, `প্রায় হয়েছে! দুই পাশ মিলেছে, কিন্তু সব সংখ্যাকে ${BN(g)} দিয়ে ভাগ করা যায়। সবচেয়ে ছোট সংখ্যাগুলো দিয়ে লেখো।`, 'warn'); fb.dataset.auto = '1'; }
       else if (ok) {
-        if (!solved.has(pi)) { solved.add(pi); win(kp + pi); }
+        if (!solved.has(pi)) { solved.add(pi); win(kp + pi, 'সমীকরণ সমতা!'); }
         say(fb, '🎉 মিলে গেছে! ' + (p.done || ''), 'good'); fb.dataset.auto = '1';
         head.textContent += ' ✅';
       } else if (fb.dataset.auto === '1') { fb.hidden = true; fb.dataset.auto = ''; }
@@ -449,19 +601,21 @@ const L = (() => {
     return { load };
   }
 
-  /* ---------- electrolysis / plating cell (two electrodes in a solution) ---------- */
+  /* ---------- electrolysis / plating cell (with glowing ion motion & coating) ---------- */
   function cell(box, cfg) {
     const svgNS = 'http://www.w3.org/2000/svg';
+    const stage = h('div', 'lab-stage');
     const svg = document.createElementNS(svgNS, 'svg');
-    svg.setAttribute('viewBox', '0 0 360 300');
+    svg.setAttribute('viewBox', '0 0 360 304');
+    stage.append(svg);
     const fb = h('div', 'box'), row = h('div', 'row');
     fb.hidden = true;
     const run = h('button', 'fill', '⚡ বিদ্যুৎ চালু করো'), again = h('button', null, '↺ আবার');
     row.append(run, again);
-    box.append(h('p', 'tip', '👆 প্রতিটি দণ্ডে চাপ দিয়ে ঠিক করো কোনটা ব্যাটারির + আর কোনটা − প্রান্তে যাবে'), svg, row, fb);
+    box.append(h('p', 'tip', '👆 প্রতিটি দণ্ডে চাপ দিয়ে ঠিক করো কোনটা ব্যাটারির + আর কোনটা − প্রান্তে যাবে'), stage, row, fb);
     const X = { A: 105, B: 255 };
-    let pol, coat, diss, ions, mud, t, running, last;
-    function reset() { pol = { A: null, B: null }; coat = { A: 0, B: 0 }; diss = { A: 0, B: 0 }; ions = []; mud = []; t = 0; running = false; fb.hidden = true; run.disabled = false; draw(); }
+    let pol, coat, diss, ions, mud, sparks, t, running, last;
+    function reset() { pol = { A: null, B: null }; coat = { A: 0, B: 0 }; diss = { A: 0, B: 0 }; ions = []; mud = []; sparks = []; t = 0; running = false; fb.hidden = true; run.disabled = false; draw(); }
     function electrode(k) {
       const e = cfg[k], x = X[k], other = k === 'A' ? 'B' : 'A';
       const w = e.w * (1 - .6 * diss[k]) + coat[k] * 8;
@@ -470,19 +624,21 @@ const L = (() => {
       let shape;
       if (e.key) shape = `<circle cx="${x}" cy="96" r="${16 + coat[k] * 3}" fill="none" stroke="${fill}" stroke-width="${9 * (1 - .6 * diss[k]) + coat[k] * 3}"/><rect x="${x - w / 2}" y="110" width="${w}" height="130" rx="3" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="200" width="${14 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/><rect x="${x + w / 2 - 2}" y="220" width="${10 * (1 - .6 * diss[k]) + coat[k] * 3}" height="10" fill="${fill}"/>`;
       else shape = `<rect x="${x - w / 2}" y="70" width="${w}" height="180" rx="4" fill="${fill}" stroke="#0003"/>` + (e.dirty ? [0, 1, 2, 3, 4, 5].map(i => `<circle cx="${x - w / 2 + 4 + (i % 2) * (w - 8)}" cy="${140 + i * 18}" r="${3 * (1 - diss[k])}" fill="#1f2937"/>`).join('') : '');
-      return `<g class="tap" data-e="${k}">${shape}<rect x="${x - 60}" y="252" width="120" height="44" fill="transparent"/><text x="${x}" y="268" text-anchor="middle" font-size="13" font-weight="700">${e.name}</text><text x="${x}" y="288" text-anchor="middle" font-size="13" fill="${pol[k] ? (pol[k] === '+' ? '#dc2626' : '#1f2937') : '#d97706'}">${label}</text></g>`;
+      return `<g class="tap" data-e="${k}">${shape}<rect x="${x - 60}" y="252" width="120" height="46" fill="transparent"/><text x="${x}" y="269" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${e.name}</text><text x="${x}" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="${pol[k] ? (pol[k] === '+' ? '#dc2626' : '#1d4ed8') : '#d97706'}">${label}</text></g>`;
     }
     function draw() {
-      let s = `<rect x="150" y="8" width="60" height="28" rx="5" fill="#fbbf24" stroke="#92400e"/><text x="163" y="28" font-size="18" font-weight="800" fill="#dc2626">+</text><text x="190" y="28" font-size="18" font-weight="800">−</text>`;
+      let s = `<rect x="148" y="8" width="64" height="28" rx="6" fill="#fbbf24" stroke="#92400e" stroke-width="1.8"/><text x="163" y="28" font-size="18" font-weight="800" fill="#dc2626">+</text><text x="191" y="28" font-size="18" font-weight="800" fill="#1e293b">−</text>`;
       ['A', 'B'].forEach(k => {
         if (!pol[k]) return;
         const tx = pol[k] === '+' ? 160 : 200;
-        s += `<polyline points="${X[k]},${cfg[k].key ? 80 : 70} ${X[k]},45 ${tx},45 ${tx},36" fill="none" stroke="${pol[k] === '+' ? '#dc2626' : '#1f2937'}" stroke-width="3"/>`;
+        const wireCls = running ? 'stroke-dasharray="6 4" class="flow-dash"' : '';
+        s += `<polyline points="${X[k]},${cfg[k].key ? 80 : 70} ${X[k]},45 ${tx},45 ${tx},36" fill="none" stroke="${pol[k] === '+' ? '#dc2626' : '#1e293b'}" stroke-width="3" ${wireCls}/>`;
       });
-      s += `<rect x="40" y="120" width="280" height="128" rx="8" fill="${cfg.sol}" opacity=".55"/><path d="M38 100 V250 H322 V100" fill="none" stroke="#64748b" stroke-width="3"/><text x="180" y="240" text-anchor="middle" font-size="12" fill="#1e3a8a">${cfg.solName}</text>`;
+      s += `<rect x="40" y="120" width="280" height="128" rx="8" fill="${cfg.sol}" opacity=".55"/><path d="M38 100 V250 H322 V100" fill="none" stroke="#64748b" stroke-width="3"/><text x="180" y="241" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">${cfg.solName}</text>`;
       s += electrode('A') + electrode('B');
       mud.forEach(m => { s += `<circle cx="${m.x}" cy="${m.y}" r="3" fill="#1f2937"/>`; });
-      ions.forEach(i => { s += `<g><circle cx="${i.x}" cy="${i.y}" r="10" fill="${i.c}" stroke="#fff" stroke-width="1.5"/><text x="${i.x}" y="${i.y + 3.5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${i.l}</text></g>`; });
+      ions.forEach(i => { s += `<g><circle cx="${i.x}" cy="${i.y}" r="12" fill="${i.c}" opacity=".22"/><circle cx="${i.x}" cy="${i.y}" r="9.5" fill="${i.c}" stroke="#fff" stroke-width="1.5"/><text x="${i.x}" y="${i.y + 3.5}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff">${i.l}</text></g>`; });
+      sparks.forEach(p => { s += `<circle cx="${p.x}" cy="${p.y}" r="${p.r}" fill="#fde047" opacity="${p.a}"/>`; });
       svg.innerHTML = s;
       fmtTree(svg);
     }
@@ -497,18 +653,27 @@ const L = (() => {
     function frame(now) {
       if (!running) return;
       const dt = Math.min(50, now - (last || now)); last = now;
-      t += dt / 7000;
+      t += dt / 6800;
       const an = pol.A === '+' ? 'A' : 'B', ca = an === 'A' ? 'B' : 'A';
       diss[an] = Math.min(1, t);
-      if (Math.random() < .12) ions.push({ x: X[an] + (ca === 'B' ? 12 : -12), y: 140 + Math.random() * 90, c: cfg[an].ionColor || '#2563eb', l: cfg[an].ion });
-      if (cfg[an].dirty && Math.random() < .05) mud.push({ x: X[an] - 10 + Math.random() * 20, y: 244 - Math.random() * 3 });
-      ions.forEach(i => { i.x += (X[ca] - i.x > 0 ? 1 : -1) * dt * .09; });
-      ions = ions.filter(i => { if (Math.abs(i.x - X[ca]) < cfg[ca].w / 2 + 8) { coat[ca] = Math.min(1, coat[ca] + .015); return false; } return true; });
+      if (Math.random() < .14) ions.push({ x: X[an] + (ca === 'B' ? 12 : -12), y: 138 + Math.random() * 90, vy: (Math.random() - .5) * .02, c: cfg[an].ionColor || '#2563eb', l: cfg[an].ion });
+      if (cfg[an].dirty && Math.random() < .06) mud.push({ x: X[an] - 12 + Math.random() * 24, y: 244 - Math.random() * 4 });
+      ions.forEach(i => { i.x += (X[ca] - i.x > 0 ? 1 : -1) * dt * .095; i.y += Math.sin(now / 260 + i.x * .05) * .25; });
+      ions = ions.filter(i => {
+        if (Math.abs(i.x - X[ca]) < cfg[ca].w / 2 + 8) {
+          coat[ca] = Math.min(1, coat[ca] + .018);
+          sparks.push({ x: i.x, y: i.y, r: 4, a: .9 });
+          return false;
+        }
+        return true;
+      });
+      sparks.forEach(p => { p.r += dt * .01; p.a -= dt * .0025; });
+      sparks = sparks.filter(p => p.a > 0);
       draw();
       if (t >= 1) {
-        running = false; ions = []; draw();
+        running = false; ions = []; sparks = []; draw();
         const ok = pol.A === cfg.want;
-        if (ok) { win(cfg.key); say(fb, cfg.ok, 'good'); } else { bad(); say(fb, cfg.wrong, 'bad'); }
+        if (ok) { win(cfg.key, 'তড়িৎ বিশ্লেষণ সফল!'); say(fb, cfg.ok, 'good'); } else { bad(); say(fb, cfg.wrong, 'bad'); }
         return;
       }
       requestAnimationFrame(frame);
@@ -523,5 +688,5 @@ const L = (() => {
     reset();
   }
 
-  return { init, show, f, fmtTree, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h };
+  return { init, show, f, fmtTree, BN, atoms, at, ball, col, mix, tone, good, bad, pop, fanfare, confetti, win, star, showToast, say, shake, shuffle, clamp, visible, draggable, drag, svgPt, quiz, sort, order, match, steps, bars, balancer, cell, $, h, M: typeof M !== 'undefined' ? M : null };
 })();

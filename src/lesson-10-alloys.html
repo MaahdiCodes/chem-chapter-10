@@ -24,7 +24,7 @@
   <h2>খাঁটি সোনার গয়না হয় না কেন? 💍</h2>
   <p>খাঁটি তামা, খাঁটি সোনা, খাঁটি লোহা: সবই বেশ <b>নরম</b>। একটু চাপেই বেঁকে যায়। কেন? ভেতরে উঁকি দিই!</p>
   <p class="tip">👆 ছবিতে চাপ দিয়ে উপরের স্তরে ধাক্কা দাও</p>
-  <svg id="layers" viewBox="0 0 360 200" aria-label="পরমাণুর স্তর"></svg>
+  <div class="lab-stage"><svg id="layers" viewBox="0 0 360 200" aria-label="পরমাণুর স্তর"></svg></div>
   <div class="row"><button id="addSn">➕ কিছু টিন (Sn) পরমাণু মেশাও</button></div>
   <div class="box" id="layOut">এখন শুধু কপার (Cu) পরমাণু, সব একই মাপের।</div>
 </section>
@@ -95,7 +95,7 @@
 
 </main>
 <script>
-L.init({ id: 'l10', title: 'পাঠ ১০: সংকর ধাতু', color: '#a16207', next: 'lesson-11-corrosion.html' });
+L.init({ id: 'l10', tag: 'অধ্যায় ১০ · পাঠ ১০', title: 'পাঠ ১০: সংকর ধাতু', color: '#a16207', next: 'lesson-11-corrosion.html' });
 const $ = L.$;
 const COLORS = { Fe: '#9ca3af', C: '#374151', Cr: '#a5b4fc', Ni: '#d1d5db', Cu: '#f97316', Zn: '#cbd5e1', Sn: '#e5e7eb', Al: '#e2e8f0', 'Mg+Mn+Fe': '#a3a3a3', Au: '#facc15', other: '#fb923c' };
 const NAMES = { Fe: 'লোহা', C: 'কার্বন', Cr: 'ক্রোমিয়াম', Ni: 'নিকেল', Cu: 'কপার', Zn: 'জিংক', Sn: 'টিন', Al: 'অ্যালুমিনিয়াম', 'Mg+Mn+Fe': 'Mg, Mn, Fe', Au: 'সোনা', other: 'কপার ও অন্যান্য' };

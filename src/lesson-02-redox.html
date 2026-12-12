@@ -38,7 +38,8 @@
   <p class="tip">মনে রাখার কৌশল: <b>"জা-হা, বি-পে"</b> (জারণ = হারানো, বিজারণ = পাওয়া)</p>
   <p>এবার নিজে করে দেখো। ম্যাগনেসিয়ামের (Mg) বাইরের স্তরে <b>2টি</b> ইলেকট্রন, অক্সিজেনের (O) বাইরে <b>6টি</b>। অক্সিজেনের দরকার আরও 2টি।</p>
   <p class="tip">👆 Mg-এর নীল ইলেকট্রন <b>টেনে</b> O-এর ফাঁকা ঘরে নিয়ে যাও (চাপ দিলেও যাবে)</p>
-  <svg id="mgo" viewBox="0 0 400 230" aria-label="ম্যাগনেসিয়াম থেকে অক্সিজেনে ইলেকট্রন যাওয়া"></svg>
+  <div class="lab-stage"><svg id="mgo" viewBox="0 0 400 245" aria-label="ম্যাগনেসিয়াম থেকে অক্সিজেনে ইলেকট্রন যাওয়া"></svg></div>
+  <div class="row"><button class="fill" id="mgoAuto">⚡ ইলেকট্রন পাঠাও</button><button id="mgoReset">↺ আবার</button></div>
   <div id="mgoLog"></div>
   <div id="mgoDone" hidden>
     <div class="eq">Mg -> Mg^2+ + 2e- <small>🔴 Mg ইলেকট্রন হারাল = <b>জারণ</b></small></div>
@@ -67,7 +68,7 @@
   <h2>পুরোনো সংজ্ঞা: অক্সিজেন চুরি 🕵️</h2>
   <p>আগে বিজ্ঞানীরা জারণ-বিজারণ বুঝতেন অক্সিজেন দিয়ে। ধাতু নিষ্কাশনে এটা খুব কাজে লাগে।</p>
   <p class="tip">👆 জিংক অক্সাইড (ZnO) থেকে লাল <b>O</b> টেনে কার্বনের (C) কাছে নিয়ে যাও</p>
-  <svg id="steal" viewBox="0 0 400 190" aria-label="ZnO থেকে কার্বন অক্সিজেন নিয়ে নিচ্ছে"></svg>
+  <div class="lab-stage"><svg id="steal" viewBox="0 0 400 205" aria-label="ZnO থেকে কার্বন অক্সিজেন নিয়ে নিচ্ছে"></svg></div>
   <div id="stealOut"></div>
   <table>
     <tr><th></th><th>অক্সিজেন দিয়ে</th><th>ইলেকট্রন দিয়ে</th></tr>
@@ -81,7 +82,7 @@
   <h2>ধাতুর জীবনচক্র ♻️</h2>
   <p>আকরিকে লোহা থাকে <b>Fe^3+ আয়ন</b> হয়ে। ধাতু বানাতে হলে ইলেকট্রন ফিরিয়ে দিতে হবে।</p>
   <p class="tip">👆 নিচের বোতাম দিয়ে লোহাকে ধাতু বানাও, তারপর আবার মরিচা ধরাও</p>
-  <svg id="cycle" viewBox="0 0 360 230" aria-label="লোহা আয়ন ও ধাতুর মধ্যে পরিবর্তন"></svg>
+  <div class="lab-stage"><svg id="cycle" viewBox="0 0 360 235" aria-label="লোহা আয়ন ও ধাতুর মধ্যে পরিবর্তন"></svg></div>
   <p class="big" id="cycleName"></p>
   <div class="row"><button class="fill" id="giveE">➕ একটি e⁻ দাও</button><button id="rust">💧 বাতাস-পানিতে রাখো</button></div>
   <div id="cycleOut" class="box">শুরুতে: আকরিকের মধ্যে Fe^3+ আয়ন।</div>
@@ -103,60 +104,100 @@
 
 </main>
 <script>
-L.init({ id: 'l2', title: 'পাঠ ২: জারণ ও বিজারণ', color: '#e11d48', next: 'lesson-03-formula.html' });
+L.init({ id: 'l2', tag: 'ভিত্তি পাঠ ২ / ৪', title: 'পাঠ ২: জারণ ও বিজারণ', color: '#e11d48', next: 'lesson-03-formula.html' });
 const $ = L.$;
 
-/* ---- Mg gives 2 electrons to O ---- */
+/* ---- Mg gives 2 electrons to O (Choreographed Arc Flight) ---- */
 (() => {
   const svg = $('mgo'), rad = d => d * Math.PI / 180;
-  const MG = [95, 115], O = [305, 115];
-  const slots = [0, 45, 90, 135, 180, 225, 270, 315].map(a => [O[0] + 52 * Math.cos(rad(a)), O[1] + 52 * Math.sin(rad(a))]);
+  const MG = [95, 126], O = [305, 126];
+  const slots = [0, 45, 90, 135, 180, 225, 270, 315].map(a => [O[0] + 54 * Math.cos(rad(a)), O[1] + 54 * Math.sin(rad(a))]);
   const free = [slots[4], slots[5]];
-  let n = 0;
-  let s = '';
-  [[MG, 26, 2], [MG, 44, 8], [O, 28, 2]].forEach(([c, r, k]) => {
-    s += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="none" stroke="#ddd" stroke-dasharray="3 3"/>`;
-    for (let i = 0; i < k; i++) s += `<circle cx="${c[0] + r * Math.cos(2 * Math.PI * i / k)}" cy="${c[1] + r * Math.sin(2 * Math.PI * i / k)}" r="5" fill="#93c5fd"/>`;
-  });
-  s += `<circle id="mgRing" cx="${MG[0]}" cy="${MG[1]}" r="66" fill="none" stroke="#f472b6" stroke-width="2" stroke-dasharray="5 4"/><circle cx="${O[0]}" cy="${O[1]}" r="52" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 4"/>`;
-  [0, 1, 2, 3, 6, 7].forEach(i => { s += `<circle cx="${slots[i][0]}" cy="${slots[i][1]}" r="8" fill="#2563eb"/>`; });
-  free.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#fff" stroke="#e11d48" stroke-width="2" stroke-dasharray="3 2" class="glow"/>`; });
-  s += `<circle cx="${MG[0]}" cy="${MG[1]}" r="17" fill="#4ade80"/><text id="mgT" x="${MG[0]}" y="${MG[1] + 6}" text-anchor="middle" font-weight="800" font-size="16">Mg</text>`;
-  s += `<circle cx="${O[0]}" cy="${O[1]}" r="17" fill="#ef4444"/><text id="oT" x="${O[0]}" y="${O[1] + 6}" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">O</text>`;
-  s += `<text x="${MG[0]}" y="215" text-anchor="middle" font-size="14">ম্যাগনেসিয়াম</text><text x="${O[0]}" y="215" text-anchor="middle" font-size="14">অক্সিজেন</text>`;
-  const start = [[MG[0] + 66 * Math.cos(rad(-25)), MG[1] + 66 * Math.sin(rad(-25))], [MG[0] + 66 * Math.cos(rad(25)), MG[1] + 66 * Math.sin(rad(25))]];
-  start.forEach((p, i) => { s += `<g class="el tap" data-i="${i}" style="transform:translate(${p[0]}px,${p[1]}px)"><circle r="20" fill="transparent"/><circle r="9" fill="#2563eb" stroke="#e11d48" stroke-width="3"/></g>`; });
-  svg.innerHTML = s;
-  const log = $('mgoLog');
-  const names = { mg: ['Mg', 'Mg^+', 'Mg^2+'], o: ['O', 'O^-', 'O^2-'] };
-  function send(g) {
-    if (g.dataset.sent) return;
-    g.dataset.sent = 1;
-    const p = free[n];
-    g.style.transform = `translate(${p[0]}px,${p[1]}px)`;
-    g.style.cursor = 'default';
-    n++;
-    $('mgT').textContent = names.mg[n];
-    $('oT').textContent = names.o[n];
-    L.good();
-    log.append(L.h('div', 'box', `<span class="red">🔴 Mg একটি ইলেকট্রন <b>হারাল</b> → জারণ</span><br><span class="blue">🔵 O একটি ইলেকট্রন <b>পেল</b> → বিজারণ</span>`));
-    if (n === 2) {
-      $('mgRing').style.opacity = 0;
-      setTimeout(() => { $('mgoDone').hidden = false; L.win('mgo'); }, 700);
-    }
-  }
-  svg.querySelectorAll('.el').forEach((g, i) => {
-    L.drag(g, svg, {
-      start() { g.style.transition = 'none'; },
-      move(p) { if (!g.dataset.sent) g.style.transform = `translate(${p.x}px,${p.y}px)`; },
-      end(p, tap) {
-        g.style.transition = '';
-        if (g.dataset.sent) return;
-        if (tap || p.x > 220) send(g);
-        else { g.style.transform = `translate(${start[i][0]}px,${start[i][1]}px)`; L.bad(); }
-      }
+  const start = [[MG[0] + 66 * Math.cos(rad(-26)), MG[1] + 66 * Math.sin(rad(-26))], [MG[0] + 66 * Math.cos(rad(26)), MG[1] + 66 * Math.sin(rad(26))]];
+  let n = 0, busy = false;
+  const ch = M.choreo();
+  const names = { mg: ['Mg', 'Mg⁺', 'Mg²⁺'], o: ['O', 'O⁻', 'O²⁻'] };
+
+  function build() {
+    ch.clear(); n = 0; busy = false;
+    $('mgoLog').innerHTML = ''; $('mgoDone').hidden = true;
+    $('mgoAuto').disabled = false; $('mgoAuto').textContent = '⚡ একটি ইলেকট্রন পাঠাও';
+    let s = '';
+    [[MG, 26, 2], [MG, 44, 8], [O, 28, 2]].forEach(([c, r, k]) => {
+      s += `<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="none" stroke="#ddd" stroke-dasharray="3 3"/>`;
+      for (let i = 0; i < k; i++) s += `<circle cx="${c[0] + r * Math.cos(2 * Math.PI * i / k)}" cy="${c[1] + r * Math.sin(2 * Math.PI * i / k)}" r="5" fill="#93c5fd"/>`;
     });
-  });
+    s += `<path id="mgGuide" d="M ${start[0][0] + 8} ${start[0][1] - 6} Q 200 54 ${free[0][0] - 8} ${free[0][1] - 8}" fill="none" stroke="#fda4af" stroke-width="2" stroke-dasharray="5 5" class="flow-dash"/>`;
+    s += `<circle id="mgRing" cx="${MG[0]}" cy="${MG[1]}" r="66" fill="none" stroke="#f472b6" stroke-width="2.2" stroke-dasharray="5 4" style="transform-origin:${MG[0]}px ${MG[1]}px;transition:opacity .6s,transform .6s"/>`;
+    s += `<circle id="mgHalo" cx="${MG[0]}" cy="${MG[1]}" r="44" fill="none" stroke="#f59e0b" stroke-width="3.2" opacity="0" style="transition:opacity .5s"/>`;
+    s += `<circle id="oHalo" cx="${O[0]}" cy="${O[1]}" r="54" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-dasharray="5 4" style="transition:stroke .5s,stroke-width .5s"/>`;
+    [0, 1, 2, 3, 6, 7].forEach(i => { s += `<circle cx="${slots[i][0]}" cy="${slots[i][1]}" r="8" fill="#2563eb"/>`; });
+    free.forEach((p, idx) => { s += `<circle id="slot${idx}" cx="${p[0]}" cy="${p[1]}" r="10.5" fill="#fff" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="3 2" class="glow"/>`; });
+    s += `<g id="mgCore" style="transform-origin:${MG[0]}px ${MG[1]}px"><circle cx="${MG[0]}" cy="${MG[1]}" r="19" fill="#4ade80" stroke="#16a34a" stroke-width="2"/><text id="mgT" x="${MG[0]}" y="${MG[1] + 6}" text-anchor="middle" font-weight="800" font-size="15">Mg</text></g>`;
+    s += `<g id="oCore" style="transform-origin:${O[0]}px ${O[1]}px"><circle cx="${O[0]}" cy="${O[1]}" r="19" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/><text id="oT" x="${O[0]}" y="${O[1] + 6}" text-anchor="middle" font-weight="800" font-size="15" fill="#fff">O</text></g>`;
+    s += `<text id="mgSub" x="${MG[0]}" y="226" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">ম্যাগনেসিয়াম (২, ৮, ২)</text><text id="oSub" x="${O[0]}" y="226" text-anchor="middle" font-size="13.5" font-weight="600" fill="#475569">অক্সিজেন (২, ৬)</text>`;
+    s += `<g id="mgoTrail"></g>`;
+    start.forEach((p, i) => { s += `<g class="el tap" data-i="${i}" style="transform:translate(${p[0]}px,${p[1]}px)"><circle r="22" fill="transparent"/><circle r="9.5" fill="#2563eb" stroke="#e11d48" stroke-width="2.8"/><text y="4" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">−</text></g>`; });
+    svg.innerHTML = s;
+
+    svg.querySelectorAll('.el').forEach((g, i) => {
+      L.drag(g, svg, {
+        start() { if (g.dataset.sent || busy) return; g.style.transition = 'none'; },
+        move(p) { if (!g.dataset.sent && !busy) g.style.transform = `translate(${p.x}px,${p.y}px)`; },
+        end(p, tap) {
+          if (g.dataset.sent || busy) return;
+          if (tap) send(g, { x: start[i][0], y: start[i][1] });
+          else if (p.x > 205) send(g, p);
+          else { L.bad(); ch.track(M.flyArc(g, p, { x: start[i][0], y: start[i][1] }, { duration: 320, arc: 24 })); }
+        }
+      });
+    });
+  }
+
+  function send(g, fromPt) {
+    if (g.dataset.sent || busy) return;
+    g.dataset.sent = '1'; busy = true;
+    const idx = n, target = { x: free[idx][0], y: free[idx][1] };
+    L.tone([440, 587], 'sine', 0.07, 0.08);
+    ch.track(M.flyArc(g, fromPt, target, {
+      duration: 680, arc: idx === 0 ? 58 : 34, trail: $('mgoTrail'), color: '#38bdf8', endColor: '#e11d48',
+      onDone() {
+        g.style.cursor = 'default';
+        const sl = $('slot' + idx); if (sl) sl.setAttribute('opacity', '0');
+        M.burst($('mgoTrail'), target.x, target.y, { count: 9, dist: 24 });
+        n++; busy = false;
+        $('mgT').textContent = names.mg[n];
+        $('oT').textContent = names.o[n];
+        M.pulse($('mgCore'), 1.2, 320); M.pulse($('oCore'), 1.2, 320);
+        L.good();
+        $('mgoLog').append(L.h('div', 'box pop-in', `<span class="red">🔴 Mg ${L.BN(n)}টি ইলেকট্রন <b>হারাল</b> → জারণ (${names.mg[n]})</span><br><span class="blue">🔵 O ${L.BN(n)}টি ইলেকট্রন <b>পেল</b> → বিজারণ (${names.o[n]})</span>`));
+        if (n === 1) {
+          $('mgSub').textContent = 'Mg⁺ (আরও ১টি বাকি)';
+          $('oSub').textContent = 'O⁻ (আরও ১টি দরকার)';
+          $('mgoAuto').textContent = '⚡ ২য় ইলেকট্রনটিও পাঠাও';
+        }
+        if (n === 2) {
+          $('mgGuide').style.opacity = '0';
+          $('mgRing').style.opacity = '0'; $('mgRing').style.transform = 'scale(1.18)';
+          $('mgHalo').setAttribute('opacity', '1'); $('mgHalo').classList.add('halo-on');
+          $('oHalo').setAttribute('stroke', '#f59e0b'); $('oHalo').setAttribute('stroke-width', '3.2');
+          $('oHalo').setAttribute('stroke-dasharray', 'none'); $('oHalo').classList.add('halo-on');
+          $('mgSub').textContent = 'Mg²⁺ (২, ৮ · পূর্ণ ✨)'; $('oSub').textContent = 'O²⁻ (২, ৮ · পূর্ণ ✨)';
+          $('mgoAuto').disabled = true; $('mgoAuto').textContent = '✅ ২টি ইলেকট্রন গেছে!';
+          ch.at(500, () => { $('mgoDone').hidden = false; L.win('mgo', 'MgO জারণ-বিজারণ!'); });
+        }
+      }
+    }));
+  }
+
+  $('mgoAuto').onclick = () => {
+    const nextEl = [...svg.querySelectorAll('.el')].find(x => !x.dataset.sent);
+    if (!nextEl || busy) return;
+    const i = +nextEl.dataset.i;
+    send(nextEl, { x: start[i][0], y: start[i][1] });
+  };
+  $('mgoReset').onclick = () => { L.pop(); build(); };
+  build();
 })();
 
 /* ---- who is oxidised? ---- */
@@ -209,89 +250,103 @@ L.sort($('sortHalf'), {
   ]
 });
 
-/* ---- oxygen theft: ZnO + C ---- */
+/* ---- oxygen theft: ZnO + C (Choreographed Arc Flight) ---- */
 (() => {
   const svg = $('steal');
-  svg.innerHTML = `<line id="bond1" x1="90" y1="90" x2="135" y2="90" stroke="#94a3b8" stroke-width="7"/><line id="bond2" x1="255" y1="90" x2="300" y2="90" stroke="#94a3b8" stroke-width="7" opacity="0"/>
-    ${L.ball('Zn', 90, 90, 24, 'id="zn"')}${L.ball('C', 300, 90, 22)}
-    <g id="ox" class="tap" style="transform:translate(135px,90px);transition:transform .6s">${L.ball('O', 0, 0, 20)}<circle r="30" fill="transparent"/></g>
-    <text id="lblL" x="110" y="150" text-anchor="middle" font-size="15" font-weight="700">ZnO (জিংক অক্সাইড)</text>
-    <text id="lblR" x="300" y="150" text-anchor="middle" font-size="15" font-weight="700">C (কার্বন)</text>
-    <text id="spark" x="90" y="52" text-anchor="middle" font-size="24" opacity="0">✨</text>`;
+  svg.innerHTML = `<path id="stealGuide" d="M 142 78 Q 200 32 252 78" fill="none" stroke="#fca5a5" stroke-width="2.2" stroke-dasharray="5 5" class="flow-dash"/>
+    <line id="bond1" x1="90" y1="100" x2="135" y2="100" stroke="#94a3b8" stroke-width="7" style="transition:opacity .35s"/>
+    <line id="bond2" x1="255" y1="100" x2="300" y2="100" stroke="#94a3b8" stroke-width="7" opacity="0" style="transition:opacity .45s"/>
+    ${L.ball('Zn', 90, 100, 24, 'id="zn" style="transform-origin:90px 100px"')}${L.ball('C', 300, 100, 22, 'id="cb" style="transform-origin:300px 100px"')}
+    <g id="stealTrail"></g>
+    <g id="ox" class="tap" style="transform:translate(135px,100px)">${L.ball('O', 0, 0, 20)}<circle r="30" fill="transparent"/></g>
+    <text id="lblL" x="110" y="168" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">ZnO (জিংক অক্সাইড)</text>
+    <text id="lblR" x="300" y="168" text-anchor="middle" font-size="14.5" font-weight="700" fill="#334155">C (কার্বন)</text>
+    <text id="spark" x="90" y="56" text-anchor="middle" font-size="24" opacity="0" style="transition:opacity .4s">✨</text>`;
   const ox = $('ox');
   let done = false;
-  function finish() {
+  function finish(fromPt = { x: 135, y: 100 }) {
+    if (done) return;
     done = true;
-    ox.style.transition = 'transform .6s';
-    ox.style.transform = 'translate(255px,90px)';
     $('bond1').setAttribute('opacity', 0);
-    $('bond2').setAttribute('opacity', 1);
-    $('lblL').textContent = 'Zn (জিংক ধাতু!)';
-    $('lblR').textContent = 'CO (কার্বন মনোক্সাইড)';
-    $('spark').setAttribute('opacity', 1);
-    L.say($('stealOut'), `<div class="eq">ZnO + C -D-> Zn + CO</div>🔵 ZnO অক্সিজেন <b>হারাল</b> → <b>বিজারিত</b> হলো (আর আমরা পেলাম জিংক ধাতু!)<br>🔴 C অক্সিজেন <b>পেল</b> → <b>জারিত</b> হলো<br><small>Δ চিহ্ন মানে তাপ দেওয়া হয়েছে।</small>`, 'good');
-    L.win('steal');
+    $('stealGuide').setAttribute('opacity', 0);
+    M.burst($('stealTrail'), 112, 100, { count: 6, dist: 18, colors: ['#94a3b8', '#f59e0b'] });
+    L.tone([440, 587], 'sine', 0.08, 0.08);
+    M.flyArc(ox, fromPt, { x: 255, y: 100 }, {
+      duration: 680, arc: 56, trail: $('stealTrail'), color: '#ef4444', endColor: '#f59e0b',
+      onDone() {
+        $('bond2').setAttribute('opacity', 1);
+        $('lblL').textContent = 'Zn (চকচকে জিংক ধাতু!)';
+        $('lblR').textContent = 'CO (কার্বন মনোক্সাইড)';
+        $('spark').setAttribute('opacity', 1);
+        M.pulse($('zn'), 1.2, 340); M.pulse($('cb'), 1.18, 340);
+        M.burst($('stealTrail'), 90, 100, { count: 10, dist: 30 });
+        M.burst($('stealTrail'), 278, 100, { count: 8, dist: 22, colors: ['#ef4444', '#f59e0b'] });
+        L.say($('stealOut'), `<div class="eq">ZnO + C -D-> Zn + CO</div>🔵 ZnO অক্সিজেন <b>হারাল</b> → <b>বিজারিত</b> হলো (আর আমরা পেলাম জিংক ধাতু!)<br>🔴 C অক্সিজেন <b>পেল</b> → <b>জারিত</b> হলো<br><small>Δ চিহ্ন মানে তাপ দেওয়া হয়েছে।</small>`, 'good');
+        L.win('steal', 'অক্সিজেন চুরি সফল!');
+      }
+    });
   }
   L.drag(ox, svg, {
-    start() { ox.style.transition = 'none'; },
+    start() {},
     move(p) { if (!done) ox.style.transform = `translate(${p.x}px,${p.y}px)`; },
     end(p, tap) {
       if (done) return;
-      if (tap || Math.hypot(p.x - 300, p.y - 90) < 70) finish();
-      else { ox.style.transition = 'transform .6s'; ox.style.transform = 'translate(135px,90px)'; L.bad(); }
+      if (tap) finish({ x: 135, y: 100 });
+      else if (Math.hypot(p.x - 300, p.y - 100) < 82) finish(p);
+      else { L.bad(); M.flyArc(ox, p, { x: 135, y: 100 }, { duration: 340, arc: 22 }); }
     }
   });
 })();
 
-/* ---- metal life cycle ---- */
+/* ---- metal life cycle (Arc Electron Flight + Sparkles) ---- */
 (() => {
   const svg = $('cycle');
   let q = 3, busy = false, cycles = 0;
   function draw() {
     const metal = q === 0;
     svg.innerHTML = `<defs><radialGradient id="shine"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#94a3b8"/></radialGradient><radialGradient id="rustG"><stop offset="0" stop-color="#fdba74"/><stop offset="1" stop-color="#9a3412"/></radialGradient></defs>
-      <circle cx="180" cy="110" r="${metal ? 62 : 52}" fill="url(#${metal ? 'shine' : 'rustG'})" stroke="#0003" stroke-width="2" style="transition:r .5s"/>
-      <text x="180" y="120" text-anchor="middle" font-size="30" font-weight="800">${metal ? 'Fe' : 'Fe^' + q + '+'}</text>
-      ${metal ? '<text x="232" y="62" font-size="26">✨</text><text x="110" y="168" font-size="20">✨</text>' : ''}
-      <text x="180" y="210" text-anchor="middle" font-size="14">${metal ? 'চকচকে লোহা ধাতু 🔩' : 'লোহার আয়ন (আকরিক / মরিচায় থাকে)'}</text>
-      <g class="e" id="fly" style="opacity:0"><circle r="11" fill="#2563eb"/><text y="4" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">e-</text></g>`;
+      <circle id="feOrb" cx="180" cy="112" r="${metal ? 62 : 52}" fill="url(#${metal ? 'shine' : 'rustG'})" stroke="${metal ? '#f59e0b' : '#0003'}" stroke-width="${metal ? 3 : 2}" class="${metal ? 'halo-on' : ''}" style="transform-origin:180px 112px;transition:r .5s"/>
+      <text x="180" y="122" text-anchor="middle" font-size="30" font-weight="800" fill="${metal ? '#1e293b' : '#fff'}">${metal ? 'Fe' : 'Fe^' + q + '+'}</text>
+      ${metal ? '<text x="236" y="64" font-size="26">✨</text><text x="108" y="170" font-size="20">✨</text>' : ''}
+      <text x="180" y="214" text-anchor="middle" font-size="14" font-weight="600" fill="#475569">${metal ? 'চকচকে লোহা ধাতু 🔩' : 'লোহার আয়ন (আকরিক / মরিচায় থাকে)'}</text>
+      <g id="cycTrail"></g>
+      <g class="e" id="fly" style="opacity:0"><circle r="12" fill="#2563eb" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">e⁻</text></g>`;
     $('cycleName').textContent = metal ? 'Fe (ধাতু)' : `Fe^${q}+ (আয়ন)`;
     $('giveE').disabled = metal || busy;
     $('rust').disabled = !metal || busy;
   }
-  function fly(fromX, fromY, toX, toY, cb) {
+  function fly(fromX, fromY, toX, toY, color, cb) {
     const g = $('fly');
-    g.style.transition = 'none';
-    g.style.transform = `translate(${fromX}px,${fromY}px)`;
     g.style.opacity = 1;
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      g.style.transition = '';
-      g.style.transform = `translate(${toX}px,${toY}px)`;
-      setTimeout(cb, 600);
-    }));
+    M.flyArc(g, { x: fromX, y: fromY }, { x: toX, y: toY }, {
+      duration: 580, arc: 44, trail: $('cycTrail'), color, endColor: '#f59e0b',
+      onDone() { g.style.opacity = 0; cb(); }
+    });
   }
   $('giveE').onclick = () => {
     if (busy || q === 0) return;
     busy = true; draw();
-    fly(30, 30, 180, 110, () => {
+    fly(34, 40, 180, 112, '#38bdf8', () => {
       q--; busy = false; L.pop(); draw();
+      M.pulse($('feOrb'), 1.12, 280);
+      M.burst($('cycTrail'), 180, 112, { count: q === 0 ? 14 : 6, dist: q === 0 ? 48 : 26 });
       if (q === 0) {
         L.good();
         L.say($('cycleOut'), '🔵 তিনটি ইলেকট্রন পেয়ে Fe^3+ হলো Fe ধাতু। <b>বিজারণ!</b> কারখানায় আকরিক থেকে লোহা এভাবেই পাওয়া যায়।<div class="eq">Fe^3+ + 3e- -> Fe</div>', 'good');
-      } else L.say($('cycleOut'), `আরও ${q}টি ইলেকট্রন লাগবে...`, 'info');
+      } else L.say($('cycleOut'), `আরও ${L.BN(q)}টি ইলেকট্রন লাগবে...`, 'info');
     });
   };
   $('rust').onclick = () => {
     if (busy || q !== 0) return;
     busy = true; draw();
     let k = 0;
-    const out = () => fly(180, 110, 330 - k * 20, 25, () => {
+    const out = () => fly(180, 112, 326 - k * 24, 34, '#ef4444', () => {
       k++; q = k;
       if (k < 3) { L.pop(); draw(); out(); }
       else {
         busy = false; cycles++; draw(); L.bad();
         L.say($('cycleOut'), '🔴 বাতাস আর পানিতে লোহা তিনটি ইলেকট্রন <b>হারাল</b>, আবার Fe^3+ হয়ে গেল। <b>জারণ!</b> এটাই মরিচা। ধাতু যেন আবার আকরিকের মতো হয়ে গেল।<div class="eq">Fe -> Fe^3+ + 3e-</div>', 'bad');
-        if (cycles === 1) L.win('cycle');
+        if (cycles === 1) L.win('cycle', 'ধাতুর জীবনচক্র!');
       }
     });
     out();

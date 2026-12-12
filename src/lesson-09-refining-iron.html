@@ -26,7 +26,7 @@
 <section>
   <h2>বিগালকের জাদু 🧙</h2>
   <p>নিয়ম: <b>বিপরীত জুটি বাঁধে!</b> খনিজমল <b>এসিডিক</b> হলে দাও <b>ক্ষারকীয়</b> বিগালক (CaO)। খনিজমল <b>ক্ষারকীয়</b> হলে দাও <b>এসিডিক</b> বিগালক (SiO2)।</p>
-  <svg id="flux" viewBox="0 0 360 240" aria-label="বিগালক পাত্র"></svg>
+  <div class="lab-stage"><svg id="flux" viewBox="0 0 360 240" aria-label="বিগালক পাত্র"></svg></div>
   <div class="row" id="fluxBtns"><button id="addCaO">➕ CaO দাও (ক্ষারকীয়)</button><button id="addSiO2">➕ SiO2 দাও (এসিডিক)</button></div>
   <div class="box" id="fluxOut"></div>
 </section>
@@ -53,7 +53,7 @@
 <section>
   <h2>বাত্যাচুল্লি চালাও! 🔥🏭</h2>
   <p class="tip" id="bfTip">১) উপরের মুখে চাপ দিয়ে কাঁচামাল ঢালো</p>
-  <svg id="bf" viewBox="0 0 360 430" aria-label="বাত্যাচুল্লি"></svg>
+  <div class="lab-stage"><svg id="bf" viewBox="0 0 360 430" aria-label="বাত্যাচুল্লি"></svg></div>
   <div class="row"><button id="bfAir" disabled>💨 গরম বায়ু চালাও</button></div>
   <div class="box" id="bfOut">তিনটি কাঁচামাল: <b>লোহার আকরিক</b> (Fe2O3), <b>কোক</b> (প্রায় বিশুদ্ধ কার্বন), <b>চুনাপাথর</b> (CaCO3)।</div>
   <div class="row" id="bfGot"></div>
@@ -84,7 +84,7 @@
 
 </main>
 <script>
-L.init({ id: 'l9', title: 'পাঠ ৯: বিশুদ্ধিকরণ ও লোহা', color: '#0d9488', next: 'lesson-10-alloys.html' });
+L.init({ id: 'l9', tag: 'অধ্যায় ১০ · পাঠ ৯', title: 'পাঠ ৯: বিশুদ্ধিকরণ ও লোহা', color: '#0d9488', next: 'lesson-10-alloys.html' });
 const $ = L.$;
 const loopIf = (el, fn) => (function lp() { if (L.visible(el)) fn(); requestAnimationFrame(lp); })();
 
@@ -191,8 +191,8 @@ L.order($('ordFe'), { key: 'ordFe', items: ['🧹 গাঢ়ীকরণ (ঘ�
     s += `<g class="tap" id="hopper"><path d="M135 18 L225 18 L195 58 L165 58 Z" fill="#a8a29e" stroke="#44403c" stroke-width="3"/><text x="180" y="40" text-anchor="middle" font-size="12" font-weight="700">${load ? '✓' : '👆 ঢালো'}</text></g>`;
     if (air) [0, 1].forEach(sd => { const x = sd ? 300 : 10, dir = sd ? -1 : 1; s += `<path d="M${x} 320 h${dir * 60}" stroke="#ef4444" stroke-width="10"/><text x="${x + dir * ((frame * 1.5) % 60)}" y="312" font-size="13">💨</text>`; });
     s += `<text x="45" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">গরম বায়ু</text><text x="315" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#b91c1c">গরম বায়ু</text>`;
-    s += `<g class="tap" id="tapI"><path d="M100 345 L60 380 L40 380" stroke="#44403c" stroke-width="8" fill="none"/><rect x="5" y="380" width="70" height="28" rx="5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/><text x="40" y="398" text-anchor="middle" font-size="11" font-weight="700">👆 গলিত লোহা</text></g>`;
-    s += `<g class="tap" id="tapS"><path d="M260 325 L300 360 L320 360" stroke="#44403c" stroke-width="8" fill="none"/><rect x="285" y="380" width="72" height="28" rx="5" fill="#e2e8f0" stroke="#334155" stroke-width="2"/><text x="321" y="398" text-anchor="middle" font-size="11" font-weight="700">👆 ধাতুমল</text></g>`;
+    s += `<g class="tap" id="tapI"><path d="M100 345 L60 380 L40 380" stroke="#44403c" stroke-width="8" fill="none"/>${pourI > 0 ? `<path d="M100 345 L60 380 L40 380" stroke="#fb923c" stroke-width="5" stroke-dasharray="8 6" class="flow-dash" fill="none"/><circle cx="${48 + Math.sin(frame * .4) * 5}" cy="382" r="5" fill="#fde047"/>` : ''}<rect x="5" y="380" width="70" height="28" rx="5" fill="${pourI > 0 ? '#fb923c' : '#fed7aa'}" stroke="#9a3412" stroke-width="2"/><text x="40" y="398" text-anchor="middle" font-size="11" font-weight="700" fill="${pourI > 0 ? '#fff' : '#1f2937'}">👆 গলিত লোহা</text></g>`;
+    s += `<g class="tap" id="tapS"><path d="M260 325 L300 360 L320 360" stroke="#44403c" stroke-width="8" fill="none"/>${pourS > 0 ? `<path d="M260 325 L300 360 L320 360" stroke="#94a3b8" stroke-width="5" stroke-dasharray="8 6" class="flow-dash" fill="none"/><circle cx="${316 + Math.sin(frame * .4) * 5}" cy="368" r="5" fill="#cbd5e1"/>` : ''}<rect x="285" y="380" width="72" height="28" rx="5" fill="${pourS > 0 ? '#64748b' : '#e2e8f0'}" stroke="#334155" stroke-width="2"/><text x="321" y="398" text-anchor="middle" font-size="11" font-weight="700" fill="${pourS > 0 ? '#fff' : '#1f2937'}">👆 ধাতুমল</text></g>`;
     s += `<text x="180" y="425" text-anchor="middle" font-size="11" fill="#555">${air ? '👆 চুল্লির উপর, মাঝ, নিচের অংশে চাপ দাও' : ''}</text>`;
     svg.innerHTML = s;
   }

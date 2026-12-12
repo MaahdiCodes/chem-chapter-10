@@ -53,7 +53,7 @@
 <section>
   <h2>শিলার জাদুর যন্ত্র 🌋</h2>
   <p>অনেক খনিজ মিলে শক্ত কণা, আর সেই কণা জমে তৈরি হয় <b>শিলা</b>। শিলা তিন রকম। পাথরটাকে প্রক্রিয়ার মধ্য দিয়ে নিয়ে গিয়ে তিন রকম শিলাই বানাও!</p>
-  <svg id="rock" viewBox="0 0 360 270" aria-label="শিলাচক্র"></svg>
+  <div class="lab-stage"><svg id="rock" viewBox="0 0 360 270" aria-label="শিলাচক্র"></svg></div>
   <div class="row" id="procs"></div>
   <div class="box" id="rockOut">শুরু: গলিত ম্যাগমা। একটি প্রক্রিয়া বেছে নাও।</div>
   <p class="tip" id="rockGot"></p>
@@ -68,7 +68,7 @@
   <div class="mtr"><span>ধাতু কতটা সহজে পাওয়া যায়</span><div class="meter"><i id="mGain"></i></div></div>
   <div class="mtr"><span>নিষ্কাশনের খরচ</span><div class="meter cost"><i id="mCost"></i></div></div>
   <div class="box" id="minOut">একটি খনিজ বেছে নাও।</div>
-  <svg id="venn" viewBox="0 0 320 200" aria-label="খনিজ ও আকরিকের সম্পর্ক"></svg>
+  <div class="lab-stage"><svg id="venn" viewBox="0 0 320 200" aria-label="খনিজ ও আকরিকের সম্পর্ক"></svg></div>
   <div class="box" id="vennOut">👆 বড় বৃত্ত আর ছোট বৃত্তে চাপ দাও।</div>
   <div class="mn">সব আকরিকই খনিজ, কিন্তু সব খনিজ আকরিক নয়।</div>
   <p class="tip">ঠিক যেমন: সব আমই ফল, কিন্তু সব ফল আম নয় 🥭</p>
@@ -100,7 +100,7 @@
 
 </main>
 <script>
-L.init({ id: 'l5', title: 'পাঠ ৫: খনিজ, শিলা ও আকরিক', color: '#d97706', next: 'lesson-06-concentration.html' });
+L.init({ id: 'l5', tag: 'অধ্যায় ১০ · পাঠ ৫', title: 'পাঠ ৫: খনিজ, শিলা ও আকরিক', color: '#d97706', next: 'lesson-06-concentration.html' });
 const $ = L.$;
 
 (() => {
@@ -152,23 +152,29 @@ L.sort($('sortKind'), {
   let cur = 'mag';
   const got = new Set();
   const svg = $('rock');
-  const arrow = (a, b, bend) => { const [x1, y1] = N[a], [x2, y2] = N[b], mx = (x1 + x2) / 2 + bend, my = (y1 + y2) / 2 + bend; return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#fdba74" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah)"/>`; };
+  const arrow = (a, b, bend) => { const [x1, y1] = N[a], [x2, y2] = N[b], mx = (x1 + x2) / 2 + bend, my = (y1 + y2) / 2 + bend; return `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#fdba74" stroke-width="3" stroke-dasharray="6 5" class="flow-dash" marker-end="url(#ah)"/>`; };
   svg.innerHTML = `<defs><marker id="ah" viewBox="0 0 10 10" refX="22" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f97316"/></marker></defs>`
     + arrow('mag', 'ign', -20) + arrow('ign', 'sed', -30) + arrow('ign', 'met', -10) + arrow('sed', 'met', 10) + arrow('sed', 'mag', -10) + arrow('met', 'sed', 20)
-    + Object.entries(N).map(([k, [x, y, e, n]]) => `<g class="tap" data-n="${k}"><circle cx="${x}" cy="${y}" r="30" fill="${k === 'mag' ? '#fecaca' : '#fef3c7'}" stroke="#f59e0b" stroke-width="3"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26">${e}</text><text x="${x}" y="${y + (k === 'met' ? -36 : 48)}" text-anchor="middle" font-size="13" font-weight="700">${n}</text></g>`).join('')
-    + `<g id="tok" class="tok" style="transform:translate(206px,26px)"><circle r="10" fill="#7c2d12" stroke="#fff" stroke-width="3"/><text x="14" y="4" text-anchor="start" font-size="11" font-weight="700" fill="#7c2d12">তুমি</text></g>`;
+    + Object.entries(N).map(([k, [x, y, e, n]]) => `<g class="tap" data-n="${k}" id="rn-${k}" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="30" fill="${k === 'mag' ? '#fecaca' : '#fef3c7'}" stroke="#f59e0b" stroke-width="3"/><text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26">${e}</text><text x="${x}" y="${y + (k === 'met' ? -36 : 48)}" text-anchor="middle" font-size="13" font-weight="700">${n}</text></g>`).join('')
+    + `<g id="rockFX"></g><g id="tok" class="tok" style="transform:translate(206px,26px)"><circle r="10" fill="#7c2d12" stroke="#fff" stroke-width="3"/><text x="14" y="4" text-anchor="start" font-size="11" font-weight="700" fill="#7c2d12">তুমি</text></g>`;
   svg.addEventListener('click', e => { const g = e.target.closest('[data-n]'); if (g) { L.pop(); L.say($('rockOut'), info[g.dataset.n], 'info'); } });
   const drawGot = () => { $('rockGot').innerHTML = ['ign', 'sed', 'met'].map(k => `<span class="pill ${got.has(k) ? 'done' : ''}">${got.has(k) ? '✅' : '⬜'} ${N[k][3]}</span>`).join(''); };
+  let tokPos = { x: 206, y: 26 };
   Object.entries(P).forEach(([k, label]) => {
     const b = L.h('button', null, label);
     b.onclick = () => {
       const r = T[cur][k];
       if (N[r]) {
         cur = r;
-        $('tok').style.transform = `translate(${N[r][0] + 26}px,${N[r][1] - 22}px)`;
+        const nextPos = { x: N[r][0] + 26, y: N[r][1] - 22 };
+        L.M.flyArc($('tok'), tokPos, nextPos, {
+          duration: 620, arc: 36, trail: $('rockFX'), color: '#f97316', endColor: '#f59e0b',
+          onDone() { L.M.burst($('rockFX'), N[r][0], N[r][1], { count: 9, dist: 34 }); L.M.pulse($('rn-' + r), 1.16, 300); }
+        });
+        tokPos = nextPos;
         L.good();
         L.say($('rockOut'), `${label} → <b>${N[r][3]}</b>!<br>${info[r]}`, 'good');
-        if (r !== 'mag' && !got.has(r)) { got.add(r); L.star('rock-' + r); if (got.size === 3) L.win('rock'); }
+        if (r !== 'mag' && !got.has(r)) { got.add(r); L.star('rock-' + r); if (got.size === 3) L.win('rock', 'শিলাচক্র জয়!'); }
         drawGot();
       } else { L.bad(); L.say($('rockOut'), '🤔 ' + r, 'warn'); }
     };

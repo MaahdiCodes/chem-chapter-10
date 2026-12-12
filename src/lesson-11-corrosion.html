@@ -19,7 +19,7 @@
 <section>
   <h2>সময়যন্ত্র ⏳: ধাতুর বুড়ো হওয়া</h2>
   <p>স্লাইডার সরিয়ে বছর পার করো। চারটি জিনিসের কী হয় দেখো, তারপর প্রতিটির ছবিতে চাপ দাও।</p>
-  <svg id="age" viewBox="0 0 360 190" aria-label="সময়ের সাথে ধাতু"></svg>
+  <div class="lab-stage"><svg id="age" viewBox="0 0 360 190" aria-label="সময়ের সাথে ধাতু"></svg></div>
   <div class="therm">আজ <input type="range" id="years" min="0" max="10" step="1" value="0" aria-label="বছর"> <span id="yv">0 বছর</span></div>
   <div class="box" id="ageOut">ধাতু বাতাসের অক্সিজেন আর পানির সাথে ধীরে ধীরে বিক্রিয়া করে নষ্ট হয়। একে বলে <b>ধাতুর ক্ষয়</b>।</div>
 </section>
@@ -27,7 +27,7 @@
 <section>
   <h2>মরিচা পড়তে কী কী লাগে? 🧪 (বইয়ের পরীক্ষা)</h2>
   <p>চারটি টেস্টটিউবে লোহার তারকাঁটা। <b>আগে অনুমান করো</b>: কোনটায় মরিচা পড়বে? টিউবে চাপ দিয়ে 🟤 (মরিচা পড়বে) বা ⚪ (পড়বে না) বাছো।</p>
-  <svg id="tubes" viewBox="0 0 360 260" aria-label="চারটি টেস্টটিউব"></svg>
+  <div class="lab-stage"><svg id="tubes" viewBox="0 0 360 260" aria-label="চারটি টেস্টটিউব"></svg></div>
   <div class="therm">দিন: <input type="range" id="days" min="0" max="7" step="1" value="0" aria-label="দিন" disabled> <span id="dv">0</span></div>
   <div class="row"><button class="fill" id="lock">🔒 অনুমান পাকা, এক সপ্তাহ রেখে দাও</button></div>
   <div class="box" id="tubeOut">কাচের নল: ১) বায়ু + অনার্দ্র CaCl2 (পানি শুষে নেয়) ২) ফুটানো পানিতে পুরো ভরা ৩) ফুটানো পানি + উপরে তেলের স্তর ৪) ঠান্ডা পানি + অক্সিজেন</div>
@@ -36,7 +36,7 @@
 <section>
   <h2>মরিচার ভেতরের গল্প 🔬</h2>
   <p>মরিচা পড়া আসলে একটি <b>জারণ-বিজারণ</b> বিক্রিয়া! লোহা ইলেকট্রন দেয়, অক্সিজেন নেয়। ধাপে ধাপে দেখো:</p>
-  <svg id="rust" viewBox="0 0 360 170" aria-label="মরিচার বিক্রিয়া"></svg>
+  <div class="lab-stage"><svg id="rust" viewBox="0 0 360 170" aria-label="মরিচার বিক্রিয়া"></svg></div>
   <div id="rustSteps"></div>
 </section>
 
@@ -45,7 +45,7 @@
   <p>অক্সিজেন আর পানি লোহা পর্যন্ত পৌঁছাতে না পারলেই হলো! একটি উপায় বাছো, চাইলে আঁচড় দাও, তারপর বৃষ্টিতে 5 বছর রাখো।</p>
   <div class="opts" id="prot"></div>
   <div class="row"><button id="scratch">🔪 আঁচড়: নেই</button><button class="fill" id="rain">🌧️ ৫ বছর বৃষ্টিতে রাখো</button></div>
-  <svg id="plate" viewBox="0 0 360 170" aria-label="লোহার পাত"></svg>
+  <div class="lab-stage"><svg id="plate" viewBox="0 0 360 170" aria-label="লোহার পাত"></svg></div>
   <div class="box" id="protOut">উপায় বাছো।</div>
   <div class="row" id="protGot"></div>
   <div class="box warn">📕 <b>বইয়ের কথা ঠিক করে নিই (পৃ. ২৫২):</b> বইয়ে বলা হয়েছে বেশি সক্রিয় ধাতুর উপর <b>কম সক্রিয়</b> ধাতুর প্রলেপ দেওয়া হয়। ইলেকট্রোপ্লেটিং-এর বেলায় এটা ঠিক (যেমন লোহার উপর কপার)। কিন্তু গ্যালভানাইজিং-এ জিংক লোহার চেয়ে <b>বেশি সক্রিয়</b>। তাই আঁচড় লাগলেও জিংক নিজে ক্ষয় হয়ে লোহাকে বাঁচায় (<b>আত্মত্যাগী সুরক্ষা</b>)।</div>
@@ -89,7 +89,7 @@
 
 </main>
 <script>
-L.init({ id: 'l11', title: 'পাঠ ১১: ক্ষয় ও রক্ষা', color: '#9a3412', next: 'lesson-12-sulfur.html' });
+L.init({ id: 'l11', tag: 'অধ্যায় ১০ · পাঠ ১১', title: 'পাঠ ১১: ক্ষয় ও রক্ষা', color: '#9a3412', next: 'lesson-12-sulfur.html' });
 const $ = L.$;
 
 /* ---- time machine ---- */

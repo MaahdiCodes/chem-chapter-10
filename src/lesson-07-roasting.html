@@ -24,7 +24,7 @@
   <p>মনে আছে পাঠ ২? <b>কার্বন</b> হলো অক্সিজেন চোর: ধাতুর <b>অক্সাইড</b> থেকে অক্সিজেন ছিনিয়ে নিয়ে ধাতুকে মুক্ত করে দেয়।</p>
   <p>কিন্তু সব আকরিক তো অক্সাইড না! কার্বন চোরকে নিচের তিনটি জিংক আকরিকের কাছে পাঠাও।</p>
   <p class="tip">👆 যেকোনো আকরিকের ছবিতে চাপ দাও</p>
-  <svg id="thief" viewBox="0 0 360 230" aria-label="কার্বন চোর ও তিনটি আকরিক"></svg>
+  <div class="lab-stage"><svg id="thief" viewBox="0 0 360 230" aria-label="কার্বন চোর ও তিনটি আকরিক"></svg></div>
   <div class="box" id="thiefOut" hidden></div>
   <div id="thiefGot" class="row"></div>
 </section>
@@ -45,7 +45,7 @@
   <h2>চুলা চালাও! 🏭</h2>
   <p>১) একটি আকরিক বাছো ২) বাতাস ঠিক করো ৩) তাপ ঠিক করো ৪) চালাও। পাঁচটি আকরিকই অক্সাইডে বদলাতে পারলে তুমি চুলার ওস্তাদ!</p>
   <div class="ores" id="oreBtns"></div>
-  <svg id="furnace" viewBox="0 0 360 260" aria-label="চুলা"></svg>
+  <div class="lab-stage"><svg id="furnace" viewBox="0 0 360 260" aria-label="চুলা"></svg></div>
   <div class="row"><button id="air">💨 বাতাস: বন্ধ</button></div>
   <div class="therm">🌡️ <input type="range" id="temp" min="0" max="1400" step="50" value="200" aria-label="তাপমাত্রা"> <span id="tempV"></span></div>
   <div class="row"><button class="fill" id="go">▶ চালাও</button></div>
@@ -68,7 +68,7 @@
 <section>
   <h2>SO2 গেল কোথায়? ☁️</h2>
   <p>তাপজারণে প্রচুর <b>সালফার ডাইঅক্সাইড</b> (SO2) গ্যাস বের হয়। এটি আকাশে গেলে কী হয়? দুটোই চেষ্টা করো:</p>
-  <svg id="sky" viewBox="0 0 360 230" aria-label="কারখানা ও আকাশ"></svg>
+  <div class="lab-stage"><svg id="sky" viewBox="0 0 360 230" aria-label="কারখানা ও আকাশ"></svg></div>
   <div class="ph" id="ph"><i></i><b style="left:0%">0</b><b style="left:50%">7</b><b style="left:100%">14</b></div>
   <div class="row"><button id="trap">♻️ SO2 ধরার যন্ত্র: বন্ধ</button><button class="fill" id="smoke">🏭 কারখানা চালাও</button></div>
   <div class="box" id="skyOut">বৃষ্টির পানির pH এখন প্রায় 7 এর কাছে (মিটারে কালো দাগ)।</div>
@@ -94,7 +94,7 @@
 
 </main>
 <script>
-L.init({ id: 'l7', title: 'পাঠ ৭: ভস্মীকরণ ও তাপজারণ', color: '#ea580c', next: 'lesson-08-reduction.html' });
+L.init({ id: 'l7', tag: 'অধ্যায় ১০ · পাঠ ৭', title: 'পাঠ ৭: ভস্মীকরণ ও তাপজারণ', color: '#ea580c', next: 'lesson-08-reduction.html' });
 const $ = L.$;
 
 /* ---- carbon thief ---- */
@@ -108,7 +108,7 @@ const $ = L.$;
       `<g class="tap" data-k="o"><rect x="10" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 45, 62, 18)}<g class="mv" id="oO">${L.ball('O', 80, 62, 14)}</g><text x="60" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnO</text></g>`
       + `<g class="tap" data-k="c"><rect x="130" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 155, 62, 16)}${L.ball('C', 187, 62, 12)}${L.ball('O', 210, 44, 10)}${L.ball('O', 212, 64, 10)}${L.ball('O', 205, 84, 10)}<text x="180" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnCO3</text></g>`
       + `<g class="tap" data-k="s"><rect x="250" y="20" width="100" height="100" rx="14" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/>${L.ball('Zn', 283, 62, 18)}${L.ball('S', 318, 62, 15)}<text x="300" y="108" text-anchor="middle" font-size="13" font-weight="700">ZnS</text></g>`
-      + `<g class="mv" id="thf" style="transform:translate(180px,185px)"><circle r="20" fill="#1f2937"/><rect x="-16" y="-8" width="32" height="9" rx="4" fill="#111"/><circle cx="-7" cy="-4" r="3" fill="#fff"/><circle cx="7" cy="-4" r="3" fill="#fff"/><text y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">C</text></g>`;
+      + `<g id="thfFX"></g><g class="mv" id="thf" style="transform:translate(180px,185px)"><circle r="20" fill="#1f2937"/><rect x="-16" y="-8" width="32" height="9" rx="4" fill="#111"/><circle cx="-7" cy="-4" r="3" fill="#fff"/><circle cx="7" cy="-4" r="3" fill="#fff"/><text y="14" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">C</text></g>`;
     $('thiefGot').innerHTML = [['o', 'ZnO'], ['c', 'ZnCO3'], ['s', 'ZnS']].map(([k, n]) => `<span class="pill ${tried.has(k) ? 'done' : ''}">${tried.has(k) ? '✅' : '⬜'} ${n}</span>`).join('');
   }
   svg.addEventListener('click', e => {
@@ -119,25 +119,27 @@ const $ = L.$;
     draw();
     const t = $('thf');
     L.pop();
-    requestAnimationFrame(() => { t.style.transform = `translate(${X[k]}px,150px)`; });
-    setTimeout(() => {
-      if (k === 'o') {
-        $('oO').style.transform = 'translate(-20px,80px)';
-        L.good();
-        L.say($('thiefOut'), '✅ কার্বন সহজেই অক্সিজেন ছিনিয়ে নিল! পড়ে রইল চকচকে <b>জিংক ধাতু</b>।<div class="eq">ZnO + C -> Zn + CO</div>', 'good');
-      } else if (k === 'c') {
-        L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
-        L.say($('thiefOut'), '😵 এখানে Zn-এর সাথে পুরো <b>CO3</b> দল জোড়া লেগে আছে, সোজা Zn-O জোড়া নেই। আগে গরম করে CO2 তাড়াতে হবে, তাহলে থাকবে ZnO। এটাই <b>ভস্মীকরণ</b>।', 'warn');
-      } else {
-        L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
-        L.say($('thiefOut'), '😵 এখানে তো <b>অক্সিজেনই নেই</b>! আছে সালফার (S)। চোর কী চুরি করবে? আগে বাতাসে গরম করে S-কে তাড়িয়ে O বসাতে হবে। এটাই <b>তাপজারণ</b>।', 'warn');
+    L.M.flyArc(t, { x: 180, y: 185 }, { x: X[k], y: 152 }, {
+      duration: 560, arc: 34, trail: $('thfFX'), color: '#64748b', endColor: '#f59e0b',
+      onDone() {
+        if (k === 'o') {
+          L.M.flyArc($('oO'), { x: 0, y: 0 }, { x: -20, y: 82 }, { duration: 480, arc: 22, trail: $('thfFX'), color: '#ef4444', onDone() { L.M.burst($('thfFX'), 45, 62, { count: 10, dist: 26 }); } });
+          L.good();
+          L.say($('thiefOut'), '✅ কার্বন সহজেই অক্সিজেন ছিনিয়ে নিল! পড়ে রইল চকচকে <b>জিংক ধাতু</b>।<div class="eq">ZnO + C -> Zn + CO</div>', 'good');
+        } else if (k === 'c') {
+          L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
+          L.say($('thiefOut'), '😵 এখানে Zn-এর সাথে পুরো <b>CO3</b> দল জোড়া লেগে আছে, সোজা Zn-O জোড়া নেই। আগে গরম করে CO2 তাড়াতে হবে, তাহলে থাকবে ZnO। এটাই <b>ভস্মীকরণ</b>।', 'warn');
+        } else {
+          L.tone([300, 200], 'triangle', .14, .1); L.shake(svg);
+          L.say($('thiefOut'), '😵 এখানে তো <b>অক্সিজেনই নেই</b>! আছে সালফার (S)। চোর কী চুরি করবে? আগে বাতাসে গরম করে S-কে তাড়িয়ে O বসাতে হবে। এটাই <b>তাপজারণ</b>।', 'warn');
+        }
+        tried.add(k);
+        setTimeout(() => {
+          draw(); busy = false;
+          if (tried.size === 3 && !svg.dataset.won) { svg.dataset.won = 1; L.win('thief', 'কার্বন চোরের রহস্য!'); L.say($('thiefOut'), '🎉 বুঝে গেছ! কার্বন চোর শুধু <b>অক্সাইড</b> থেকে চুরি করতে পারে। তাই আগে কার্বনেট আর সালফাইডকে অক্সাইড বানাতে হয়।', 'good'); }
+        }, 1750);
       }
-      tried.add(k);
-      setTimeout(() => {
-        draw(); busy = false;
-        if (tried.size === 3 && !svg.dataset.won) { svg.dataset.won = 1; L.win('thief'); L.say($('thiefOut'), '🎉 বুঝে গেছ! কার্বন চোর শুধু <b>অক্সাইড</b> থেকে চুরি করতে পারে। তাই আগে কার্বনেট আর সালফাইডকে অক্সাইড বানাতে হয়।', 'good'); }
-      }, 1800);
-    }, 750);
+    });
   });
   draw();
 })();
